@@ -1,5 +1,10 @@
 # Current setup status - 2026-11-05
 
+## English vocabulary illustrations - 2026-11-28
+
+Ten English vocabulary illustrations and 23 workbook image links are ready in the repository. The site importer still expects the old vocabulary tab and fails with the split workbook.
+
+
 ## Framework dependency maintenance - 2026-11-24
 
 Next.js and `eslint-config-next` are pinned to 16.4.6. A production build in the

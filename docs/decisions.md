@@ -1,5 +1,10 @@
 # Project decisions
 
+## English vocabulary illustrations - 2026-11-28
+
+Keep the ten new English vocabulary illustrations with their section-level assets. Reuse existing pictures when they depict the intended meaning and leave pending workbook rows marked Find.
+
+
 ## Next.js security maintenance - 2026-11-24
 
 Next.js and `eslint-config-next` are pinned together at 16.4.6. Keep the

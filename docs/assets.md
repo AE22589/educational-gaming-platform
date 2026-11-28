@@ -1149,3 +1149,21 @@ preview; asset rights must still be reviewed before a child pilot.
 - `public/vocabulary/science/science-2-b2-s03/understanding-animal-groups/bee.webp`
 - `public/vocabulary/science/science-2-b2-s03/understanding-animal-groups/butterfly.webp`
 - `public/vocabulary/science/science-2-b2-s03/understanding-animal-groups/claws.webp`
+
+
+## English vocabulary illustrations for animal features
+
+Original AI-generated vocabulary illustrations for Chispitas, recorded as transparent lossless WebP files.
+
+| Asset | Local path | Accessible description |
+| --- | --- | --- |
+| Eyes | `public/vocabulary/english/english-2-b1-s03/general/eyes.webp` | Pair of brown eyes with eyebrows. |
+| Fennec fox | `public/vocabulary/english/english-2-b1-s03/general/fennec-fox.webp` | Small cream-colored fox with very large upright ears. |
+| Jump | `public/vocabulary/english/english-2-b1-s03/general/jump.webp` | Child jumping with both feet off the ground. |
+| Leaves | `public/vocabulary/english/english-2-b1-s03/general/leaves.webp` | Three green leaves with visible veins. |
+| Legs | `public/vocabulary/english/english-2-b1-s03/general/legs.webp` | Pair of dog legs with paws. |
+| Proboscis monkey | `public/vocabulary/english/english-2-b1-s03/general/proboscis-monkey.webp` | Reddish-brown monkey with a long, prominent nose. |
+| Pygmy elephant | `public/vocabulary/english/english-2-b1-s03/general/pygmy-elephant.webp` | Small blue-grey elephant calf with rounded ears. |
+| Raccoon | `public/vocabulary/english/english-2-b1-s03/general/raccoon.webp` | Grey raccoon with a dark eye mask and ringed tail. |
+| Shoebill stork | `public/vocabulary/english/english-2-b1-s03/general/shoebill-stork.webp` | Blue-grey shoebill with a broad shoe-shaped bill. |
+| Wing | `public/vocabulary/english/english-2-b1-s03/general/wing.webp` | One pale blue feathered wing. |
