@@ -1,3 +1,4 @@
+import data from "../../src/features/curriculum/curriculum.generated.json" with { type: "json" };
 import { expect, test } from "@playwright/test";
 
 test("English World has two rows of five desktop cards and links illustrated units", async ({ page }) => {
@@ -38,10 +39,11 @@ test("Sports sorting covers 16 workbook terms plus gymnastics", async ({ page })
   await page.goto("/englishworld/sports/");
   await page.getByRole("button", { name: /Play, Go, Do, Wear/ }).click();
   const play = page.locator("#unit-game");
-  const expectedGroups = [
-    "Play", "Wear", "Wear", ...Array<string>(7).fill("Play"),
-    "Go", "Go", "Go", "Play", "Wear", "Wear", "Do",
-  ];
+  const go = new Set(["swimming", "cycling", "skateboarding"]);
+  const wear = new Set(["helmet", "gloves", "knee pads", "elbow pads"]);
+  const sports = data.units.find(({ id }) => id === "english-2-b1-s01")!;
+  const expectedGroups = [...sports.vocabulary.map(({ word }) =>
+    go.has(word.toLowerCase()) ? "Go" : wear.has(word.toLowerCase()) ? "Wear" : "Play"), "Do"];
   for (const [round, group] of expectedGroups.entries()) {
     await expect(play.getByText(`Ronda ${round + 1} de 17`)).toBeVisible();
     await play.getByRole("button", { name: group, exact: true }).click();
@@ -68,15 +70,19 @@ test("Seasons opens eight eligible games and uses its own workbook vocabulary", 
     await expect(play.getByRole("heading", { name })).toBeVisible();
     await expect(play.getByText(name === "Word Hunt" ? "Ronda 1 de 6" : "Ronda 1 de 22")).toBeVisible();
   }
-  await expect(play.getByText("sunny", { exact: true })).toBeVisible();
-  await play.getByRole("button", { name: "Weather" }).click();
+  const first = data.units.find(({ id }) => id === "english-2-b1-s02")!.vocabulary[0];
+  await expect(play.getByText(first.word.toLowerCase(), { exact: true })).toBeVisible();
+  const group = ["spring", "summer", "autumn", "winter"].includes(first.word.toLowerCase())
+    ? "Season" : first.word.includes(" ") ? "Activity" : "Weather";
+  await play.getByRole("button", { name: group, exact: true }).click();
   await expect(play.getByText("¡Muy bien!")).toBeVisible();
 
   await menu.getByRole("button", { name: /Look & Find/ }).click();
-  await expect(play.getByText("Soleado", { exact: true })).toBeVisible();
-  await play.getByRole("textbox", { name: "Letras que faltan" }).fill("u");
+  await expect(play.getByText(first.translation, { exact: true })).toBeVisible();
+  const missing = (first.word.match(/[aeiou]/g) ?? first.word.match(/[a-z]/g) ?? []).slice(0, 2).join("");
+  await play.getByRole("textbox", { name: "Letras que faltan" }).fill(missing);
   await play.getByRole("button", { name: "Check" }).click();
-  await play.getByRole("button", { name: "Soleado", exact: true }).click();
+  await play.getByRole("button", { name: first.translation, exact: true }).click();
   await expect(play.getByText("¡Lo encontraste!")).toBeVisible();
 });
 

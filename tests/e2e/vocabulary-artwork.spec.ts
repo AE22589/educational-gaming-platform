@@ -45,6 +45,6 @@ test("color and pet image paths serve WebP while preserving word meanings", asyn
     expect(response.headers()["content-type"], word).toContain("image/webp");
     expect((await response.body()).subarray(8, 12).toString(), word).toBe("WEBP");
   }));
-  expect(unit.vocabulary.find(({ word }) => word === "Orange")!.image).toContain("/food-and-drinks/");
-  expect(unit.vocabulary.find(({ word }) => word === "Fish")!.image).toContain("/food-and-drinks/");
+  expect(unit.vocabulary.find(({ word }) => word.toLowerCase() === "orange")!.image).toContain("/food-and-drinks/");
+  expect(unit.vocabulary.find(({ word }) => word.toLowerCase() === "fish")!.image).toContain("/food-and-drinks/");
 });

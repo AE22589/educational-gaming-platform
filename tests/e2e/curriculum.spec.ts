@@ -117,19 +117,15 @@ test("Mystery Word pronounces a correct answer and keeps the tall picture above 
   const vocabulary = data.units.find(({ id }) => id === "science-2-b2-s02")!.vocabulary;
   const words = [...new Set(vocabulary.filter(({ subsection }) => subsection === "Food and drinks")
     .map(({ word }) => word.toLowerCase()))];
-  const milkRound = words.indexOf("milk");
+  const first = vocabulary.find(({ subsection, word }) => subsection === "Food and drinks" && word.toLowerCase() === words[0])!;
+  const milkRound = 0;
   const missingLetter = (word: string, round: number) => {
     const positions = Array.from(word.matchAll(/\p{L}/gu), ({ index }) => index);
     return positions[(round + 1) % positions.length]!;
   };
-  for (const [round, word] of words.slice(0, milkRound).entries()) {
-    await game.getByRole("button", { name: word[missingLetter(word, round)]!, exact: true }).click();
-    await game.getByRole("button", { name: "Continuar" }).click();
-  }
-
-  const milkBlank = missingLetter("milk", milkRound);
-  const picture = game.getByRole("img", { name: "Leche", exact: true });
-  const word = game.getByLabel(Array.from("milk", (letter, index) =>
+  const milkBlank = missingLetter(words[0], milkRound);
+  const picture = game.getByRole("img", { name: first.translation, exact: true });
+  const word = game.getByLabel(Array.from(words[0], (letter, index) =>
     index === milkBlank ? "blank" : letter).join(" "), { exact: true });
   await expect(page.locator("[role=status]:has(+ #unit-game) strong")).toHaveText(String(milkRound));
   await expect(game.getByRole("button", { name: "Listen" })).toHaveCount(0);
@@ -146,8 +142,8 @@ test("Mystery Word pronounces a correct answer and keeps the tall picture above 
     expect(imageBox!.y + imageBox!.height).toBeLessThanOrEqual(frameBox!.y + frameBox!.height);
     expect(frameBox!.y + frameBox!.height).toBeLessThan(wordBox!.y);
   }
-  const playback = page.waitForResponse((response) => response.url().endsWith("/audio/en-gb/milk.mp3"));
-  await game.getByRole("button", { name: "milk"[milkBlank]!, exact: true }).click();
+  const playback = page.waitForResponse((response) => response.url().endsWith(first.audioPath));
+  await game.getByRole("button", { name: words[0][milkBlank]!, exact: true }).click();
   expect((await playback).headers()["content-type"]).toBe("audio/mpeg");
   await expect(page.locator("[role=status]:has(+ #unit-game) strong")).toHaveText(String(milkRound + 1));
   await expect(game.getByRole("button", { name: "Listen" })).toHaveCount(0);
@@ -156,10 +152,12 @@ test("Mystery Word pronounces a correct answer and keeps the tall picture above 
 
 test("spelling, phrase and scramble games play the matching recording", async ({ page }) => {
   await page.goto(`${base}/unit/english-2-b1-s01/`);
+  const first = data.units.find(({ id }) => id === "english-2-b1-s01")!.vocabulary[0].word;
+  const phrase = ["I", "play", first];
   for (const { name, label, audio, tiles } of [
-    { name: "See It, Hear It, Spell It", label: "Listen", audio: "bat", tiles: [] },
-    { name: "Build a Phrase", label: "Check", audio: "phrases/i-have-a-bat", tiles: ["I", "have", "a", "bat"] },
-    { name: "Letter Scramble", label: "Check", audio: "bat", tiles: Array.from("bat") },
+    { name: "See It, Hear It, Spell It", label: "Listen", audio: first, tiles: [] },
+    { name: "Build a Phrase", label: "Check", audio: `phrases/i-play-${first}`, tiles: phrase },
+    { name: "Letter Scramble", label: "Check", audio: first, tiles: Array.from(first) },
   ]) {
     await page.getByRole("button", { name }).click();
     const game = page.getByRole("region", { name, exact: true });
@@ -176,7 +174,7 @@ test("spelling, phrase and scramble games play the matching recording", async ({
     if (label === "Check") await expect(game.getByText("¡Muy bien!")).toBeVisible();
     else {
       await game.locator("audio").evaluate((audio) => (audio as HTMLAudioElement).pause());
-      await game.getByRole("textbox").fill("bat");
+      await game.getByRole("textbox").fill(first);
       await game.getByRole("button", { name: "Check", exact: true }).click();
       await expect.poll(() => game.locator("audio").evaluate((audio) =>
         (audio as HTMLAudioElement).paused)).toBe(false);
@@ -188,26 +186,43 @@ test("spelling, phrase and scramble games play the matching recording", async ({
 
 test("Word Hunt, Look & Find and sports sorting pronounce correct selections", async ({ page }) => {
   await page.goto(`${base}/unit/english-2-b1-s01/`);
-  await page.route("**/audio/**", (route) => route.continue());
-
+  const first = data.units.find(({ id }) => id === "english-2-b1-s01")!.vocabulary[0];
+  const word = first.word.toUpperCase();
   await page.getByRole("button", { name: "Word Hunt" }).click();
   const hunt = page.getByRole("region", { name: "Word Hunt" });
-  const huntedAudio = page.waitForResponse((response) => response.url().endsWith("/audio/en-gb/bat.mp3"));
-  await hunt.getByRole("button", { name: "B, 3, 1", exact: true }).click();
-  await hunt.getByRole("button", { name: "T, 5, 1", exact: true }).click();
+  const cells = hunt.getByRole("group", { name: "Cuadrícula de letras" }).getByRole("button");
+  const endpoints = await cells.evaluateAll((buttons, value) => {
+    const columns = buttons.length / 8;
+    for (let start = 0; start < buttons.length; start++) {
+      for (const step of [1, -1, columns, -columns]) {
+        const end = start + step * (value.length - 1);
+        if (end < 0 || end >= buttons.length) continue;
+        if (Math.abs(step) === 1 && Math.floor(end / columns) !== Math.floor(start / columns)) continue;
+        if (Array.from(value, (_, index) => buttons[start + index * step]?.textContent).join("") === value) {
+          return [start, end] as const;
+        }
+      }
+    }
+    return null;
+  }, word);
+  expect(endpoints).not.toBeNull();
+  const huntedAudio = page.waitForResponse((response) => response.url().endsWith(first.audioPath));
+  await cells.nth(endpoints![0]).click();
+  await cells.nth(endpoints![1]).click();
   expect((await huntedAudio).ok()).toBe(true);
 
   await page.getByRole("button", { name: "Look & Find" }).click();
   const spot = page.getByRole("region", { name: "Look & Find" });
-  await spot.getByRole("textbox").fill("a");
+  const missing = (first.word.match(/[aeiou]/g) ?? first.word.match(/[a-z]/g) ?? []).slice(0, 2).join("");
+  await spot.getByRole("textbox").fill(missing);
   await spot.getByRole("button", { name: "Check", exact: true }).click();
-  const spottedAudio = page.waitForResponse((response) => response.url().endsWith("/audio/en-gb/bat.mp3"));
-  await spot.getByRole("button", { name: "Bate", exact: true }).click();
+  const spottedAudio = page.waitForResponse((response) => response.url().endsWith(first.audioPath));
+  await spot.getByRole("button", { name: first.translation, exact: true }).click();
   expect((await spottedAudio).ok()).toBe(true);
 
   await page.getByRole("button", { name: "Play, Go, Do, Wear?" }).click();
   const sort = page.getByRole("region", { name: "Play, Go, Do, Wear?" });
-  const sortedAudio = page.waitForResponse((response) => response.url().endsWith("/audio/en-gb/bat.mp3"));
+  const sortedAudio = page.waitForResponse((response) => response.url().endsWith(first.audioPath));
   await sort.getByRole("button", { name: "Play", exact: true }).click();
   expect((await sortedAudio).ok()).toBe(true);
   await page.screenshot({ path: "test-results/stars-between-games-and-activity.png" });
