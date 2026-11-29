@@ -62,7 +62,7 @@ def records(rows, sheet, required, optional, allow_empty=()):
 
 
 def image_path(value, location):
-    if not value or value.strip().casefold() in {"no image", "find", "missing"}:
+    if not value or value.strip().casefold() in {"no image", "find", "find image", "missing"}:
         return ""
     value = value.removeprefix("/")
     if not re.fullmatch(r"[a-z0-9_-]+(?:/[a-z0-9_-]+)*\.webp", value):
@@ -273,6 +273,22 @@ def reuse_vocabulary_images(units):
 
 def export(workbook):
     sheets = {name: rows for name, _, rows in worksheets(workbook)}
+    if VOCABULARY not in sheets and any(name in sheets for name in ("english_vocabulary_list", "science_vocabulary_list")):
+        # Both subject sheets use stable section and subsection IDs.
+        merged = {1: {"A": "Section ID", "B": "Sub Section ID",
+                      "C": "Sub Section Name English", "D": "English word",
+                      "E": "Spanish translation", "F": "ImagePath", "G": "AudioPath"}}
+        index = 2
+        for name in ("english_vocabulary_list", "science_vocabulary_list"):
+            for number, row in sheets.get(name, {}).items():
+                if number == 1 or not row.get("A"):
+                    continue
+                entry = row.copy()
+                if not entry.get("G", "").startswith("/"):
+                    entry["G"] = ""
+                merged[index] = entry
+                index += 1
+        sheets[VOCABULARY] = merged
     catalog = ROW_CATALOG if ROW_CATALOG in sheets else CATALOG
     if catalog not in sheets:
         raise ValueError(f"Missing worksheet {CATALOG}")

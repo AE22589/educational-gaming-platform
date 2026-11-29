@@ -309,3 +309,6 @@ companion-specific names and birthdays while preserving shared stars, inventory
 and learning progress when companions are switched. The bed remains future shop
 content. Review artwork rights before any child pilot.
 
+## Workbook game menus (2026-11-29)
+
+The current `SectionList.xlsx` uses `Books_main_sub_sections.GameTypes` for each section or subsection menu. The generated curriculum was refreshed from the English and Science vocabulary sheets; its game assignments match the workbook rows. Picture Match uses only entries with a valid public image. Games without an implemented activity remain unavailable until built.
