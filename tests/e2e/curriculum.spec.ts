@@ -163,7 +163,7 @@ test("spelling, phrase and scramble games play the matching recording", async ({
     const game = page.getByRole("region", { name, exact: true });
     for (const tile of tiles) {
       const group = name === "Build a Phrase" ? "Palabras disponibles" : "Letras disponibles";
-      await game.getByRole("group", { name: group }).getByRole("button", { name: tile, exact: true }).click();
+      await game.getByRole("group", { name: group }).getByRole("button", { name: tile, exact: true }).first().click();
     }
     await expect(game.getByRole("button", { name: "Check", exact: true })).toBeVisible();
     const path = `${base}/audio/en-gb/${audio}.mp3`;
