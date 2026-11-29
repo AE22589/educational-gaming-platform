@@ -117,15 +117,15 @@ test("Mystery Word pronounces a correct answer and keeps the tall picture above 
   const vocabulary = data.units.find(({ id }) => id === "science-2-b2-s02")!.vocabulary;
   const words = [...new Set(vocabulary.filter(({ subsection }) => subsection === "Food and drinks")
     .map(({ word }) => word.toLowerCase()))];
-  const first = vocabulary.find(({ subsection, word }) => subsection === "Food and drinks" && word.toLowerCase() === words[0])!;
+  const first = vocabulary.find(({ subsection, word }) => subsection === "Food and drinks" && word.toLowerCase() === words[0]!)!;
   const milkRound = 0;
   const missingLetter = (word: string, round: number) => {
     const positions = Array.from(word.matchAll(/\p{L}/gu), ({ index }) => index);
     return positions[(round + 1) % positions.length]!;
   };
-  const milkBlank = missingLetter(words[0], milkRound);
+  const milkBlank = missingLetter(first.word.toLowerCase(), milkRound);
   const picture = game.getByRole("img", { name: first.translation, exact: true });
-  const word = game.getByLabel(Array.from(words[0], (letter, index) =>
+  const word = game.getByLabel(Array.from(first.word.toLowerCase(), (letter, index) =>
     index === milkBlank ? "blank" : letter).join(" "), { exact: true });
   await expect(page.locator("[role=status]:has(+ #unit-game) strong")).toHaveText(String(milkRound));
   await expect(game.getByRole("button", { name: "Listen" })).toHaveCount(0);
@@ -143,7 +143,7 @@ test("Mystery Word pronounces a correct answer and keeps the tall picture above 
     expect(frameBox!.y + frameBox!.height).toBeLessThan(wordBox!.y);
   }
   const playback = page.waitForResponse((response) => response.url().endsWith(first.audioPath));
-  await game.getByRole("button", { name: words[0][milkBlank]!, exact: true }).click();
+  await game.getByRole("button", { name: first.word.toLowerCase()[milkBlank]!, exact: true }).click();
   expect((await playback).headers()["content-type"]).toBe("audio/mpeg");
   await expect(page.locator("[role=status]:has(+ #unit-game) strong")).toHaveText(String(milkRound + 1));
   await expect(game.getByRole("button", { name: "Listen" })).toHaveCount(0);
@@ -152,7 +152,7 @@ test("Mystery Word pronounces a correct answer and keeps the tall picture above 
 
 test("spelling, phrase and scramble games play the matching recording", async ({ page }) => {
   await page.goto(`${base}/unit/english-2-b1-s01/`);
-  const first = data.units.find(({ id }) => id === "english-2-b1-s01")!.vocabulary[0].word;
+  const first = data.units.find(({ id }) => id === "english-2-b1-s01")!.vocabulary[0]!.word;
   const phrase = ["I", "play", first];
   for (const { name, label, audio, tiles } of [
     { name: "See It, Hear It, Spell It", label: "Listen", audio: first, tiles: [] },
@@ -186,7 +186,7 @@ test("spelling, phrase and scramble games play the matching recording", async ({
 
 test("Word Hunt, Look & Find and sports sorting pronounce correct selections", async ({ page }) => {
   await page.goto(`${base}/unit/english-2-b1-s01/`);
-  const first = data.units.find(({ id }) => id === "english-2-b1-s01")!.vocabulary[0];
+  const first = data.units.find(({ id }) => id === "english-2-b1-s01")!.vocabulary[0]!;
   const word = first.word.toUpperCase();
   await page.getByRole("button", { name: "Word Hunt" }).click();
   const hunt = page.getByRole("region", { name: "Word Hunt" });

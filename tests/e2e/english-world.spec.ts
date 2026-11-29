@@ -70,7 +70,7 @@ test("Seasons opens eight eligible games and uses its own workbook vocabulary", 
     await expect(play.getByRole("heading", { name })).toBeVisible();
     await expect(play.getByText(name === "Word Hunt" ? "Ronda 1 de 6" : "Ronda 1 de 22")).toBeVisible();
   }
-  const first = data.units.find(({ id }) => id === "english-2-b1-s02")!.vocabulary[0];
+  const first = data.units.find(({ id }) => id === "english-2-b1-s02")!.vocabulary[0]!;
   await expect(play.getByText(first.word.toLowerCase(), { exact: true })).toBeVisible();
   const group = ["spring", "summer", "autumn", "winter"].includes(first.word.toLowerCase())
     ? "Season" : first.word.includes(" ") ? "Activity" : "Weather";
