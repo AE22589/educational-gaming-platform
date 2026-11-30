@@ -159,6 +159,8 @@ test("spelling, phrase and scramble games play the matching recording", async ({
     { name: "Build a Phrase", label: "Check", audio: `phrases/i-play-${first}`, tiles: phrase },
     { name: "Letter Scramble", label: "Check", audio: first, tiles: Array.from(first) },
   ]) {
+    const category = name === "Build a Phrase" ? "Gramática" : "Vocabulario";
+    await page.getByRole("tab", { name: category }).click();
     await page.getByRole("button", { name }).click();
     const game = page.getByRole("region", { name, exact: true });
     for (const tile of tiles) {
@@ -234,6 +236,7 @@ test("Healthy Habits opens from Science World and runs the shared practice games
   await page.getByRole("article").filter({ hasText: "Healthy Habits, Happy Life!" }).getByRole("link").click();
   await expect(page).toHaveURL(`${base}/unit/science-2-b2-s02/`);
   const menu = page.getByRole("region", { name: "Juegos de ciencias" });
+  await expect(page.getByRole("tablist")).toHaveCount(0);
   await expect(menu).toHaveCount(0);
   await page.getByRole("link", { name: /La salud y el cuerpo/ }).click();
   await expect(page).toHaveURL(`${base}/unit/science-2-b2-s02/subsection/health-and-the-body/`);
@@ -271,15 +274,19 @@ for (const unit of [
   test(`${unit.slug} legacy link opens eligible games`, async ({ page }) => {
     await page.goto(`${base}/englishworld/${unit.slug}/`);
     const menu = page.getByRole("region", { name: "Juegos de inglés" });
-    await expect(menu.getByRole("button")).toHaveCount(unit.imageMatch ? 8 : 7);
+    await expect(menu.getByRole("button")).toHaveCount(unit.imageMatch ? 7 : 6);
     for (const name of [
-      ...(unit.imageMatch ? ["Picture Match"] : []), "Mystery Word", "Build a Phrase", "See It, Hear It, Spell It",
+      ...(unit.imageMatch ? ["Picture Match"] : []), "Mystery Word", "See It, Hear It, Spell It",
       "Letter Scramble", "Word Hunt", "Look & Find", unit.last,
     ]) {
       await menu.getByRole("button", { name: name, exact: false }).click();
       await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
       await expect(page.getByText("Stars 0")).toBeVisible();
     }
+    await page.getByRole("tab", { name: "Gramática" }).click();
+    await expect(menu.getByRole("button")).toHaveCount(1);
+    await menu.getByRole("button", { name: "Build a Phrase" }).click();
+    await expect(page.getByRole("heading", { name: "Build a Phrase", exact: true })).toBeVisible();
   });
 }
 

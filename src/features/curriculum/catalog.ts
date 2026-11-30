@@ -11,6 +11,7 @@ export type CurriculumUnit = Omit<(typeof data.units)[number], "games" | "subsec
 export const availableGrade = 2;
 
 export const { books } = data;
+export const grammarGames: readonly string[] = data.grammarGames;
 export const units: CurriculumUnit[] = data.units;
 export type Worksheet = { sectionId: string; subsectionId: string; title: string; path: string };
 export const worksheets: Worksheet[] = data.worksheets;

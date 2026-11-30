@@ -57,13 +57,27 @@ test("Seasons opens eight eligible games and uses its own workbook vocabulary", 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/englishworld/seasons/");
   const menu = page.getByRole("region", { name: "Juegos de inglés" });
-  await expect(menu.getByRole("button")).toHaveCount(8);
+  const vocabularyTab = page.getByRole("tab", { name: "Vocabulario" });
+  const grammarTab = page.getByRole("tab", { name: "Gramática" });
+  await expect(vocabularyTab).toHaveAttribute("aria-selected", "true");
+  await expect(menu.getByRole("button")).toHaveCount(7);
   await expect(menu.getByRole("button", { name: "Picture Match" })).toBeVisible();
   await page.screenshot({ path: "test-results/seasons-mobile.png", fullPage: true });
 
   const play = page.locator("#unit-game");
+  await expect(menu.getByRole("button", { name: "Build a Phrase" })).toHaveCount(0);
+  await vocabularyTab.focus();
+  await vocabularyTab.press("ArrowRight");
+  await expect(grammarTab).toBeFocused();
+  await expect(grammarTab).toHaveAttribute("aria-selected", "true");
+  await expect(menu.getByRole("button")).toHaveCount(1);
+  await menu.getByRole("button", { name: "Build a Phrase" }).click();
+  await expect(play.getByRole("heading", { name: "Build a Phrase" })).toBeVisible();
+  await expect(play.getByText("Ronda 1 de 22")).toBeVisible();
+  await vocabularyTab.click();
+  await expect(play).toBeHidden();
   for (const name of [
-    "Mystery Word", "Build a Phrase", "See It, Hear It, Spell It",
+    "Mystery Word", "See It, Hear It, Spell It",
     "Letter Scramble", "Word Hunt", "Look & Find", "Weather, Season or Activity?",
   ]) {
     await menu.getByRole("button", { name: new RegExp(name.replace("?", "\\?")) }).click();

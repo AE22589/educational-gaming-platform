@@ -58,6 +58,72 @@
   transform: rotate(-10deg);
 }
 
+.categorizedMenu {
+  position: relative;
+  margin-top: -15px;
+  padding: clamp(10px, 2vw, 21px);
+  border: 5px solid #fff;
+  border-radius: 28px 28px 34px 34px;
+  background: #f7f6ff;
+  box-shadow: 0 10px 24px #3a327325;
+}
+
+.gameTabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 470px;
+  margin: 0 auto clamp(12px, 2vw, 22px);
+  padding: 5px;
+  border: 1px solid #e1d7f6;
+  border-radius: 19px;
+  background: #ede6fa;
+}
+
+.gameTabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 1.5vw, 10px);
+  min-height: 48px;
+  padding: 5px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: #503478;
+  font-weight: 850;
+  font-size: clamp(.85rem, 3.9vw, 1.05rem);
+}
+
+.gameTabs button:hover { background: #e0d2f6; }
+.gameTabs button[aria-selected="true"] {
+  background: #6032bd;
+  color: #fff;
+  box-shadow: 0 3px 0 #44218c;
+}
+
+.tabIcon { font-size: 1.1em; }
+.tabCount {
+  min-width: 1.45em;
+  padding: 2px 3px;
+  border-radius: 999px;
+  background: #51328114;
+  font-size: .8em;
+  line-height: 1.2;
+  text-align: center;
+}
+.gameTabs button[aria-selected="true"] .tabCount { background: #ffffff30; }
+.emptyCategory { grid-column: 1 / -1; margin: 12px; text-align: center; }
+
+.categorizedMenu .catalog {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
 .catalog {
   position: relative;
   display: grid;
