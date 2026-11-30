@@ -701,4 +701,7 @@ English sports Bat illustration and use the animal artwork for Murciélago.
 
 ## Workbook game assignment source (2026-11-29)
 
+English World game menus open on Vocabulario and offer a Gramática tab.
+The workbook's `list_of_games.Category` classifies Build a Phrase as Grammar.
+
 Keep `list_of_games` as the Vocabulary and Grammar game catalog. Assign section and subsection games in `Books_main_sub_sections.GameTypes`; regenerate `curriculum.generated.json` after editing the workbook. Merge the two subject vocabulary sheets during import. Treat `Find Image` and `No image` as missing pictures rather than public paths. Preserve existing GitHub assets and functionality.

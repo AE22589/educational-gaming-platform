@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { usePronunciation } from "@/features/curriculum/use-pronunciation";
 import { normalizeWord, scramble, type VocabularyItem } from "./vocabulary";
 import { WordHunt } from "./WordHunt";
@@ -18,6 +18,11 @@ const gymnastics: VocabularyItem = {
   phrase: "I do gymnastics", sortPhrase: "do gymnastics",
 };
 
+const categories = [
+  { id: "vocabulary", label: "Vocabulario", icon: "🔤" },
+  { id: "grammar", label: "Gramática", icon: "💬" },
+] as const;
+
 function scienceVocabulary(vocabulary: VocabularyItem[], game: Game["id"]) {
   if (game === "food-sort" || game === "food-find") return getGroupedFoods(vocabulary);
   if (game === "phrase") {
@@ -29,13 +34,17 @@ function scienceVocabulary(vocabulary: VocabularyItem[], game: Game["id"]) {
   return vocabulary;
 }
 
-export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableGames }: {
+export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableGames, grammarGames }: {
   vocabulary: VocabularyItem[];
   pictureMatchVocabulary: VocabularyItem[];
   availableGames: string[];
   unit: PracticeUnit;
+  grammarGames?: readonly string[] | undefined;
 }) {
   const [game, setGame] = useState<Game | null>(null);
+  const [category, setCategory] = useState<(typeof categories)[number]["id"]>("vocabulary");
+  const tabsId = useId();
+  const tabButtons = useRef<(HTMLButtonElement | null)[]>([]);
   const [selection, setSelection] = useState(0);
   const [stars, setStars] = useState(0);
   const [bestScores, setBestScores] = useState<Partial<Record<Game["id"], number>>>({});
@@ -77,15 +86,26 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
   const science = unit === "healthy-habits";
   const menu = getPracticeGames(availableGames, unit).filter(({ id }) =>
     id === "match" ? pictureMatchVocabulary.length > 0 : !science || scienceVocabulary(vocabulary, id).length > 0);
+  const groupedMenu = {
+    vocabulary: menu.filter((entry) => !grammarGames?.includes(gameName(entry, unit))),
+    grammar: menu.filter((entry) => grammarGames?.includes(gameName(entry, unit))),
+  };
   const useSpanishClues = science && vocabulary.some(({ picture }) => !picture);
   const sorting = unit === "sports" && !vocabulary.some(({ word }) => word === gymnastics.word)
     ? [...vocabulary, gymnastics] : vocabulary;
   if (!menu.length) return <p>¡Las actividades estarán disponibles pronto!</p>;
 
-  return (
-    <>
-      <section className={styles.catalog} aria-label={science ? "Juegos de ciencias" : "Juegos de inglés"}>
-        {menu.map((entry) => {
+  function chooseCategory(next: typeof category) {
+    if (category === next) return;
+    setCategory(next);
+    setGame(null);
+  }
+
+  function renderMenu(entries: typeof menu) {
+    return (
+      <section className={styles.catalog} aria-label={grammarGames ? "Juegos de inglés" : "Juegos de ciencias"}>
+        {entries.length === 0 && <p className={styles.emptyCategory}>Todavía no hay juegos de esta categoría.</p>}
+        {entries.map((entry) => {
           const best = bestScores[entry.id];
           const questions = entry.id === "sort" ? sorting.length
             : entry.id === "match" ? pictureMatchVocabulary.length : vocabulary.length;
@@ -121,6 +141,44 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
           );
         })}
       </section>
+    );
+  }
+
+  return (
+    <>
+      {!grammarGames ? renderMenu(menu) : (
+        <div className={styles.categorizedMenu}>
+          <div className={styles.gameTabs} role="tablist" aria-label="Categorías de juegos">
+            {categories.map(({ id, label, icon }, index) => {
+              const selected = id === category;
+              const count = groupedMenu[id].length;
+              return (
+                <button key={id} type="button" role="tab" id={`${tabsId}-${id}`}
+                  aria-selected={selected} aria-controls={`${tabsId}-${id}-panel`} tabIndex={selected ? 0 : -1}
+                  ref={(button) => { tabButtons.current[index] = button; }}
+                  onClick={() => chooseCategory(id)}
+                  onKeyDown={(event) => {
+                    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+                    event.preventDefault();
+                    const target = event.key === "Home" ? 0 : event.key === "End" ? categories.length - 1 : 1 - index;
+                    chooseCategory(categories[target]!.id);
+                    tabButtons.current[target]?.focus();
+                  }}>
+                  <span className={styles.tabIcon} aria-hidden="true">{icon}</span>
+                  {label}
+                  <span className={styles.tabCount} aria-hidden="true">{count}</span>
+                </button>
+              );
+            })}
+          </div>
+          {categories.map(({ id }) => (
+            <div key={id} role="tabpanel" id={`${tabsId}-${id}-panel`}
+              aria-labelledby={`${tabsId}-${id}`} hidden={category !== id}>
+              {category === id && renderMenu(groupedMenu[id])}
+            </div>
+          ))}
+        </div>
+      )}
       {game && <div className={styles.starCounter} role="status" lang="en">
         <span aria-hidden="true">⭐</span> Stars <strong>{stars}</strong>
       </div>}

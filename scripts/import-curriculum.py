@@ -412,7 +412,13 @@ def export(workbook):
     printables = export_printables(sheets[PRINTABLES], units, books) if catalog == CATALOG and PRINTABLES in sheets else []
     if row_mappings:
         printables = export_row_printables(row_mappings, units, books)
-    return {"books": list(books.values()), "units": list(units.values()), "worksheets": printables}
+    grammar_games = [
+        fields["Game Name"]
+        for fields, _ in records(sheets["list_of_games"], "list_of_games", ("Game Name", "Category"), ())
+        if fields["Category"].casefold() == "grammar"
+    ] if "list_of_games" in sheets else []
+    return {"books": list(books.values()), "units": list(units.values()),
+            "worksheets": printables, "grammarGames": grammar_games}
 
 
 def main():

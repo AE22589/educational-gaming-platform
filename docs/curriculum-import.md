@@ -8,6 +8,10 @@ Errors identify the workbook cell where possible and leave the previous
 `src/features/curriculum/curriculum.generated.json` in place. Review the workbook
 and generated public fields before release.
 
+English World game menus use the `list_of_games` categories for the
+Vocabulario and Gramática tabs. Keep game names consistent with their
+`GameTypes` assignments. Build a Phrase is categorized as Grammar.
+
 ## Sections and subsections
 
 Use the `Books_main_sub_sections` tab and keep rows in display order.

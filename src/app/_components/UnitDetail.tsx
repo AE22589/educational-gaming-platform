@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getBook, getSectionTone, units } from "@/features/curriculum/catalog";
+import { getBook, getSectionTone, grammarGames, units } from "@/features/curriculum/catalog";
 import { getSectionTranslation } from "@/features/curriculum/section-translations";
 import { UnitGames } from "../englishworld/sports/UnitGames";
 import { getPictureMatchVocabulary, getPracticeVocabulary } from "../englishworld/sports/unit-content";
@@ -19,6 +19,7 @@ export function UnitDetail({ unitId, subsectionId }: { unitId: string; subsectio
   const subsection = unit.subsections.find(({ id }) => id === subsectionId);
   if (subsectionId && !subsection) notFound();
   const { world } = getBook(unit.bookId);
+  const englishGrammarGames = world === "englishworld" ? grammarGames : undefined;
   const sectionHref = `/unit/${unit.id}/`;
   const translation = getSectionTranslation(unit.id);
   const printWorksheets = <PrintWorksheetsLink sectionId={unit.id} subsectionId={subsection?.stableId ?? subsection?.id} />;
@@ -48,7 +49,8 @@ export function UnitDetail({ unitId, subsectionId }: { unitId: string; subsectio
         {games.length > 0 && vocabulary.length > 0 ? (
           <div className={practiceStyles.page}>
             <UnitGames unit={practice} vocabulary={getPracticeVocabulary({ ...unit, vocabulary }, practice)}
-              pictureMatchVocabulary={getPictureMatchVocabulary(vocabulary)} availableGames={games} />
+              pictureMatchVocabulary={getPictureMatchVocabulary(vocabulary)} availableGames={games}
+              grammarGames={englishGrammarGames} />
           </div>
         ) : (
           <section className={topicStyles.empty} aria-labelledby="subsection-games-title">
@@ -113,7 +115,8 @@ export function UnitDetail({ unitId, subsectionId }: { unitId: string; subsectio
       {activity === "body" && <Link className={`home-tile-button ${styles.button}`} href="/scienceworld/body/">{bodyGame}</Link>}
       {practice && (activity !== "body" || unit.vocabulary.some(({ image }) => image)) &&
         <UnitGames unit={practice} vocabulary={getPracticeVocabulary(unit, practice)}
-          pictureMatchVocabulary={getPictureMatchVocabulary(unit.vocabulary)} availableGames={games} />}
+          pictureMatchVocabulary={getPictureMatchVocabulary(unit.vocabulary)} availableGames={games}
+          grammarGames={englishGrammarGames} />}
       {!activity && <p>¡Las actividades estarán disponibles pronto!</p>}
     </section>
   );
