@@ -115,6 +115,23 @@
 .gameTabs button[aria-selected="true"] .tabCount { background: #ffffff30; }
 .emptyCategory { grid-column: 1 / -1; margin: 12px; text-align: center; }
 
+.grammarPrompt {
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto 18px;
+  padding: 12px 20px;
+  border: 2px solid #e1d7f6;
+  border-radius: 17px;
+  background: #f7f2ff;
+  font-size: clamp(1.05rem, 3.5vw, 1.4rem);
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+.grammarBlank { color: #6032bd; }
+.grammarMistake { color: #873518; text-decoration: underline; text-underline-offset: .18em; }
+.page .tile[data-answer="correct"] { background: #d7f4df; color: #1b5831; opacity: 1; }
+.page .tile[data-answer="retry"] { background: #ffe8d9; color: #743715; }
+
 .categorizedMenu .catalog {
   margin: 0;
   padding: 0;

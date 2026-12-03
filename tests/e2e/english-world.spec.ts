@@ -1,5 +1,87 @@
 import data from "../../src/features/curriculum/curriculum.generated.json" with { type: "json" };
 import { expect, test } from "@playwright/test";
+import { getGrammarPractice } from "../../src/features/curriculum/grammar-practice";
+
+for (const unit of data.units.filter(({ id }) => id.startsWith("english-") && !id.endsWith("s00"))) {
+  test(`${unit.title} opens the five unit grammar games`, async ({ page }) => {
+    const practice = getGrammarPractice(unit.id)!;
+    await page.goto(`/unit/${unit.id}/`);
+    await page.getByRole("tab", { name: "Gramática" }).click();
+    const menu = page.getByRole("tabpanel", { name: "Gramática" });
+    await expect(menu.getByRole("button")).toHaveCount(5);
+    const activity = page.locator("#unit-game");
+    await menu.getByRole("button", { name: /Build a Phrase/ }).click();
+    await expect(activity.getByText(practice.phrases[0]![2], { exact: true })).toBeVisible();
+    await expect(activity.getByText(`Ronda 1 de ${practice.phrases.length}`)).toBeVisible();
+    for (const [mode, title] of [
+      ["fill-blank", "Fill in the Blanks"], ["choose-answer", "Choose the Correct Answer"],
+      ["fix-mistake", "Fix the Mistake"], ["grammar-sort", unit.id.endsWith("s01") ? "Go or Play?" : "Grammar Sort"],
+    ] as const) {
+      await menu.getByRole("button", { name: title }).click();
+      const [prompt, answer] = practice[mode][0]!;
+      await expect(activity.getByText(prompt.replaceAll("[", "").replaceAll("]", ""), { exact: true })).toBeVisible();
+      await activity.getByRole("button", { name: answer, exact: true }).click();
+      await expect(activity.getByText("¡Muy bien!", { exact: true })).toBeVisible();
+    }
+  });
+}
+
+test("English grammar activities accept answers, give feedback, and switch between games", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/englishworld/sports/");
+  await page.getByRole("tab", { name: "Gramática" }).click();
+  await page.getByRole("button", { name: /Fill in the Blanks/ }).click();
+  const game = page.locator("#unit-game");
+  await expect(game.getByText("I ___ play hockey.")).toBeVisible();
+  await game.getByRole("button", { name: "doesn't", exact: true }).click();
+  await expect(game.getByText("Casi. ¡Inténtalo otra vez!")).toBeVisible();
+  await game.getByRole("button", { name: "don't", exact: true }).click();
+  await expect(game.getByText("I don't play hockey.")).toBeVisible();
+  await game.getByRole("button", { name: "Continuar →" }).click();
+  const sports = getGrammarPractice("english-2-b1-s01")!;
+  await expect(game.getByText(`Ronda 2 de ${sports["fill-blank"].length}`)).toBeVisible();
+  await page.getByRole("button", { name: /Choose the Correct Answer/ }).click();
+  await expect(game.getByText("Have you got a helmet?", { exact: true })).toBeVisible();
+  await expect(game.getByText("Choose the correct yes answer.")).toHaveCount(0);
+  await game.getByRole("button", { name: "Yes, I have.", exact: true }).click();
+  await expect(game.getByText("¡Muy bien!")).toBeVisible();
+  await expect(game.getByText(`Ronda 1 de ${sports["choose-answer"].length}`)).toBeVisible();
+  await game.getByRole("button", { name: "Continuar →" }).click();
+  await expect(game.getByText("Can I play football?", { exact: true })).toBeVisible();
+  await game.getByRole("button", { name: "Yes, you can.", exact: true }).click();
+  await expect(game.getByText("¡Muy bien!", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: /Fix the Mistake/ }).click();
+  await game.getByRole("button", { name: "plays", exact: true }).click();
+  await expect(game.getByText("She plays tennis every Saturday.", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: /Go or Play\?/ }).click();
+  await game.getByRole("button", { name: "Play", exact: true }).click();
+  await expect(game.getByText("play badminton", { exact: true })).toBeVisible();
+  await game.getByRole("button", { name: "Continuar →" }).click();
+  await game.getByRole("button", { name: "Go", exact: true }).click();
+  await expect(game.getByText("go swimming", { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test("Sports phrase tiles mix statements and questions", async ({ page }) => {
+  await page.goto("/englishworld/sports/");
+  await page.getByRole("tab", { name: "Gramática" }).click();
+  await page.getByRole("button", { name: /Build a Phrase/ }).click();
+  const game = page.locator("#unit-game");
+  const tiles = game.getByRole("group", { name: "Palabras disponibles" });
+  for (const [phrase, clue] of [
+    ["I play badminton", "Juego al bádminton."],
+    ["Have you got a helmet?", "¿Tienes casco?"],
+  ] as const) {
+    await expect(game.getByText(clue, { exact: true })).toBeVisible();
+    expect(await tiles.getByRole("button").allTextContents()).not.toEqual(phrase.split(" "));
+    for (const word of phrase.split(" ")) {
+      await tiles.getByRole("button", { name: word, exact: true }).click();
+    }
+    await game.getByRole("button", { name: "Check", exact: true }).click();
+    await expect(game.getByText("¡Muy bien!", { exact: false })).toBeVisible();
+    await game.getByRole("button", { name: "Continuar →" }).click();
+  }
+});
 
 test("English World has two rows of five desktop cards and links illustrated units", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -70,10 +152,10 @@ test("Seasons opens eight eligible games and uses its own workbook vocabulary", 
   await vocabularyTab.press("ArrowRight");
   await expect(grammarTab).toBeFocused();
   await expect(grammarTab).toHaveAttribute("aria-selected", "true");
-  await expect(menu.getByRole("button")).toHaveCount(1);
+  await expect(menu.getByRole("button")).toHaveCount(5);
   await menu.getByRole("button", { name: "Build a Phrase" }).click();
   await expect(play.getByRole("heading", { name: "Build a Phrase" })).toBeVisible();
-  await expect(play.getByText("Ronda 1 de 22")).toBeVisible();
+  await expect(play.getByText("Ronda 1 de 6")).toBeVisible();
   await vocabularyTab.click();
   await expect(play).toBeHidden();
   for (const name of [

@@ -12,6 +12,19 @@ English World game menus use the `list_of_games` categories for the
 Vocabulario and Gramática tabs. Keep game names consistent with their
 `GameTypes` assignments. Build a Phrase is categorized as Grammar.
 
+The five English grammar games use question and phrase sets in
+`src/features/curriculum/grammar-practice.ts`. Write prompts against the unit's
+`english_grammar` learning points and its vocabulary. Each quiz round lists
+the correct answer first, followed by its alternatives. Each phrase round
+links a workbook vocabulary term to a sentence and a Spanish clue.
+Basics (Unit 0) is vocabulary-only.
+
+`src/features/curriculum/grammar-topic-questions.json` maps each
+`english_grammar.Grammar ID` to at least one playable question. The importer
+checks that every listed topic has a question and that all question IDs exist in
+the workbook. Prompts with one blank appear in Fill in the Blanks. Other prompts
+appear in Choose the Correct Answer.
+
 ## Sections and subsections
 
 Use the `Books_main_sub_sections` tab and keep rows in display order.

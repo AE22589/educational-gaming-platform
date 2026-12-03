@@ -1,4 +1,5 @@
 import type { CurriculumUnit } from "@/features/curriculum/catalog";
+import type { GrammarPhrase } from "@/features/curriculum/grammar-practice";
 import type { VocabularyItem } from "./vocabulary";
 
 import type { PracticeUnit } from "./game-menu";
@@ -21,6 +22,19 @@ const sportPhrases: Record<string, [group: string, phrase: string, sortPhrase?: 
   "knee pads": ["Wear", "I wear knee pads"],
   "elbow pads": ["Wear", "I wear elbow pads"],
 };
+
+export function getGrammarPhraseVocabulary(vocabulary: VocabularyItem[], phrases: readonly GrammarPhrase[]): VocabularyItem[] {
+  const items = new Map(vocabulary.map((item) => [item.word, item]));
+  return phrases.flatMap(([word, phrase, phraseClue]) => {
+    const item = items.get(word.toLowerCase());
+    if (!item) return [];
+    const { phraseAudioPath, ...vocabularyItem } = item;
+    return [{
+      ...vocabularyItem, phrase, phraseClue,
+      ...(item.phrase === phrase && phraseAudioPath ? { phraseAudioPath } : {}),
+    }];
+  });
+}
 
 const seasons = new Set(["spring", "summer", "autumn", "winter"]);
 const seasonPictures: Record<string, string> = {

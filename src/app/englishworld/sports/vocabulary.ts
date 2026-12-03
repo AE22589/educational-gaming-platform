@@ -4,6 +4,7 @@ export type VocabularyItem = {
   picture: string | undefined;
   audioPath?: string;
   phraseAudioPath?: string;
+  phraseClue?: string;
   phrase: string;
   group: string;
   sortPhrase?: string;
