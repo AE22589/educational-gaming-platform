@@ -12,6 +12,7 @@ from curriculum_xlsx import worksheets
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "src/features/curriculum/curriculum.generated.json"
+GRAMMAR_QUESTIONS = OUTPUT.with_name("grammar-topic-questions.json")
 CATALOG = "Books_sections_games"
 ROW_CATALOG = "Books_main_sub_sections"
 VOCABULARY = "vocabulary_list"
@@ -27,9 +28,13 @@ COMMON_GAMES = {
     *PRACTICE_GAMES.values(), "Look & Find",
 }
 FOOD_GROUP_GAMES = {"Food Group Sort", "Find the Food"}
+GRAMMAR_QUIZZES = {"Fill in the Blanks", "Choose the Correct Answer", "Fix the Mistake"}
+ENGLISH_GRAMMAR_UNITS = {f"english-2-b1-s{number:02}" for number in range(1, 10)}
 IMPLEMENTED = {
-    "english-2-b1-s01": COMMON_GAMES | {"Play, Go, Do, Wear?"},
-    "english-2-b1-s02": COMMON_GAMES | {"Weather, Season or Activity?"},
+    **{unit_id: (COMMON_GAMES - {"Look & Find"}) | GRAMMAR_QUIZZES | {"Grammar Sort"}
+       for unit_id in ENGLISH_GRAMMAR_UNITS},
+    "english-2-b1-s01": COMMON_GAMES | GRAMMAR_QUIZZES | {"Go or Play?", "Play, Go, Do, Wear?"},
+    "english-2-b1-s02": COMMON_GAMES | GRAMMAR_QUIZZES | {"Grammar Sort", "Weather, Season or Activity?"},
     HEALTHY_HABITS: set(PRACTICE_GAMES.values()),
     "science-2-b2-s01": {"Misión: partes del cuerpo"},
 }
@@ -271,8 +276,36 @@ def reuse_vocabulary_images(units):
             row["image"] = images.get(image_key(row), "")
 
 
+def validate_grammar_questions(rows):
+    question_sets = json.loads(GRAMMAR_QUESTIONS.read_text(encoding="utf-8"))
+    topic_ids = set()
+    for fields, at in records(rows, "english_grammar", ("Grammar ID", "Section ID"), ()):
+        topic_id, section_id = fields["Grammar ID"], fields["Section ID"]
+        if section_id == "english-2-b1-s00":
+            continue
+        if not topic_id.startswith(section_id + "-g") or topic_id in topic_ids:
+            raise ValueError(f"{at('Grammar ID')}: invalid or duplicate grammar ID {topic_id}")
+        topic_ids.add(topic_id)
+        questions = question_sets.get(topic_id)
+        if not isinstance(questions, list) or not questions:
+            raise ValueError(f"{at('Grammar ID')}: add a playable question for {topic_id}")
+        for question in questions:
+            if (not isinstance(question, list) or len(question) < 3
+                    or not all(isinstance(part, str) and part.strip() for part in question)
+                    or len(set(question[1:])) != len(question[1:])
+                    or question[0].count("___") > 1):
+                raise ValueError(f"{at('Grammar ID')}: invalid question for {topic_id}")
+    extra_topics = sorted(question_sets.keys() - topic_ids)
+    if extra_topics:
+        raise ValueError(f"english_grammar: questions reference unknown topics: {', '.join(extra_topics)}")
+    return len(topic_ids)
+
+
 def export(workbook):
     sheets = {name: rows for name, _, rows in worksheets(workbook)}
+    if "english_grammar" in sheets:
+        count = validate_grammar_questions(sheets["english_grammar"])
+        print(f"Verified playable questions for {count} English grammar topics")
     if VOCABULARY not in sheets and any(name in sheets for name in ("english_vocabulary_list", "science_vocabulary_list")):
         # Both subject sheets use stable section and subsection IDs.
         merged = {1: {"A": "Section ID", "B": "Sub Section ID",

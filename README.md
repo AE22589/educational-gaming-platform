@@ -1,7 +1,7 @@
 # Animal Adventure
 
 Animal Adventure is a Spanish-language learning app for children learning English
-vocabulary. The visible product brand in the UI is **CHISPITAS**. The app is a
+vocabulary and grammar. The visible product brand in the UI is **CHISPITAS**. The app is a
 static site published to GitHub Pages; it is still a development preview and has
 not been approved for a child pilot.
 
@@ -10,6 +10,9 @@ Live preview: https://ae22589.github.io/educational-gaming-platform/
 ## What works today
 
 - **Home** (`/`): illustrated CHISPITAS home page with the real star balance.
+- **English World** (`/englishworld/`): workbook-driven vocabulary practice and
+  five grammar games in each of Units 1–9. Let's Learn the Basics offers
+  vocabulary practice.
 - **My Amazing Body!**: the playable silent body-parts matching mission in Science World
   (`/scienceworld/body/`, nine English words in two rounds). The animal
   picture-selection mission (`/learn/animals-01`) is still a placeholder.

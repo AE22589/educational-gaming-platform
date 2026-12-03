@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import type { GrammarPractice, GrammarQuestion, GrammarQuizId } from "@/features/curriculum/grammar-practice";
 import { usePronunciation } from "@/features/curriculum/use-pronunciation";
 import { normalizeWord, scramble, type VocabularyItem } from "./vocabulary";
 import { WordHunt } from "./WordHunt";
@@ -8,7 +9,8 @@ import { SpellAndSpot } from "./SpellAndSpot";
 import { SortWords } from "./SortWords";
 import { SportsPicture } from "./SportsPicture";
 import { FoodGroupRound, getGroupedFoods } from "./FoodGroupRound";
-import { gameName, getPracticeGames, type Game, type PracticeUnit } from "./game-menu";
+import { gameName, getPracticeGames, isGrammarQuiz, type Game, type PracticeUnit } from "./game-menu";
+import { getGrammarPhraseVocabulary } from "./unit-content";
 import { playRetrySound } from "./answer-sound";
 import styles from "./sports.module.css";
 
@@ -34,12 +36,14 @@ function scienceVocabulary(vocabulary: VocabularyItem[], game: Game["id"]) {
   return vocabulary;
 }
 
-export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableGames, grammarGames }: {
+export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableGames, grammarGames, grammarPractice, vocabularyOnly }: {
   vocabulary: VocabularyItem[];
   pictureMatchVocabulary: VocabularyItem[];
   availableGames: string[];
   unit: PracticeUnit;
   grammarGames?: readonly string[] | undefined;
+  grammarPractice?: GrammarPractice | undefined;
+  vocabularyOnly?: boolean;
 }) {
   const [game, setGame] = useState<Game | null>(null);
   const [category, setCategory] = useState<(typeof categories)[number]["id"]>("vocabulary");
@@ -84,11 +88,17 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
   }
 
   const science = unit === "healthy-habits";
-  const menu = getPracticeGames(availableGames, unit).filter(({ id }) =>
-    id === "match" ? pictureMatchVocabulary.length > 0 : !science || scienceVocabulary(vocabulary, id).length > 0);
+  const grammarPhrases = grammarPractice ? getGrammarPhraseVocabulary(vocabulary, grammarPractice.phrases) : [];
+  const menu = getPracticeGames(availableGames, unit).filter(({ id }) => {
+    if (isGrammarQuiz(id)) return Boolean(grammarPractice?.[id]?.length);
+    if (id === "match") return pictureMatchVocabulary.length > 0;
+    return !science || scienceVocabulary(vocabulary, id).length > 0;
+  });
+  const isGrammar = (entry: (typeof menu)[number]) =>
+    grammarGames?.includes(gameName(entry, unit));
   const groupedMenu = {
-    vocabulary: menu.filter((entry) => !grammarGames?.includes(gameName(entry, unit))),
-    grammar: menu.filter((entry) => grammarGames?.includes(gameName(entry, unit))),
+    vocabulary: menu.filter((entry) => !isGrammar(entry)),
+    grammar: menu.filter(isGrammar),
   };
   const useSpanishClues = science && vocabulary.some(({ picture }) => !picture);
   const sorting = unit === "sports" && !vocabulary.some(({ word }) => word === gymnastics.word)
@@ -107,15 +117,19 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
         {entries.length === 0 && <p className={styles.emptyCategory}>Todavía no hay juegos de esta categoría.</p>}
         {entries.map((entry) => {
           const best = bestScores[entry.id];
-          const questions = entry.id === "sort" ? sorting.length
+          const questions = isGrammarQuiz(entry.id) ? grammarPractice?.[entry.id]?.length ?? 0
+            : entry.id === "phrase" && grammarPhrases.length ? grammarPhrases.length
+            : entry.id === "sort" ? sorting.length
             : entry.id === "match" ? pictureMatchVocabulary.length : vocabulary.length;
           const seasonalSort = unit === "seasons" && entry.id === "sort";
+          const sportsGrammarSort = unit === "sports" && entry.id === "grammar-sort";
           const name = gameName(entry, unit);
-          const description = seasonalSort ? "Clasifica el tiempo, las estaciones y las actividades."
+          const description = sportsGrammarSort ? "Elige el verbo que va con cada deporte."
+            : seasonalSort ? "Clasifica el tiempo, las estaciones y las actividades."
             : entry.id === "match" && useSpanishClues ? "Une cada imagen con su palabra."
             : entry.description;
           const art = unit === "seasons" && entry.id === "match" ? "🖼️ ☀️"
-            : seasonalSort ? "☀️ 🍂" : entry.art;
+            : sportsGrammarSort ? "🚲 🏸" : seasonalSort ? "☀️ 🍂" : entry.art;
           return (
             <button key={entry.id} type="button" className={styles.card} data-color={entry.color}
               aria-expanded={game?.id === entry.id} aria-controls="unit-game"
@@ -146,7 +160,7 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
 
   return (
     <>
-      {!grammarGames ? renderMenu(menu) : (
+      {vocabularyOnly ? renderMenu(groupedMenu.vocabulary) : !grammarGames ? renderMenu(menu) : (
         <div className={styles.categorizedMenu}>
           <div className={styles.gameTabs} role="tablist" aria-label="Categorías de juegos">
             {categories.map(({ id, label, icon }, index) => {
@@ -187,7 +201,9 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
           <>
             <h2 id="unit-game-title" ref={heading} tabIndex={-1} lang="en">{game.name}</h2>
             <Activity key={selection} game={game} matchOrder={matchOrder}
+              grammarQuestions={isGrammarQuiz(game.id) ? grammarPractice?.[game.id] : undefined}
               vocabulary={game.id === "match" ? pictureMatchVocabulary
+                : game.id === "phrase" && grammarPhrases.length ? grammarPhrases
                 : science ? scienceVocabulary(vocabulary, game.id) : game.id === "sort" ? sorting : vocabulary} unit={unit}
               onComplete={(score) => complete(game.id, score)} onMatchRetry={playMatchRetry}
               onStar={() => setStars((count) => count + 1)} />
@@ -198,23 +214,24 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
   );
 }
 
-function Activity({ game, matchOrder, vocabulary, unit, onComplete, onMatchRetry, onStar }: {
+function Activity({ game, matchOrder, vocabulary, unit, grammarQuestions, onComplete, onMatchRetry, onStar }: {
   game: Game;
   matchOrder: VocabularyItem[];
   vocabulary: VocabularyItem[];
   unit: PracticeUnit;
+  grammarQuestions: readonly GrammarQuestion[] | undefined;
   onComplete: (score: number) => void;
   onMatchRetry: () => void;
   onStar: () => void;
 }) {
   const [round, setRound] = useState(0);
-  const [words, setWords] = useState(matchOrder);
+  const [words, setWords] = useState(game.id === "match" ? matchOrder : vocabulary);
   const [mistakes, setMistakes] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
   const run = useRef({ solved: 0, firstTry: 0, missed: false });
   const progress = useRef<HTMLParagraphElement>(null);
   const { play, stop } = usePronunciation();
-  const questions = vocabulary.length;
+  const questions = grammarQuestions?.length ?? vocabulary.length;
   const total = game.id === "hunt" ? Math.ceil(questions / 4) : questions;
 
   function recordAnswer(correct: boolean, audioPath?: string) {
@@ -240,7 +257,10 @@ function Activity({ game, matchOrder, vocabulary, unit, onComplete, onMatchRetry
     run.current = { solved: 0, firstTry: 0, missed: false };
     setCorrectCount(0);
     setMistakes(0);
-    setWords(matchOrder);
+    if (game.id === "match") setWords(matchOrder);
+    if (game.id === "phrase" && vocabulary.some(({ phraseClue }) => phraseClue)) {
+      setWords((previous) => scramble(previous, Math.floor(Math.random() * 0x100000000)));
+    }
     advance(0);
   }
 
@@ -263,6 +283,8 @@ function Activity({ game, matchOrder, vocabulary, unit, onComplete, onMatchRetry
           <p>¡Muy bien! Has completado todas las rondas.</p>
           <button className={styles.primary} onClick={replay}>Volver a jugar</button>
         </div>
+      ) : isGrammarQuiz(game.id) ? (
+        <GrammarRound key={round} question={grammarQuestions![round]!} mode={game.id} sports={unit === "sports"} {...roundProps} />
       ) : game.id === "hunt" ? (
         <WordHunt key={round} vocabulary={vocabulary} {...roundProps} />
       ) : game.id === "spot" ? (
@@ -273,7 +295,7 @@ function Activity({ game, matchOrder, vocabulary, unit, onComplete, onMatchRetry
         <FoodGroupRound key={round} mode={game.id} vocabulary={vocabulary} {...roundProps} />
       ) : (
         <VocabularyRound key={round} id={game.id}
-          vocabulary={vocabulary} item={(game.id === "match" ? words : vocabulary)[round]!}
+          vocabulary={vocabulary} item={(game.id === "match" || game.id === "phrase" ? words : vocabulary)[round]!}
           spanishControls={unit === "healthy-habits"} {...roundProps} />
       )}
       <div className={styles.results} role="status">
@@ -284,8 +306,63 @@ function Activity({ game, matchOrder, vocabulary, unit, onComplete, onMatchRetry
   );
 }
 
+const grammarInstructions: Record<GrammarQuizId, string> = {
+  "fill-blank": "Elige la opción que completa la frase.",
+  "choose-answer": "Elige la respuesta correcta.",
+  "fix-mistake": "Elige con qué palabra corregir la parte señalada.",
+  "grammar-sort": "Lee la tarjeta y elige su grupo.",
+};
+
+function GrammarRound({ question, mode, sports, round, onAnswer, onNext }: {
+  question: GrammarQuestion;
+  mode: GrammarQuizId;
+  sports: boolean;
+  round: number;
+  onAnswer: (correct: boolean) => void;
+  onNext: () => void;
+}) {
+  const [picked, setPicked] = useState<string>();
+  const [prompt, answer, ...distractors] = question;
+  const choices = [answer, ...distractors];
+  const options = mode === "grammar-sort" ? choices.sort() : scramble(choices, round + 7);
+  const sportsSort = mode === "grammar-sort" && sports;
+  const correct = picked === answer;
+  const replacement = mode === "fill-blank" ? /(___)/ : /\[([^\]]+)\]/;
+  const [before, target, after] = prompt.split(replacement);
+  const nextButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (correct) nextButton.current?.focus();
+  }, [correct]);
+
+  return (
+    <>
+      <p className={styles.prompt}>{sportsSort ? "¿Qué verbo va con este deporte?" : grammarInstructions[mode]}</p>
+      <p className={styles.grammarPrompt} lang="en">
+        {mode === "fill-blank" || mode === "fix-mistake" ? (
+          <>{before}<span className={mode === "fix-mistake" && !correct ? styles.grammarMistake : styles.grammarBlank}
+            aria-label={mode === "fill-blank" && !correct ? "blank" : undefined}>{correct ? answer : target}</span>{after}</>
+        ) : sportsSort && correct ? `${answer.toLowerCase()} ${prompt}` : prompt}
+      </p>
+      <div className={styles.choices} lang="en">
+        {options.map((option) => (
+          <button key={option} type="button" className={styles.tile} disabled={correct}
+            lang={["Ahora", "Gustos", "Norma"].includes(option) ? "es" : undefined}
+            data-answer={picked === option ? (correct ? "correct" : "retry") : undefined}
+            onClick={() => {
+              setPicked(option);
+              onAnswer(option === answer);
+            }}>{option}</button>
+        ))}
+      </div>
+      <p className={styles.feedback} role="status">{correct ? "¡Muy bien!" : picked ? "Casi. ¡Inténtalo otra vez!" : ""}</p>
+      {correct && <button ref={nextButton} className={styles.primary} onClick={onNext}>Continuar →</button>}
+    </>
+  );
+}
+
 function VocabularyRound({ id, round, item, vocabulary, spanishControls, onAnswer, onNext }: {
-  id: Exclude<Game["id"], "hunt" | "spot" | "sort" | "food-sort" | "food-find">;
+  id: Exclude<Game["id"], "hunt" | "spot" | "sort" | "food-sort" | "food-find" | GrammarQuizId>;
   round: number;
   item: VocabularyItem;
   vocabulary: VocabularyItem[];
@@ -348,6 +425,7 @@ function VocabularyRound({ id, round, item, vocabulary, spanishControls, onAnswe
         scramble: "Toca las letras en el orden correcto. Junta las palabras si hay más de una.",
       }[id]}</p>
       <SportsPicture item={item} />
+      {id === "phrase" && item.phraseClue && <p className={styles.grammarPrompt} lang="es">{item.phraseClue}</p>}
       {audioPath && (
         <audio ref={pronunciation} preload="none" src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${audioPath}`} />
       )}

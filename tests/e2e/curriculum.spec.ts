@@ -284,7 +284,7 @@ for (const unit of [
       await expect(page.getByText("Stars 0")).toBeVisible();
     }
     await page.getByRole("tab", { name: "Gramática" }).click();
-    await expect(menu.getByRole("button")).toHaveCount(1);
+    await expect(menu.getByRole("button")).toHaveCount(5);
     await menu.getByRole("button", { name: "Build a Phrase" }).click();
     await expect(page.getByRole("heading", { name: "Build a Phrase", exact: true })).toBeVisible();
   });
@@ -320,6 +320,8 @@ for (const section of [
       await expect(match.locator("img")).toBeVisible();
       await expect(match.getByText("Ronda 1 de 34")).toBeVisible();
     } else {
+      await expect(page.getByRole("tab", { name: "Gramática" })).toHaveCount(0);
+      await expect(page.getByRole("button", { name: "Build a Phrase" })).toHaveCount(0);
       await page.getByRole("button", { name: "Picture Match" }).click();
       const match = page.getByRole("region", { name: "Picture Match" });
       await expect(match.getByText("Ronda 1 de 13")).toBeVisible();

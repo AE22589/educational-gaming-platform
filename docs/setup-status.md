@@ -312,7 +312,12 @@ content. Review artwork rights before any child pilot.
 ## Workbook game menus (2026-11-29)
 
 The current `SectionList.xlsx` uses `Books_main_sub_sections.GameTypes` for each section or subsection menu. The generated curriculum was refreshed from the English and Science vocabulary sheets; its game assignments match the workbook rows. Picture Match uses only entries with a valid public image. Games without an implemented activity remain unavailable until built.
-# English World game categories
+## English World game categories
 
-Playable English World game lists show Vocabulario and Gramática tabs.
-Build a Phrase appears in Gramática wherever the workbook assigns the game.
+English Units 1–9 offer Build a Phrase, Fill in the Blanks, Choose the Correct
+Answer, Fix the Mistake and a unit-specific Grammar Sort in Gramática.
+The Sports sorting game is titled Go or Play? Basics (Unit 0) and its topics
+offer vocabulary practice.
+Fill in the Blanks and Choose the Correct Answer include rounds for every
+workbook grammar topic in Units 1–9. The 71 topic IDs have 95 dedicated
+questions, with 316 total rounds across the five games.

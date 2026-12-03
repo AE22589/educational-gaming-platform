@@ -757,7 +757,11 @@
         "Letter Scramble",
         "Word Hunt",
         "Look & Find",
-        "Play, Go, Do, Wear?"
+        "Play, Go, Do, Wear?",
+        "Fill in the Blanks",
+        "Choose the Correct Answer",
+        "Fix the Mistake",
+        "Go or Play?"
       ],
       "subsections": [],
       "vocabulary": [
@@ -892,7 +896,11 @@
         "Letter Scramble",
         "Word Hunt",
         "Look & Find",
-        "Weather, Season or Activity?"
+        "Weather, Season or Activity?",
+        "Fill in the Blanks",
+        "Choose the Correct Answer",
+        "Fix the Mistake",
+        "Grammar Sort"
       ],
       "subsections": [],
       "vocabulary": [
@@ -1067,7 +1075,11 @@
         "Build a Phrase",
         "See It, Hear It, Spell It",
         "Letter Scramble",
-        "Word Hunt"
+        "Word Hunt",
+        "Fill in the Blanks",
+        "Choose the Correct Answer",
+        "Fix the Mistake",
+        "Grammar Sort"
       ],
       "subsections": [],
       "vocabulary": [
@@ -1501,7 +1513,11 @@
         "Build a Phrase",
         "See It, Hear It, Spell It",
         "Letter Scramble",
-        "Word Hunt"
+        "Word Hunt",
+        "Fill in the Blanks",
+        "Choose the Correct Answer",
+        "Fix the Mistake",
+        "Grammar Sort"
       ],
       "subsections": [],
       "vocabulary": [
@@ -1886,7 +1902,11 @@
         "Build a Phrase",
         "See It, Hear It, Spell It",
         "Letter Scramble",
-        "Word Hunt"
+        "Word Hunt",
+        "Fill in the Blanks",
+        "Choose the Correct Answer",
+        "Fix the Mistake",
+        "Grammar Sort"
       ],
       "subsections": [],
       "vocabulary": [
@@ -2271,7 +2291,11 @@
         "Build a Phrase",
         "See It, Hear It, Spell It",
         "Letter Scramble",
-        "Word Hunt"
+        "Word Hunt",
+        "Fill in the Blanks",
+        "Choose the Correct Answer",
+        "Fix the Mistake",
+        "Grammar Sort"
       ],
       "subsections": [],
       "vocabulary": [
@@ -2698,7 +2722,11 @@
         "Build a Phrase",
         "See It, Hear It, Spell It",
         "Letter Scramble",
-        "Word Hunt"
+        "Word Hunt",
+        "Fill in the Blanks",
+        "Choose the Correct Answer",
+        "Fix the Mistake",
+        "Grammar Sort"
       ],
       "subsections": [],
       "vocabulary": [
@@ -3034,7 +3062,11 @@
         "Build a Phrase",
         "See It, Hear It, Spell It",
         "Letter Scramble",
-        "Word Hunt"
+        "Word Hunt",
+        "Fill in the Blanks",
+        "Choose the Correct Answer",
+        "Fix the Mistake",
+        "Grammar Sort"
       ],
       "subsections": [],
       "vocabulary": [
@@ -3391,7 +3423,11 @@
         "Build a Phrase",
         "See It, Hear It, Spell It",
         "Letter Scramble",
-        "Word Hunt"
+        "Word Hunt",
+        "Fill in the Blanks",
+        "Choose the Correct Answer",
+        "Fix the Mistake",
+        "Grammar Sort"
       ],
       "subsections": [],
       "vocabulary": [
@@ -9207,6 +9243,11 @@
   ],
   "grammarGames": [
     "Build a Phrase",
-    "Multiple Choice Questions"
+    "Multiple Choice Questions",
+    "Fill in the Blanks",
+    "Choose the Correct Answer",
+    "Fix the Mistake",
+    "Grammar Sort",
+    "Go or Play?"
   ]
 }
