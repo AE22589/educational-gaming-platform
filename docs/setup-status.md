@@ -1,8 +1,17 @@
 # Current setup status - 2026-11-05
 
+## Homepage and Social Science World
+
+The local homepage links to the four requested destinations and the published
+Adventure Map. The body-parts mission opens from Science World Section 1. The
+Social Science World homepage tile depicts a neighborhood on a globe. Its
+catalog displays six workbook sections with Spanish
+descriptions. Those sections have no playable activities in the workbook.
+
 ## English vocabulary illustrations - 2026-11-28
 
-Ten English vocabulary illustrations and 23 workbook image links are ready in the repository. The site importer still expects the old vocabulary tab and fails with the split workbook.
+Ten English vocabulary illustrations and 23 workbook image links are in the
+repository. The importer supports the separate English and Science vocabulary tabs.
 
 
 ## Framework dependency maintenance - 2026-11-24

@@ -20,7 +20,12 @@ for (const viewport of [
 
     await picker.getByRole("button", { name: /Primaria 2/ }).click();
     await expect(picker).toBeHidden();
-    await expect(worlds.getByRole("link")).toHaveCount(4);
+    await expect(worlds.locator(".home-tile-title")).toHaveText([
+      "Science World", "English World", "Social Science World", "My Little Friend",
+    ]);
+    await expect(page.getByRole("link", { name: "Explorar el mapa" })).toHaveAttribute(
+      "href", "https://ae22589.github.io/educational-gaming-platform/adventuremap/",
+    );
     await expect(worlds).toBeInViewport({ ratio: 1 });
     if (viewport.width === 320) {
       const support = page.getByRole("region", { name: "Tu aventura" });
@@ -39,6 +44,17 @@ for (const viewport of [
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(viewport.height);
   });
 }
+
+test("Social Science World opens the six Primary 2 workbook sections", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("region", { name: "Welcome to Chispitas!" }).getByText(/Stars/)).toBeVisible();
+  await page.getByRole("button", { name: /Primaria 2/ }).click();
+  await page.getByRole("link", { name: "Social Science World: Explorar", exact: true }).click();
+  await expect(page).toHaveURL(/\/socialscienceworld\/?$/);
+  await expect(page.getByRole("heading", { name: "Social Science World", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2 })).toHaveCount(6);
+  await expect(page.getByText("Explora los lugares más sorprendentes de la Tierra y sus paisajes.")).toBeVisible();
+});
 
 for (const width of [320, 360, 480, 680, 681, 768, 950, 951, 1280, 1920]) {
   test(`home navigation and layout fit at ${width}px`, async ({ page }) => {
@@ -119,7 +135,12 @@ for (const width of [360, 768, 1280]) {
     ).toBe(true);
     await expect(page.getByText("La primera aventura de animales está en preparación.")).toHaveCount(0);
     await page.getByRole("button", { name: /Primaria 2/ }).click();
-    await page.getByRole("link", { name: "Jugar la misión" }).click();
+    await page.getByRole("link", { name: "Science World: Explorar", exact: true }).click();
+    const bodyUnit = page.getByRole("article").filter({
+      has: page.getByRole("heading", { name: "1 My Amazing Body!", exact: true }),
+    });
+    await bodyUnit.getByRole("link", { name: "Explore this topic" }).click();
+    await page.getByRole("link", { name: "Misión: partes del cuerpo" }).click();
     await expect(page).toHaveURL(/\/scienceworld\/body\/?$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Misión: partes del cuerpo",
@@ -132,13 +153,11 @@ for (const width of [360, 768, 1280]) {
     await missionNavigation.getByRole("link", { name: "Home" }).click();
     await expect(page).toHaveURL(/\/$/);
     await expect(missionNavigation.getByRole("link", { name: "Home" })).toHaveCount(0);
-    await page.getByRole("link", { name: "Jugar la misión" }).click();
-    await expect(page).toHaveURL(/\/scienceworld\/body\/?$/);
+    await page.getByRole("link", { name: "Science World: Explorar", exact: true }).click();
+    await bodyUnit.getByRole("link", { name: "Explore this topic" }).click();
+    await page.getByRole("link", { name: "Misión: partes del cuerpo" }).click();
     await page.getByRole("link", { name: "‹ Volver a las unidades" }).click();
     await expect(page).toHaveURL(/\/scienceworld\/?$/);
-    const bodyUnit = page.getByRole("article").filter({
-      has: page.getByRole("heading", { name: "1 My Amazing Body!", exact: true }),
-    });
     await bodyUnit.getByRole("link", { name: "Explore this topic" }).click();
     await page.getByRole("link", { name: "Misión: partes del cuerpo" }).click();
     await expect(page).toHaveURL(/\/scienceworld\/body\/?$/);

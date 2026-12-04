@@ -129,3 +129,10 @@ and a separate sentence recording for the Sports and Seasons prompts.
 ## Current workbook layout
 
 The current `docs/SectionList.xlsx` assigns semicolon-separated game names in `Books_main_sub_sections.GameTypes` on the appropriate section or subsection row. `list_of_games` catalogs game types and does not assign them. The importer merges `english_vocabulary_list` and `science_vocabulary_list` by their stable section and subsection IDs, then exports the game assignments to `src/features/curriculum/curriculum.generated.json`. Run `python -X utf8 scripts/import-curriculum.py docs/SectionList.xlsx` and rebuild after editing the workbook. A listed game appears only when its activity is implemented and has suitable vocabulary. `Find Image` indicates no picture for Picture Match.
+
+## Social Science World
+
+The Social Science World catalog reads Book3 titles and Spanish descriptions
+from `Books_main_sub_sections`. Like the English and Science books, Book3 is
+for Primary 2. It retains the stable ID `socialscience-2-b3`. Its separate
+vocabulary sheet remains in the workbook for future activities.

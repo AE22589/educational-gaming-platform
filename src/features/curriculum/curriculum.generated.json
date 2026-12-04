@@ -11,6 +11,12 @@
       "world": "scienceworld",
       "grade": 2,
       "title": "Libro 2"
+    },
+    {
+      "id": "socialscience-2-b3",
+      "world": "socialscienceworld",
+      "grade": 2,
+      "title": "Libro 3"
     }
   ],
   "units": [
@@ -9231,6 +9237,84 @@
       ],
       "number": 6,
       "spanishTitle": "¡La tecnología que nos rodea!"
+    },
+    {
+      "id": "socialscience-2-b3-s01",
+      "bookId": "socialscience-2-b3",
+      "title": "Earth's Amazing Places",
+      "language": "en",
+      "description": "Explora los lugares más sorprendentes de la Tierra y sus paisajes.",
+      "image": "",
+      "games": [],
+      "subsections": [],
+      "vocabulary": [],
+      "number": 1,
+      "spanishTitle": "Los lugares increíbles de la Tierra"
+    },
+    {
+      "id": "socialscience-2-b3-s02",
+      "bookId": "socialscience-2-b3",
+      "title": "Around Where We Live",
+      "language": "en",
+      "description": "Descubre nuestra comunidad, sus lugares y los servicios que nos rodean.",
+      "image": "",
+      "games": [],
+      "subsections": [],
+      "vocabulary": [],
+      "number": 2,
+      "spanishTitle": "Nuestro entorno"
+    },
+    {
+      "id": "socialscience-2-b3-s03",
+      "bookId": "socialscience-2-b3",
+      "title": "Jobs and Teamwork",
+      "language": "en",
+      "description": "Conoce diferentes trabajos y cómo colaboramos para alcanzar objetivos comunes.",
+      "image": "",
+      "games": [],
+      "subsections": [],
+      "vocabulary": [],
+      "number": 3,
+      "spanishTitle": "Trabajos y trabajo en equipo"
+    },
+    {
+      "id": "socialscience-2-b3-s04",
+      "bookId": "socialscience-2-b3",
+      "title": "Nature's Essentials",
+      "language": "en",
+      "description": "Aprende sobre los recursos naturales esenciales para la vida y cómo cuidarlos.",
+      "image": "",
+      "games": [],
+      "subsections": [],
+      "vocabulary": [],
+      "number": 4,
+      "spanishTitle": "Los elementos esenciales de la naturaleza"
+    },
+    {
+      "id": "socialscience-2-b3-s05",
+      "bookId": "socialscience-2-b3",
+      "title": "Beyond Planet Earth",
+      "language": "en",
+      "description": "Explora el espacio, los planetas y lo que existe más allá de la Tierra.",
+      "image": "",
+      "games": [],
+      "subsections": [],
+      "vocabulary": [],
+      "number": 5,
+      "spanishTitle": "Más allá del planeta Tierra"
+    },
+    {
+      "id": "socialscience-2-b3-s06",
+      "bookId": "socialscience-2-b3",
+      "title": "Stories from the Past",
+      "language": "en",
+      "description": "Descubre personas, acontecimientos y formas de vida de otras épocas.",
+      "image": "",
+      "games": [],
+      "subsections": [],
+      "vocabulary": [],
+      "number": 6,
+      "spanishTitle": "Historias del pasado"
     }
   ],
   "worksheets": [

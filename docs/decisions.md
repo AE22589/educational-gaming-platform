@@ -1,5 +1,17 @@
 # Project decisions
 
+## Homepage worlds and Social Science catalog
+
+Show Science World, English World, Social Science World, and My Little Friend
+in that order. The Adventure Map support card links to the published map.
+Science World Section 1, My Amazing Body!, links to the existing body-parts
+mission and keeps its progress identity. Social Science World uses the shared
+catalog and the six Book3 sections and Spanish descriptions from the workbook.
+The Social Science World tile uses a neighborhood on a globe to represent
+the curriculum's places, communities, natural resources and history.
+All three books are for Primary 2. Book3 retains its stable
+`socialscience-2-b3` ID.
+
 ## English vocabulary illustrations - 2026-11-28
 
 Keep the ten new English vocabulary illustrations with their section-level assets. Reuse existing pictures when they depict the intended meaning and leave pending workbook rows marked Find.

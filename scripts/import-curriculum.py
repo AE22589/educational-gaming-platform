@@ -18,7 +18,7 @@ ROW_CATALOG = "Books_main_sub_sections"
 VOCABULARY = "vocabulary_list"
 SUBSECTION_GAMES = "subsection_games"
 PRINTABLES = "worksheets"
-WORLDS = {"English": "englishworld", "Science": "scienceworld"}
+WORLDS = {"English": "englishworld", "Science": "scienceworld", "Social Science": "socialscienceworld"}
 HEALTHY_HABITS = "science-2-b2-s02"
 PRACTICE_GAMES = {
     "match": "Picture Match", "mystery": "Mystery Word", "phrase": "Build a Phrase",
@@ -116,7 +116,7 @@ def validate_printables(mappings, units, books):
     for section, subsection, title, path, location in mappings:
         unit = units[section]
         world = books[unit["bookId"]]["world"]
-        subject = next(subject.lower() for subject, route in WORLDS.items() if route == world)
+        subject = next(subject.lower().replace(" ", "") for subject, route in WORLDS.items() if route == world)
         folder = subsection["id"] if subsection else "general"
         directory = f"worksheets/{subject}/{section}/{folder}/"
         allowed_directories = [directory]
@@ -350,7 +350,8 @@ def export(workbook):
             raise ValueError(f"{at('Grade')}: use Primary 1 through Primary 6")
         level = int(level[1])
         number = re.fullmatch(r"Book\s*([1-9]\d*)", reference)
-        if not number or book_id != f"{subject.lower()}-{level}-b{number[1]}":
+        subject_slug = subject.lower().replace(" ", "")
+        if not number or book_id != f"{subject_slug}-{level}-b{number[1]}":
             raise ValueError(f"{at('Book ID')}: unknown book ID for this subject, grade and Book Reference")
         if unit_id in units:
             raise ValueError(f"{at('Section ID')}: duplicate unit ID {unit_id!r}")

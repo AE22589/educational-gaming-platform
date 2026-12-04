@@ -1,6 +1,6 @@
 import data from "./curriculum.generated.json";
 
-export type World = "englishworld" | "scienceworld";
+export type World = "englishworld" | "scienceworld" | "socialscienceworld";
 export type CurriculumUnit = Omit<(typeof data.units)[number], "games" | "subsections" | "number" | "spanishTitle"> & {
   games: string[];
   number?: number;
@@ -29,7 +29,7 @@ export function getSectionTone(unit: Pick<CurriculumUnit, "id" | "bookId">) {
 
 export function getBook(bookId: string): Omit<(typeof books)[number], "world"> & { world: World } {
   const book = books.find((entry) => entry.id === bookId);
-  if (!book || (book.world !== "englishworld" && book.world !== "scienceworld")) {
+  if (!book || (book.world !== "englishworld" && book.world !== "scienceworld" && book.world !== "socialscienceworld")) {
     throw new Error(`Unknown curriculum book ${bookId}`);
   }
   return { ...book, world: book.world };

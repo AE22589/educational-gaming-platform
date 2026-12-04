@@ -99,6 +99,14 @@ export function HomepageContent() {
             action="Explorar"
           />
           <WorldTile
+            title="Social Science World"
+            description="Descubre las personas y los lugares que nos rodean."
+            image={assetPath("/homepage/social-science-world.webp")}
+            tone="cyan"
+            href="/socialscienceworld"
+            action="Explorar"
+          />
+          <WorldTile
             title="My Little Friend"
             description="Conoce a tu compañero de aventuras."
             image={assetPath("/homepage/my-little-friend-dragon.webp")}
@@ -106,24 +114,16 @@ export function HomepageContent() {
             href="/myfriend"
             action="Ver amigo"
           />
-          <WorldTile
-            title="Adventure Map"
-            description="Elige un camino y descubre nuevos lugares."
-            image={assetPath("/homepage/adventure-map.webp")}
-            tone="cyan"
-            href="/adventuremap"
-            action="Explorar el mapa"
-          />
         </section>
 
         <section aria-label="Tu aventura" className="home-support-grid">
           <article className="home-support-card support-missions">
             <div className="home-support-copy">
-              <h2>Your next adventure</h2>
-              <p>Practica las partes del cuerpo en inglés y acompaña al dragón.</p>
-              <Link href="/scienceworld/body" className="home-text-link">Jugar la misión <Arrow /></Link>
+              <h2>Adventure Map</h2>
+              <p>Elige un camino y descubre nuevos lugares.</p>
+              <a href="https://ae22589.github.io/educational-gaming-platform/adventuremap/" className="home-text-link">Explorar el mapa <Arrow /></a>
             </div>
-            <Image src={assetPath("/homepage/daily-missions.webp")} alt="" width={152} height={152} unoptimized />
+            <Image src={assetPath("/homepage/adventure-map.webp")} alt="" width={152} height={152} unoptimized />
           </article>
 
           <article className="home-support-card support-stars">
