@@ -5,8 +5,10 @@
 The local homepage links to the four requested destinations and the published
 Adventure Map. The body-parts mission opens from Science World Section 1. The
 Social Science World homepage tile depicts a neighborhood on a globe. Its
-catalog displays six workbook sections with Spanish
-descriptions. Those sections have no playable activities in the workbook.
+catalog displays six illustrated workbook sections in two rows of three on
+desktop. Each card opens its own vocabulary game page with Mystery Word and
+Letter Scramble using the existing Social Science vocabulary workbook tab.
+Picture Match appears when the section has illustrated terms.
 
 ## English vocabulary illustrations - 2026-11-28
 

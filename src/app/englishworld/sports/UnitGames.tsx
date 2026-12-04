@@ -103,7 +103,7 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
   const useSpanishClues = science && vocabulary.some(({ picture }) => !picture);
   const sorting = unit === "sports" && !vocabulary.some(({ word }) => word === gymnastics.word)
     ? [...vocabulary, gymnastics] : vocabulary;
-  if (!menu.length) return <p>¡Las actividades estarán disponibles pronto!</p>;
+  if (!(vocabularyOnly ? groupedMenu.vocabulary : menu).length) return <p>¡Las actividades estarán disponibles pronto!</p>;
 
   function chooseCategory(next: typeof category) {
     if (category === next) return;
@@ -113,7 +113,7 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
 
   function renderMenu(entries: typeof menu) {
     return (
-      <section className={styles.catalog} aria-label={grammarGames ? "Juegos de inglés" : "Juegos de ciencias"}>
+      <section className={styles.catalog} aria-label={vocabularyOnly ? "Juegos de vocabulario" : grammarGames ? "Juegos de inglés" : "Juegos de ciencias"}>
         {entries.length === 0 && <p className={styles.emptyCategory}>Todavía no hay juegos de esta categoría.</p>}
         {entries.map((entry) => {
           const best = bestScores[entry.id];

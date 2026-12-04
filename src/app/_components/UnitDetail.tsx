@@ -8,6 +8,7 @@ import { UnitGames } from "../englishworld/sports/UnitGames";
 import { getPictureMatchVocabulary, getPracticeVocabulary } from "../englishworld/sports/unit-content";
 import practiceStyles from "../englishworld/sports/sports.module.css";
 import styles from "../englishworld/english-world.module.css";
+import socialStyles from "../socialscienceworld/social-science-world.module.css";
 import { PrintWorksheetsLink } from "./PrintWorksheetsLink";
 import { bodyGame, getUnitActivity, getVocabularyGames } from "./unit-activity";
 import topicStyles from "./subsections.module.css";
@@ -22,7 +23,8 @@ export function UnitDetail({ unitId, subsectionId }: { unitId: string; subsectio
   const { world } = getBook(unit.bookId);
   const englishGrammarGames = world === "englishworld" ? grammarGames : undefined;
   const grammarPractice = englishGrammarGames && getGrammarPractice(unit.id);
-  const vocabularyOnly = unit.id === "english-2-b1-s00";
+  const isSocial = world === "socialscienceworld";
+  const vocabularyOnly = isSocial || unit.id === "english-2-b1-s00";
   const sectionHref = `/unit/${unit.id}/`;
   const translation = getSectionTranslation(unit.id);
   const printWorksheets = <PrintWorksheetsLink sectionId={unit.id} subsectionId={subsection?.stableId ?? subsection?.id} />;
@@ -116,11 +118,12 @@ export function UnitDetail({ unitId, subsectionId }: { unitId: string; subsectio
         {printWorksheets}
       </header>
       {activity === "body" && <Link className={`home-tile-button ${styles.button}`} href="/scienceworld/body/">{bodyGame}</Link>}
-      {(practice || grammarPractice) && (activity !== "body" || unit.vocabulary.some(({ image }) => image)) &&
+      {isSocial && <h2 className={socialStyles.vocabularyHeading}>Vocabulario</h2>}
+      {(practice || grammarPractice || isSocial) && (activity !== "body" || unit.vocabulary.some(({ image }) => image)) &&
         <UnitGames unit={practice ?? "vocabulary"} vocabulary={getPracticeVocabulary(unit, practice ?? "vocabulary")}
           pictureMatchVocabulary={getPictureMatchVocabulary(unit.vocabulary)} availableGames={games}
-          grammarGames={englishGrammarGames} grammarPractice={grammarPractice} vocabularyOnly={vocabularyOnly} />}
-      {!activity && !grammarPractice && <p>¡Las actividades estarán disponibles pronto!</p>}
+          grammarGames={isSocial ? grammarGames : englishGrammarGames} grammarPractice={grammarPractice} vocabularyOnly={vocabularyOnly} />}
+      {!activity && !grammarPractice && !isSocial && <p>¡Las actividades estarán disponibles pronto!</p>}
     </section>
   );
 }

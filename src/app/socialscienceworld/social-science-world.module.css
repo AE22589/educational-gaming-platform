@@ -1,0 +1,31 @@
+.grid.grid {
+  max-width: 900px;
+  margin-inline: auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+}
+
+.grid.grid article[data-section-tone] a {
+  background: #193763;
+  box-shadow: none;
+}
+
+.grid article:focus-within {
+  outline: 3px solid #193763;
+  outline-offset: 3px;
+}
+
+.vocabularyHeading {
+  margin: 18px 0 24px;
+  font-size: clamp(1.3rem, 3vw, 1.65rem);
+  font-weight: 850;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .grid.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .grid.grid { grid-template-columns: minmax(0, 1fr); }
+}

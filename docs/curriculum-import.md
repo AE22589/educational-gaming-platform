@@ -30,7 +30,8 @@ appear in Choose the Correct Answer.
 Use the `Books_main_sub_sections` tab and keep rows in display order.
 
 1. Add a main row for each section. Set `Subject` and `Path` to `English` and
-   `englishworld`, or `Science` and `scienceworld`. Enter the `Grade`
+   `englishworld`, `Science` and `scienceworld`, or `Social Science` and
+   `socialscienceworld`. Enter the `Grade`
    (for example, `Primary 2`), `Book Reference` (for example, `Book1`), and
    matching `Book ID` (for example, `english-2-b1`).
 2. Set a stable `Section ID` starting with the book ID and a hyphen. Enter
@@ -60,7 +61,9 @@ catalogs display their corresponding Primaria 2 book.
 
 ## Vocabulary and pictures
 
-In `vocabulary_list`, use `Section ID`, `Sub Section ID`,
+In `english_vocabulary_list`, `science_vocabulary_list`,
+`socialscience_vocabulary_list` or the legacy combined `vocabulary_list`,
+use `Section ID`, `Sub Section ID`,
 `Sub Section Name English`, `English word`, `Spanish translation` and
 `ImagePath`. The subsection ID links a vocabulary row to its topic. Leave
 the subsection fields blank for general section vocabulary.

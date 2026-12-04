@@ -4,6 +4,7 @@ import { getSectionTone, worksheets, type CurriculumUnit, type World } from "@/f
 import { isWorksheetPdf } from "@/features/curriculum/worksheet-files";
 import styles from "../englishworld/english-world.module.css";
 import scienceStyles from "../scienceworld/science-world.module.css";
+import socialStyles from "../socialscienceworld/social-science-world.module.css";
 import { getUnitActivity } from "./unit-activity";
 
 export function WorldCatalog({ world, title, units }: {
@@ -25,7 +26,7 @@ export function WorldCatalog({ world, title, units }: {
       <SectionCards world={world} cards={units.map((unit) => ({
         ...unit,
         tone: getSectionTone(unit),
-        href: unit.subsections.length || getUnitActivity(unit) ||
+        href: world === "socialscienceworld" || unit.subsections.length || getUnitActivity(unit) ||
           worksheets.some(({ sectionId, path }) => sectionId === unit.id && isWorksheetPdf(path))
           ? `/unit/${unit.id}/` : "",
       }))} />
@@ -42,13 +43,15 @@ function SectionCards({ world, cards }: {
   world: World;
   cards: SectionCard[];
 }) {
+  const isSocial = world === "socialscienceworld";
+  const worldGrid = world === "scienceworld" ? styles.scienceGrid : isSocial ? socialStyles.grid : "";
   return (
-    <div className={`${world === "englishworld" ? "english-unit-grid" : "science-unit-grid"} ${styles.grid}${world === "scienceworld" ? ` ${styles.scienceGrid}` : ""}`}>
+    <div className={`${world === "englishworld" ? "english-unit-grid" : "science-unit-grid"} ${styles.grid} ${worldGrid}`}>
       {cards.map((unit) => (
-        <article className={`home-tile ${styles.sectionTone} ${styles.unitCard} ${world === "scienceworld" ? scienceStyles.card : ""}`} key={unit.id} data-playable={Boolean(unit.href)} data-section-tone={unit.tone}>
+        <article className={`home-tile ${styles.sectionTone} ${styles.unitCard} ${world === "englishworld" ? "" : scienceStyles.card}`} key={unit.id} data-playable={Boolean(unit.href)} data-section-tone={unit.tone}>
           <div className={styles.art}>
             {unit.image
-              ? <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${unit.image}`} alt="" width={330} height={345} unoptimized />
+              ? <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${unit.image}`} alt="" width={isSocial ? 512 : 330} height={isSocial ? 512 : 345} unoptimized />
               : <span className={scienceStyles.illustration} aria-hidden="true">📚</span>}
           </div>
           <div className={`home-tile-copy ${styles.copy} ${scienceStyles.copy}`}>
@@ -59,8 +62,8 @@ function SectionCards({ world, cards }: {
             {unit.description && <p className="home-tile-description">{unit.description}</p>}
             {unit.href ? (
               <Link href={unit.href} className={`home-tile-button ${styles.button} ${styles.sectionLink}`}
-                aria-describedby={`unit-${unit.id}`} lang="en">
-                Explore this topic <span aria-hidden="true">→</span>
+                aria-describedby={`unit-${unit.id}`} lang={isSocial ? "es" : "en"}>
+                {isSocial ? "Explorar sección" : "Explore this topic"} <span aria-hidden="true">→</span>
               </Link>
             ) : <span className={`home-tile-button is-muted ${styles.button}`}>Próximamente</span>}
           </div>

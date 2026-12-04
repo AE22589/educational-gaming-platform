@@ -1,5 +1,16 @@
 # Asset Register
 
+## Social Science World sections
+
+| Public file | Illustration |
+| --- | --- |
+| `public/socialscienceworld/earths-amazing-places.webp` | Mountain landscape and river. AI-generated for Chispitas, converted to lossless WebP. |
+| `public/socialscienceworld/around-where-we-live.webp` | Neighborhood and public services. AI-generated for Chispitas, converted to lossless WebP. |
+| `public/socialscienceworld/jobs-and-teamwork.webp` | Community workers. AI-generated for Chispitas, converted to lossless WebP. |
+| `public/socialscienceworld/natures-essentials.webp` | Water, plants, soil and sunlight. AI-generated for Chispitas, converted to lossless WebP. |
+| `public/socialscienceworld/beyond-planet-earth.webp` | Earth and outer space. AI-generated for Chispitas, converted to lossless WebP. |
+| `public/socialscienceworld/stories-from-the-past.webp` | Historical artifacts and buildings. AI-generated for Chispitas, converted to lossless WebP. |
+
 ## Printable worksheets
 
 | Public file | Source |

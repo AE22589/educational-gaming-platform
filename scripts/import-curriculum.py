@@ -16,6 +16,7 @@ GRAMMAR_QUESTIONS = OUTPUT.with_name("grammar-topic-questions.json")
 CATALOG = "Books_sections_games"
 ROW_CATALOG = "Books_main_sub_sections"
 VOCABULARY = "vocabulary_list"
+SUBJECT_VOCABULARY = ("english_vocabulary_list", "science_vocabulary_list", "socialscience_vocabulary_list")
 SUBSECTION_GAMES = "subsection_games"
 PRINTABLES = "worksheets"
 WORLDS = {"English": "englishworld", "Science": "scienceworld", "Social Science": "socialscienceworld"}
@@ -31,6 +32,7 @@ FOOD_GROUP_GAMES = {"Food Group Sort", "Find the Food"}
 GRAMMAR_QUIZZES = {"Fill in the Blanks", "Choose the Correct Answer", "Fix the Mistake"}
 ENGLISH_GRAMMAR_UNITS = {f"english-2-b1-s{number:02}" for number in range(1, 10)}
 IMPLEMENTED = {
+    **{f"socialscience-2-b3-s{number:02}": {"Mystery Word", "Letter Scramble"} for number in range(1, 7)},
     **{unit_id: (COMMON_GAMES - {"Look & Find"}) | GRAMMAR_QUIZZES | {"Grammar Sort"}
        for unit_id in ENGLISH_GRAMMAR_UNITS},
     "english-2-b1-s01": COMMON_GAMES | GRAMMAR_QUIZZES | {"Go or Play?", "Play, Go, Do, Wear?"},
@@ -306,13 +308,13 @@ def export(workbook):
     if "english_grammar" in sheets:
         count = validate_grammar_questions(sheets["english_grammar"])
         print(f"Verified playable questions for {count} English grammar topics")
-    if VOCABULARY not in sheets and any(name in sheets for name in ("english_vocabulary_list", "science_vocabulary_list")):
-        # Both subject sheets use stable section and subsection IDs.
+    if VOCABULARY not in sheets and any(name in sheets for name in SUBJECT_VOCABULARY):
+        # Subject sheets use stable section and subsection IDs.
         merged = {1: {"A": "Section ID", "B": "Sub Section ID",
                       "C": "Sub Section Name English", "D": "English word",
                       "E": "Spanish translation", "F": "ImagePath", "G": "AudioPath"}}
         index = 2
-        for name in ("english_vocabulary_list", "science_vocabulary_list"):
+        for name in SUBJECT_VOCABULARY:
             for number, row in sheets.get(name, {}).items():
                 if number == 1 or not row.get("A"):
                     continue

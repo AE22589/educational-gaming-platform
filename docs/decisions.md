@@ -12,6 +12,12 @@ the curriculum's places, communities, natural resources and history.
 All three books are for Primary 2. Book3 retains its stable
 `socialscience-2-b3` ID.
 
+Show Book3 in a three-column illustrated catalog on desktop, with fewer
+columns on smaller screens. Use the existing world card styling and transparent
+3D icons modeled on the Science World illustrations. Open each section through
+its stable unit route and show the shared vocabulary game menu as its only
+learning path.
+
 ## English vocabulary illustrations - 2026-11-28
 
 Keep the ten new English vocabulary illustrations with their section-level assets. Reuse existing pictures when they depict the intended meaning and leave pending workbook rows marked Find.

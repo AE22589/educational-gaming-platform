@@ -54,6 +54,31 @@ test("Social Science World opens the six Primary 2 workbook sections", async ({ 
   await expect(page.getByRole("heading", { name: "Social Science World", level: 1 })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2 })).toHaveCount(6);
   await expect(page.getByText("Explora los lugares más sorprendentes de la Tierra y sus paisajes.")).toBeVisible();
+  const sections = page.getByRole("link", { name: "Explorar sección" });
+  await expect(sections).toHaveCount(6);
+  const cards = page.getByRole("article").filter({ has: sections });
+  await expect(cards.locator("img")).toHaveCount(6);
+  const grid = cards.first().locator("..");
+  await expect.poll(() => grid.evaluate((element) =>
+    getComputedStyle(element).gridTemplateColumns.split(" ").length,
+  )).toBe(3);
+  await expect.poll(() => cards.locator("img").evaluateAll((images) =>
+    images.every((image) => image instanceof HTMLImageElement && image.naturalWidth > 0),
+  )).toBe(true);
+  for (let index = 0; index < 6; index++) {
+    await sections.nth(index).click();
+    await expect(page).toHaveURL(new RegExp(`/unit/socialscience-2-b3-s0${index + 1}/?$`));
+    await expect(page.getByRole("heading", { name: "Vocabulario" })).toBeVisible();
+    await expect(page.getByRole("tablist")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /Letter Scramble/ })).toBeVisible();
+    await page.getByRole("button", { name: /Mystery Word/ }).click();
+    await expect(page.getByText("Elige la letra que falta.", { exact: true })).toBeVisible();
+    await page.getByRole("link", { name: "Volver a las secciones" }).click();
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect.poll(() => grid.evaluate((element) =>
+    getComputedStyle(element).gridTemplateColumns.split(" ").length,
+  )).toBe(1);
 });
 
 for (const width of [320, 360, 480, 680, 681, 768, 950, 951, 1280, 1920]) {
