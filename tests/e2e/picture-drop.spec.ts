@@ -51,6 +51,12 @@ test.describe("Picture Drop on a small touch screen", () => {
     }
     await client.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
     await expect(target).toBeDisabled();
+    const fit = await game.locator("[data-picture]").evaluateAll((cards) => cards.every((card) => {
+      const label = card.lastElementChild!.getBoundingClientRect();
+      const bounds = card.getBoundingClientRect();
+      return label.left >= bounds.left && label.right <= bounds.right;
+    }));
+    expect(fit).toBe(true);
     await game.screenshot({ path: "test-results/picture-drop-mobile.png" });
 
     for (const word of ["baseball", "basketball", "bat"]) {
@@ -60,7 +66,6 @@ test.describe("Picture Drop on a small touch screen", () => {
     await expect(page.getByText("Stars 4")).toBeVisible();
     await game.getByRole("button", { name: "Siguiente ronda" }).tap();
     await expect(game.getByText("Ronda 2 de 4 · 0 de 4 parejas")).toBeVisible();
-    await game.screenshot({ path: "test-results/picture-drop-mobile.png" });
   });
 });
 
