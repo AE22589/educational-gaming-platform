@@ -4,6 +4,10 @@
 
 The local English vocabulary tab now links audio for every single-word entry. This update filled 143 rows and generated 124 Piper Cori recordings. The curriculum export includes the updated paths. Food grouping, sports activities, and grammar phrases accept singular forms from the workbook.
 
+## Science vocabulary audio - 2026-12-05
+
+All 514 single-word rows in the Science vocabulary tab now link to recordings. This batch updated 320 rows, reused existing audio in 27 of them, and added 229 Piper Cori recordings. The curriculum export includes the new paths.
+
 ## Homepage and Social Science World
 
 The local homepage links to the four requested destinations and the published
