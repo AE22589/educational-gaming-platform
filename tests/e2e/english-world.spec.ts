@@ -135,14 +135,14 @@ test("Sports sorting covers 16 workbook terms plus gymnastics", async ({ page })
   await expect(page.getByRole("img", { name: /Best score: 17 of 17/ })).toBeVisible();
 });
 
-test("Seasons opens eight eligible games and uses its own workbook vocabulary", async ({ page }) => {
+test("Seasons opens eight vocabulary games and uses its own workbook vocabulary", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/englishworld/seasons/");
   const menu = page.getByRole("region", { name: "Juegos de inglés" });
   const vocabularyTab = page.getByRole("tab", { name: "Vocabulario" });
   const grammarTab = page.getByRole("tab", { name: "Gramática" });
   await expect(vocabularyTab).toHaveAttribute("aria-selected", "true");
-  await expect(menu.getByRole("button")).toHaveCount(7);
+  await expect(menu.getByRole("button")).toHaveCount(8);
   await expect(menu.getByRole("button", { name: "Picture Match" })).toBeVisible();
   await page.screenshot({ path: "test-results/seasons-mobile.png", fullPage: true });
 

@@ -1,5 +1,14 @@
 # Project decisions
 
+## Picture Drop across the curriculum
+
+Assign Picture Drop in SectionList to each vocabulary game page with illustrated
+entries across English World, Science World, and Social Science World. Use
+English word tiles and the existing illustrations and pronunciation recordings.
+A round shows up to four pairs with distinct labels and images. Dragging, tapping
+and keyboard selection use the same matching rules. Correct matches earn one
+star each run, and incorrect matches allow another attempt without a deduction.
+
 ## Homepage worlds and Social Science catalog
 
 Show Science World, English World, Social Science World, and My Little Friend
@@ -16,8 +25,8 @@ Show Book3 in a three-column illustrated catalog on desktop, with fewer
 columns on smaller screens. Use the existing world card styling and transparent
 3D icons modeled on the Science World illustrations. Open each section through
 its stable unit route and show the shared vocabulary game menu as its only
-learning path. Assign Picture Match, Mystery Word, See It, Hear It, Spell It,
-Letter Scramble, and Word Hunt to each Book3 section in
+learning path. Assign Picture Match, Picture Drop, Mystery Word, See It, Hear It,
+Spell It, Letter Scramble, and Word Hunt to each Book3 section in
 `Books_main_sub_sections.GameTypes`.
 
 ## English vocabulary illustrations - 2026-11-28

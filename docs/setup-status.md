@@ -1,5 +1,13 @@
 # Current setup status - 2026-11-05
 
+## Picture Drop
+
+Picture Drop is available on vocabulary pages with illustrated entries across
+all three worlds. SectionList registers the game and assigns it per section or
+subsection. The generated curriculum supplies the images and English words.
+On narrow screens, each round uses a two-column layout for the draggable tiles
+and picture targets.
+
 ## English vocabulary audio - 2026-12-05
 
 The local English vocabulary tab now links audio for every single-word entry. This update filled 143 rows and generated 124 Piper Cori recordings. The curriculum export includes the updated paths. Food grouping, sports activities, and grammar phrases accept singular forms from the workbook.
@@ -22,8 +30,8 @@ The local homepage links to the four requested destinations and the published
 Adventure Map. The body-parts mission opens from Science World Section 1. The
 Social Science World homepage tile depicts a neighborhood on a globe. Its
 catalog displays six illustrated workbook sections in two rows of three on
-desktop. Each card opens a vocabulary game page offering Picture Match, Mystery
-Word, See It, Hear It, Spell It, Letter Scramble, and Word Hunt. The section
+desktop. Each card opens a vocabulary game page offering Picture Match, Picture
+Drop, Mystery Word, See It, Hear It, Spell It, Letter Scramble, and Word Hunt. The section
 assignments and vocabulary come from SectionList.xlsx.
 
 ## English vocabulary illustrations - 2026-11-28

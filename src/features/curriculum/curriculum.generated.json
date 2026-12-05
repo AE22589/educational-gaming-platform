@@ -35,7 +35,9 @@
           "stableId": "english-2-b1-s00-01",
           "spanishTitle": "Colores",
           "image": "",
-          "games": []
+          "games": [
+            "Picture Drop"
+          ]
         },
         {
           "id": "numbers",
@@ -67,7 +69,9 @@
           "stableId": "english-2-b1-s00-05",
           "spanishTitle": "Animales",
           "image": "",
-          "games": []
+          "games": [
+            "Picture Drop"
+          ]
         },
         {
           "id": "emotions",
@@ -75,7 +79,9 @@
           "stableId": "english-2-b1-s00-06",
           "spanishTitle": "Emociones",
           "image": "",
-          "games": []
+          "games": [
+            "Picture Drop"
+          ]
         }
       ],
       "vocabulary": [
@@ -757,6 +763,7 @@
       "image": "/englishworld/sports.webp",
       "games": [
         "Picture Match",
+        "Picture Drop",
         "Mystery Word",
         "Build a Phrase",
         "See It, Hear It, Spell It",
@@ -896,6 +903,7 @@
       "image": "/englishworld/seasons.webp",
       "games": [
         "Picture Match",
+        "Picture Drop",
         "Mystery Word",
         "Build a Phrase",
         "See It, Hear It, Spell It",
@@ -1077,6 +1085,7 @@
       "image": "/englishworld/animals.webp",
       "games": [
         "Picture Match",
+        "Picture Drop",
         "Mystery Word",
         "Build a Phrase",
         "See It, Hear It, Spell It",
@@ -1515,6 +1524,7 @@
       "image": "/englishworld/world-and-fruit.webp",
       "games": [
         "Picture Match",
+        "Picture Drop",
         "Mystery Word",
         "Build a Phrase",
         "See It, Hear It, Spell It",
@@ -1904,6 +1914,7 @@
       "image": "/englishworld/places-and-activities.webp",
       "games": [
         "Picture Match",
+        "Picture Drop",
         "Mystery Word",
         "Build a Phrase",
         "See It, Hear It, Spell It",
@@ -2293,6 +2304,7 @@
       "image": "/englishworld/beach.webp",
       "games": [
         "Picture Match",
+        "Picture Drop",
         "Mystery Word",
         "Build a Phrase",
         "See It, Hear It, Spell It",
@@ -2724,6 +2736,7 @@
       "image": "/englishworld/safe-travel.webp",
       "games": [
         "Picture Match",
+        "Picture Drop",
         "Mystery Word",
         "Build a Phrase",
         "See It, Hear It, Spell It",
@@ -3064,6 +3077,7 @@
       "image": "/englishworld/home.webp",
       "games": [
         "Picture Match",
+        "Picture Drop",
         "Mystery Word",
         "Build a Phrase",
         "See It, Hear It, Spell It",
@@ -3425,6 +3439,7 @@
       "image": "/englishworld/family.webp",
       "games": [
         "Picture Match",
+        "Picture Drop",
         "Mystery Word",
         "Build a Phrase",
         "See It, Hear It, Spell It",
@@ -3792,7 +3807,8 @@
       "description": "Descubre las partes del cuerpo y cómo trabajan juntas.",
       "image": "/scienceworld/body.webp",
       "games": [
-        "Misión: partes del cuerpo"
+        "Misión: partes del cuerpo",
+        "Picture Drop"
       ],
       "subsections": [],
       "vocabulary": [
@@ -4188,6 +4204,7 @@
           "image": "",
           "games": [
             "Picture Match",
+            "Picture Drop",
             "Mystery Word",
             "Build a Phrase",
             "See It, Hear It, Spell It",
@@ -4203,6 +4220,7 @@
           "image": "",
           "games": [
             "Picture Match",
+            "Picture Drop",
             "Mystery Word",
             "Build a Phrase",
             "See It, Hear It, Spell It",
@@ -4218,6 +4236,7 @@
           "image": "",
           "games": [
             "Picture Match",
+            "Picture Drop",
             "Mystery Word",
             "Build a Phrase",
             "See It, Hear It, Spell It",
@@ -4233,6 +4252,7 @@
           "image": "",
           "games": [
             "Picture Match",
+            "Picture Drop",
             "Mystery Word",
             "Build a Phrase",
             "See It, Hear It, Spell It",
@@ -4250,6 +4270,7 @@
           "image": "",
           "games": [
             "Picture Match",
+            "Picture Drop",
             "Mystery Word",
             "Build a Phrase",
             "See It, Hear It, Spell It",
@@ -4265,6 +4286,7 @@
           "image": "",
           "games": [
             "Picture Match",
+            "Picture Drop",
             "Mystery Word",
             "Build a Phrase",
             "See It, Hear It, Spell It",
@@ -4280,6 +4302,7 @@
           "image": "",
           "games": [
             "Picture Match",
+            "Picture Drop",
             "Mystery Word",
             "Build a Phrase",
             "See It, Hear It, Spell It",
@@ -4295,6 +4318,7 @@
           "image": "",
           "games": [
             "Picture Match",
+            "Picture Drop",
             "Mystery Word",
             "Build a Phrase",
             "See It, Hear It, Spell It",
@@ -5642,6 +5666,7 @@
           "image": "",
           "games": [
             "Picture Match",
+            "Picture Drop",
             "Mystery Word",
             "Build a Phrase",
             "See It, Hear It, Spell It",
@@ -5657,6 +5682,7 @@
           "image": "",
           "games": [
             "Picture Match",
+            "Picture Drop",
             "Mystery Word",
             "Build a Phrase",
             "See It, Hear It, Spell It",
@@ -5672,6 +5698,7 @@
           "image": "",
           "games": [
             "Picture Match",
+            "Picture Drop",
             "Mystery Word",
             "Build a Phrase",
             "See It, Hear It, Spell It",
@@ -5687,6 +5714,7 @@
           "image": "",
           "games": [
             "Picture Match",
+            "Picture Drop",
             "Mystery Word",
             "Build a Phrase",
             "See It, Hear It, Spell It",
@@ -5702,6 +5730,7 @@
           "image": "",
           "games": [
             "Picture Match",
+            "Picture Drop",
             "Mystery Word",
             "Build a Phrase",
             "See It, Hear It, Spell It",
@@ -5717,6 +5746,7 @@
           "image": "",
           "games": [
             "Picture Match",
+            "Picture Drop",
             "Mystery Word",
             "Build a Phrase",
             "See It, Hear It, Spell It",
@@ -5732,6 +5762,7 @@
           "image": "/scienceworld/animal-kingdom.webp",
           "games": [
             "Picture Match",
+            "Picture Drop",
             "Mystery Word",
             "Build a Phrase",
             "See It, Hear It, Spell It",
@@ -7084,6 +7115,7 @@
       "image": "/scienceworld/plants.webp",
       "games": [
         "Picture Match",
+        "Picture Drop",
         "Mystery Word",
         "Build a Phrase",
         "See It, Hear It, Spell It",
@@ -7749,6 +7781,7 @@
       "image": "/scienceworld/planet.webp",
       "games": [
         "Picture Match",
+        "Picture Drop",
         "Mystery Word",
         "Build a Phrase",
         "See It, Hear It, Spell It",
@@ -8645,6 +8678,7 @@
       "image": "/scienceworld/technology.webp",
       "games": [
         "Picture Match",
+        "Picture Drop",
         "Mystery Word",
         "Build a Phrase",
         "See It, Hear It, Spell It",
@@ -9247,6 +9281,7 @@
       "image": "/socialscienceworld/earths-amazing-places.webp",
       "games": [
         "Picture Match",
+        "Picture Drop",
         "Mystery Word",
         "See It, Hear It, Spell It",
         "Letter Scramble",
@@ -9785,6 +9820,7 @@
       "image": "/socialscienceworld/around-where-we-live.webp",
       "games": [
         "Picture Match",
+        "Picture Drop",
         "Mystery Word",
         "See It, Hear It, Spell It",
         "Letter Scramble",
@@ -10428,6 +10464,7 @@
       "image": "/socialscienceworld/jobs-and-teamwork.webp",
       "games": [
         "Picture Match",
+        "Picture Drop",
         "Mystery Word",
         "See It, Hear It, Spell It",
         "Letter Scramble",
@@ -11316,6 +11353,7 @@
       "image": "/socialscienceworld/natures-essentials.webp",
       "games": [
         "Picture Match",
+        "Picture Drop",
         "Mystery Word",
         "See It, Hear It, Spell It",
         "Letter Scramble",
@@ -12043,6 +12081,7 @@
       "image": "/socialscienceworld/beyond-planet-earth.webp",
       "games": [
         "Picture Match",
+        "Picture Drop",
         "Mystery Word",
         "See It, Hear It, Spell It",
         "Letter Scramble",
@@ -12630,6 +12669,7 @@
       "image": "/socialscienceworld/stories-from-the-past.webp",
       "games": [
         "Picture Match",
+        "Picture Drop",
         "Mystery Word",
         "See It, Hear It, Spell It",
         "Letter Scramble",
