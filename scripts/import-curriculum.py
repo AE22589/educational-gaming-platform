@@ -33,7 +33,8 @@ FOOD_GROUP_GAMES = {"Food Group Sort", "Find the Food"}
 GRAMMAR_QUIZZES = {"Fill in the Blanks", "Choose the Correct Answer", "Fix the Mistake"}
 ENGLISH_GRAMMAR_UNITS = {f"english-2-b1-s{number:02}" for number in range(1, 10)}
 IMPLEMENTED = {
-    **{f"socialscience-2-b3-s{number:02}": {"Mystery Word", "Letter Scramble"} for number in range(1, 7)},
+    **{f"socialscience-2-b3-s{number:02}": set(PRACTICE_GAMES.values()) - {PRACTICE_GAMES["phrase"]}
+       for number in range(1, 7)},
     **{unit_id: (COMMON_GAMES - {"Look & Find"}) | GRAMMAR_QUIZZES | {"Grammar Sort"}
        for unit_id in ENGLISH_GRAMMAR_UNITS},
     "english-2-b1-s01": COMMON_GAMES | GRAMMAR_QUIZZES | {"Go or Play?", "Play, Go, Do, Wear?"},

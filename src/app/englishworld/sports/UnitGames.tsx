@@ -374,6 +374,7 @@ function VocabularyRound({ id, round, item, vocabulary, spanishControls, onAnswe
   const answered = useRef(false);
   const [answer, setAnswer] = useState("");
   const [audioMessage, setAudioMessage] = useState("");
+  const [waitingForPronunciation, setWaitingForPronunciation] = useState(false);
   const pronunciation = useRef<HTMLAudioElement>(null);
   const audioPath = id === "phrase" && item.phrase !== item.word ? item.phraseAudioPath : item.audioPath;
   const clue = spanishControls && !item.picture ? "la pista en español" : "el dibujo";
@@ -388,16 +389,23 @@ function VocabularyRound({ id, round, item, vocabulary, spanishControls, onAnswe
     .filter((entry) => entry.picture !== item.picture && normalizeWord(entry.word) !== normalizeWord(item.word)), round + 5).slice(0, 3);
   const matchOptions = scramble([item, ...matchDistractors], round + 11);
 
+  function finishMatchPronunciation() {
+    if (id === "match") setWaitingForPronunciation(false);
+  }
+
   function playPronunciation() {
     const clip = pronunciation.current;
-    if (!clip) {
+    if (!clip || (id === "match" && clip.error)) {
       if (id === "spell") setAudioMessage(`Puedes usar ${clue}.`);
       return;
     }
     if (id === "spell") setAudioMessage("");
+    if (id === "match") setWaitingForPronunciation(true);
     clip.currentTime = 0;
     void clip.play().catch(() => {
-      if (id === "spell" && clip.isConnected) setAudioMessage(`No se pudo reproducir el audio. Usa ${clue}.`);
+      if (!clip.isConnected) return;
+      finishMatchPronunciation();
+      if (id === "spell") setAudioMessage(`No se pudo reproducir el audio. Usa ${clue}.`);
     });
   }
 
@@ -427,7 +435,8 @@ function VocabularyRound({ id, round, item, vocabulary, spanishControls, onAnswe
       <SportsPicture item={item} />
       {id === "phrase" && item.phraseClue && <p className={styles.grammarPrompt} lang="es">{item.phraseClue}</p>}
       {audioPath && (
-        <audio ref={pronunciation} preload="none" src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${audioPath}`} />
+        <audio ref={pronunciation} preload="none" src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${audioPath}`}
+          onEnded={finishMatchPronunciation} onError={finishMatchPronunciation} />
       )}
       {id === "match" && (
         <div className={styles.choices} lang="en">
@@ -480,7 +489,7 @@ function VocabularyRound({ id, round, item, vocabulary, spanishControls, onAnswe
         {correct ? <>¡Muy bien! <strong lang="en">{id === "phrase" ? item.phrase : item.word}</strong></>
           : feedback === "retry" ? "Casi. ¡Inténtalo otra vez!" : ""}
       </p>
-      {correct && <button className={styles.primary} onClick={onNext}>Continuar →</button>}
+      {correct && <button className={styles.primary} disabled={waitingForPronunciation} onClick={onNext}>Continuar →</button>}
     </>
   );
 }

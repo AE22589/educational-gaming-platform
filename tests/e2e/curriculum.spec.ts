@@ -88,7 +88,12 @@ test("Food and Drinks offers both food group games", async ({ page }) => {
   await expect(find.getByText("¡Muy bien!")).toBeVisible();
 });
 
-test("Picture Match pronounces only a correct answer", async ({ page }) => {
+test("Picture Match waits for the correct answer pronunciation before continuing", async ({ page }) => {
+  const audio = Promise.withResolvers<void>();
+  await page.route("**/audio/en-gb/apple.mp3", async (route) => {
+    await audio.promise;
+    await route.continue();
+  });
   await page.goto(`${base}/unit/science-2-b2-s02/subsection/food-and-drinks/`);
   await page.getByRole("button", { name: "Picture Match" }).click();
   const game = page.getByRole("region", { name: "Picture Match" });
@@ -102,10 +107,47 @@ test("Picture Match pronounces only a correct answer", async ({ page }) => {
   expect(await clip.evaluate((audio) => (audio as HTMLAudioElement).paused)).toBe(true);
 
   const playback = page.waitForResponse((response) => response.url().endsWith("/audio/en-gb/apple.mp3"));
-  await game.getByRole("button", { name: "apple", exact: true }).click();
+  const next = game.getByRole("button", { name: "Continuar" });
+  try {
+    await game.getByRole("button", { name: "apple", exact: true }).click();
+    await expect(next).toBeDisabled();
+    await next.evaluate((button: HTMLButtonElement) => {
+      const audio = button.closest("#unit-game")!.querySelector("audio")!;
+      audio.addEventListener("ended", () => {
+        audio.dataset.continueDisabledAtEnd = String(button.disabled);
+      }, { capture: true, once: true });
+    });
+    await game.screenshot({ path: "test-results/picture-match-pronunciation.png" });
+  } finally {
+    audio.resolve();
+  }
   expect((await playback).headers()["content-type"]).toBe("audio/mpeg");
+  await expect(next).toBeEnabled();
+  await expect(clip).toHaveJSProperty("ended", true);
+  await expect(clip).toHaveAttribute("data-continue-disabled-at-end", "true");
   await expect(game.getByRole("button", { name: "Listen" })).toHaveCount(0);
-  await game.screenshot({ path: "test-results/picture-match-pronunciation.png" });
+  await next.click();
+  await expect(game.getByText(/^Ronda 2 de /)).toBeVisible();
+});
+
+test("Picture Match can continue when the correct answer recording fails", async ({ page }) => {
+  await page.route("**/audio/en-gb/apple.mp3", (route) => route.abort());
+  await page.goto(`${base}/unit/science-2-b2-s02/subsection/food-and-drinks/`);
+  await page.getByRole("button", { name: "Picture Match" }).click();
+  const game = page.getByRole("region", { name: "Picture Match" });
+  await game.getByRole("button", { name: "apple", exact: true }).click();
+  await game.getByRole("button", { name: "Continuar" }).click();
+  await expect(game.getByText(/^Ronda 2 de /)).toBeVisible();
+});
+
+test("Picture Match can continue when a round has no recording", async ({ page }) => {
+  await page.goto(`${base}/unit/socialscience-2-b3-s04/`);
+  await page.getByRole("button", { name: "Picture Match" }).click();
+  const game = page.getByRole("region", { name: "Picture Match" });
+  await expect(game.locator("audio")).toHaveCount(0);
+  await game.getByRole("button", { name: "a glass of water", exact: true }).click();
+  await game.getByRole("button", { name: "Continuar" }).click();
+  await expect(game.getByText(/^Ronda 2 de /)).toBeVisible();
 });
 
 test("Mystery Word pronounces a correct answer and keeps the tall picture above the word", async ({ page }) => {

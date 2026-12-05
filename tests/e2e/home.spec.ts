@@ -70,8 +70,18 @@ test("Social Science World opens the six Primary 2 workbook sections", async ({ 
     await expect(page).toHaveURL(new RegExp(`/unit/socialscience-2-b3-s0${index + 1}/?$`));
     await expect(page.getByRole("heading", { name: "Vocabulario" })).toBeVisible();
     await expect(page.getByRole("tablist")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: /Letter Scramble/ })).toBeVisible();
-    await page.getByRole("button", { name: /Mystery Word/ }).click();
+    const menu = page.getByRole("region", { name: "Juegos de vocabulario" });
+    const gameNames = ["Picture Match", "Mystery Word", "See It, Hear It, Spell It", "Letter Scramble", "Word Hunt"];
+    await expect(menu.getByRole("button").locator("strong")).toHaveText(gameNames);
+    if (index === 0) {
+      await menu.screenshot({ path: "test-results/social-science-games-desktop.png" });
+      for (const name of ["Picture Match", "See It, Hear It, Spell It", "Letter Scramble", "Word Hunt"]) {
+        await menu.getByRole("button", { name: new RegExp(`^${name}`) }).click();
+        await expect(page.getByRole("region", { name, exact: true })).toBeVisible();
+      }
+      await expect(page.getByRole("group", { name: "Cuadrícula de letras" })).toBeVisible();
+    }
+    await menu.getByRole("button", { name: /Mystery Word/ }).click();
     await expect(page.getByText("Elige la letra que falta.", { exact: true })).toBeVisible();
     await page.getByRole("link", { name: "Volver a las secciones" }).click();
   }
@@ -79,6 +89,11 @@ test("Social Science World opens the six Primary 2 workbook sections", async ({ 
   await expect.poll(() => grid.evaluate((element) =>
     getComputedStyle(element).gridTemplateColumns.split(" ").length,
   )).toBe(1);
+  await sections.first().click();
+  const mobileMenu = page.getByRole("region", { name: "Juegos de vocabulario" });
+  await expect(mobileMenu.getByRole("button")).toHaveCount(5);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await mobileMenu.screenshot({ path: "test-results/social-science-games-mobile.png" });
 });
 
 for (const width of [320, 360, 480, 680, 681, 768, 950, 951, 1280, 1920]) {

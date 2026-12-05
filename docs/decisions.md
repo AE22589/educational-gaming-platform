@@ -16,7 +16,9 @@ Show Book3 in a three-column illustrated catalog on desktop, with fewer
 columns on smaller screens. Use the existing world card styling and transparent
 3D icons modeled on the Science World illustrations. Open each section through
 its stable unit route and show the shared vocabulary game menu as its only
-learning path.
+learning path. Assign Picture Match, Mystery Word, See It, Hear It, Spell It,
+Letter Scramble, and Word Hunt to each Book3 section in
+`Books_main_sub_sections.GameTypes`.
 
 ## English vocabulary illustrations - 2026-11-28
 
@@ -669,6 +671,14 @@ Fill missing English vocabulary audio for single words, including hyphenated wor
 ## Science single-word vocabulary audio - 2026-12-05
 
 Fill missing Science audio for single words, including hyphenated words. Reuse an existing clip when it matches the pronunciation. Generate missing clips with Piper Cori high at the established pace and link the mono MP3s from `science_vocabulary_list.AudioPath`. Multi-word phrases stay outside this batch.
+
+## Social Science single-word vocabulary audio - 2026-12-05
+
+Fill missing Social Science vocabulary audio for single words, including hyphenated words. Reuse clips across repeated pronunciations. Generate missing clips with Piper Cori high at the established pace and link the mono MP3s from `socialscience_vocabulary_list.AudioPath`. Multi-word phrases and entries combining forms are outside this batch.
+
+## Picture Match pronunciation timing - 2026-12-05
+
+After a correct Picture Match answer, keep Continuar disabled until the word recording ends. Enable the button immediately when there is no recording, or when playback fails.
 
 ## British English vocabulary audio pilot - 2026-11-21
 

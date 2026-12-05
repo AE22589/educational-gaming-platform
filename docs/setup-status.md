@@ -8,15 +8,23 @@ The local English vocabulary tab now links audio for every single-word entry. Th
 
 All 514 single-word rows in the Science vocabulary tab now link to recordings. This batch updated 320 rows, reused existing audio in 27 of them, and added 229 Piper Cori recordings. The curriculum export includes the new paths.
 
+## Social Science vocabulary audio - 2026-12-05
+
+The local Social Science vocabulary tab now links audio for every single-word entry. This update filled 302 rows, reused existing recordings for 70 rows, and added 217 Piper Cori recordings. The curriculum export includes the updated paths.
+
+## Picture Match pronunciation timing - 2026-12-05
+
+After a correct answer, Picture Match enables Continuar when the word recording finishes. Rounds without playable audio can still advance.
+
 ## Homepage and Social Science World
 
 The local homepage links to the four requested destinations and the published
 Adventure Map. The body-parts mission opens from Science World Section 1. The
 Social Science World homepage tile depicts a neighborhood on a globe. Its
 catalog displays six illustrated workbook sections in two rows of three on
-desktop. Each card opens its own vocabulary game page with Mystery Word and
-Letter Scramble using the existing Social Science vocabulary workbook tab.
-Picture Match appears when the section has illustrated terms.
+desktop. Each card opens a vocabulary game page offering Picture Match, Mystery
+Word, See It, Hear It, Spell It, Letter Scramble, and Word Hunt. The section
+assignments and vocabulary come from SectionList.xlsx.
 
 ## English vocabulary illustrations - 2026-11-28
 
