@@ -661,11 +661,11 @@
           "audioPath": "/audio/en-gb/father-dad.mp3"
         },
         {
-          "word": "parents",
-          "translation": "padres",
+          "word": "parent",
+          "translation": "padre / madre",
           "subsection": "Family",
           "image": "",
-          "audioPath": "/audio/en-gb/parents.mp3"
+          "audioPath": "/audio/en-gb/parent.mp3"
         },
         {
           "word": "brother",
@@ -703,11 +703,11 @@
           "audioPath": "/audio/en-gb/grandfather-grandpa.mp3"
         },
         {
-          "word": "grandparents",
-          "translation": "abuelos",
+          "word": "grandparent",
+          "translation": "abuelo / abuela",
           "subsection": "Family",
           "image": "",
-          "audioPath": "/audio/en-gb/grandparents.mp3"
+          "audioPath": "/audio/en-gb/grandparent.mp3"
         },
         {
           "word": "aunt",
@@ -821,11 +821,11 @@
           "audioPath": "/audio/en-gb/football.mp3"
         },
         {
-          "word": "gloves",
-          "translation": "guantes",
+          "word": "glove",
+          "translation": "guante",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s01/general/gloves.webp",
-          "audioPath": "/audio/en-gb/gloves.mp3"
+          "audioPath": "/audio/en-gb/glove.mp3"
         },
         {
           "word": "hockey",
@@ -1195,11 +1195,11 @@
           "audioPath": "/audio/en-gb/eagle.mp3"
         },
         {
-          "word": "ears",
-          "translation": "orejas",
+          "word": "ear",
+          "translation": "oreja",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s03/general/ears.webp",
-          "audioPath": "/audio/en-gb/ears.mp3"
+          "audioPath": "/audio/en-gb/ear.mp3"
         },
         {
           "word": "elephant",
@@ -1258,11 +1258,11 @@
           "audioPath": "/audio/en-gb/tail.mp3"
         },
         {
-          "word": "wings",
-          "translation": "alas",
+          "word": "wing",
+          "translation": "ala",
           "subsection": "",
-          "image": "/vocabulary/english/english-2-b1-s03/general/wings.webp",
-          "audioPath": "/audio/en-gb/wings.mp3"
+          "image": "/vocabulary/english/english-2-b1-s03/general/wing.webp",
+          "audioPath": "/audio/en-gb/wing.mp3"
         },
         {
           "word": "zebra",
@@ -1311,14 +1311,14 @@
           "translation": "comer",
           "subsection": "",
           "image": "/water-cave/eat.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/eat.mp3"
         },
         {
-          "word": "eyes",
-          "translation": "ojos",
+          "word": "eye",
+          "translation": "ojo",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s03/general/eyes.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/eye.mp3"
         },
         {
           "word": "fennec fox",
@@ -1332,35 +1332,35 @@
           "translation": "saltar",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s03/general/jump.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/jump.mp3"
         },
         {
-          "word": "leaves",
-          "translation": "hojas",
+          "word": "leaf",
+          "translation": "hoja",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s03/general/leaves.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/leaf.mp3"
         },
         {
-          "word": "legs",
-          "translation": "patas",
+          "word": "leg",
+          "translation": "pata",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s03/general/legs.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/leg.mp3"
         },
         {
           "word": "phone",
           "translation": "teléfono",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s08/general/mobile-phone.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/phone.mp3"
         },
         {
           "word": "plant",
           "translation": "planta",
           "subsection": "",
           "image": "/scienceworld/plants.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/plant.mp3"
         },
         {
           "word": "proboscis monkey",
@@ -1381,7 +1381,7 @@
           "translation": "mapache",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s03/general/raccoon.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/raccoon.mp3"
         },
         {
           "word": "shoebill stork",
@@ -1395,21 +1395,21 @@
           "translation": "nadar",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s06/general/swim-in-the-sea.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/swim.mp3"
         },
         {
           "word": "wing",
           "translation": "ala",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s03/general/wing.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/wing.mp3"
         },
         {
           "word": "bad",
           "translation": "malo/a",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/bad.mp3"
         },
         {
           "word": "be beautiful",
@@ -1437,70 +1437,70 @@
           "translation": "grande",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/big.mp3"
         },
         {
           "word": "cute",
           "translation": "bonito/a",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/cute.mp3"
         },
         {
           "word": "different",
           "translation": "diferente",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/different.mp3"
         },
         {
           "word": "fact",
           "translation": "hecho",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/fact.mp3"
         },
         {
           "word": "friend",
           "translation": "amigo/a",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/friend.mp3"
         },
         {
           "word": "long",
           "translation": "largo/a",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/long.mp3"
         },
         {
           "word": "opinion",
           "translation": "opinión",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/opinion.mp3"
         },
         {
           "word": "short",
           "translation": "corto/a",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/short.mp3"
         },
         {
           "word": "small",
           "translation": "pequeño/a",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/small.mp3"
         },
         {
           "word": "use",
           "translation": "usar",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/use.mp3"
         }
       ],
       "number": 3,
@@ -1679,7 +1679,7 @@
           "translation": "comer",
           "subsection": "",
           "image": "/water-cave/eat.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/eat.mp3"
         },
         {
           "word": "Brazil",
@@ -1707,21 +1707,21 @@
           "translation": "clase",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/class.mp3"
         },
         {
           "word": "India",
           "translation": "India",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/india.mp3"
         },
         {
           "word": "jump",
           "translation": "saltar",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s03/general/jump.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/jump.mp3"
         },
         {
           "word": "Mexico",
@@ -1742,7 +1742,7 @@
           "translation": "palacio",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/palace.mp3"
         },
         {
           "word": "Poland",
@@ -1777,7 +1777,7 @@
           "translation": "tuk-tuk",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/tuk-tuk.mp3"
         },
         {
           "word": "United Kingdom",
@@ -1798,56 +1798,56 @@
           "translation": "mundo",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/world.mp3"
         },
         {
           "word": "beautiful",
           "translation": "bonito/a",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/beautiful.mp3"
         },
         {
           "word": "country",
           "translation": "país",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/country.mp3"
         },
         {
           "word": "fantastic",
           "translation": "fantástico/a",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/fantastic.mp3"
         },
         {
           "word": "friend",
           "translation": "amigo/a",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/friend.mp3"
         },
         {
           "word": "funny",
           "translation": "gracioso/a",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/funny.mp3"
         },
         {
           "word": "learn",
           "translation": "aprender",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/learn.mp3"
         },
         {
           "word": "listen",
           "translation": "escuchar",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/listen.mp3"
         },
         {
           "word": "national sport",
@@ -1861,28 +1861,28 @@
           "translation": "nuevo/a",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/new.mp3"
         },
         {
           "word": "paint",
           "translation": "pintar",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/paint.mp3"
         },
         {
           "word": "play",
           "translation": "jugar",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/play.mp3"
         },
         {
           "word": "read",
           "translation": "leer",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/read.mp3"
         },
         {
           "word": "street food",
@@ -2124,14 +2124,14 @@
           "translation": "noche",
           "subsection": "",
           "image": "/water-cave/night.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/night.mp3"
         },
         {
           "word": "bedroom",
           "translation": "dormitorio",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/bedroom.mp3"
         },
         {
           "word": "climb a tree",
@@ -2152,7 +2152,7 @@
           "translation": "pirata",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/pirate.mp3"
         },
         {
           "word": "read a comic",
@@ -2166,42 +2166,42 @@
           "translation": "colegio",
           "subsection": "",
           "image": "/vocabulary/socialscience/shared/school.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/school.mp3"
         },
         {
           "word": "treasure",
           "translation": "tesoro",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/treasure.mp3"
         },
         {
           "word": "address",
           "translation": "dirección",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/address.mp3"
         },
         {
           "word": "afternoon",
           "translation": "tarde",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/afternoon.mp3"
         },
         {
           "word": "camp",
           "translation": "campamento",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/camp.mp3"
         },
         {
           "word": "clue",
           "translation": "pista",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/clue.mp3"
         },
         {
           "word": "dinner",
@@ -2243,14 +2243,14 @@
           "translation": "mañana",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/morning.mp3"
         },
         {
           "word": "noise",
           "translation": "ruido",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/noise.mp3"
         },
         {
           "word": "phone number",
@@ -2270,15 +2270,15 @@
           "word": "robot",
           "translation": "robot",
           "subsection": "",
-          "image": "",
-          "audioPath": ""
+          "image": "/vocabulary/science/science-2-b2-s06/general/robots.webp",
+          "audioPath": "/audio/en-gb/robot.mp3"
         },
         {
           "word": "slide",
           "translation": "tobogán",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/slide.mp3"
         }
       ],
       "number": 5,
@@ -2439,11 +2439,11 @@
           "audioPath": "/audio/en-gb/sand.mp3"
         },
         {
-          "word": "sandals",
-          "translation": "sandalias",
+          "word": "sandal",
+          "translation": "sandalia",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s06/general/sandals.webp",
-          "audioPath": "/audio/en-gb/sandals.mp3"
+          "audioPath": "/audio/en-gb/sandal.mp3"
         },
         {
           "word": "sandcastle",
@@ -2474,11 +2474,11 @@
           "audioPath": "/audio/en-gb/towel.mp3"
         },
         {
-          "word": "waves",
-          "translation": "olas",
+          "word": "wave",
+          "translation": "ola",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s06/general/waves.webp",
-          "audioPath": "/audio/en-gb/waves.mp3"
+          "audioPath": "/audio/en-gb/wave.mp3"
         },
         {
           "word": "look",
@@ -2488,53 +2488,53 @@
           "audioPath": "/audio/en-gb/look.mp3"
         },
         {
-          "word": "shells",
-          "translation": "conchas",
+          "word": "shell",
+          "translation": "concha",
           "subsection": "",
           "image": "/vocabulary/science/science-2-b2-s01/general/shells.webp",
-          "audioPath": "/audio/en-gb/shells.mp3"
+          "audioPath": "/audio/en-gb/shell.mp3"
         },
         {
           "word": "anaconda",
           "translation": "anaconda",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/anaconda.mp3"
         },
         {
           "word": "bush",
           "translation": "arbusto",
           "subsection": "",
           "image": "/vocabulary/science/science-2-b2-s06/general/bush.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/bush.mp3"
         },
         {
           "word": "caiman",
           "translation": "caimán",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/caiman.mp3"
         },
         {
           "word": "canopy",
           "translation": "dosel",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/canopy.mp3"
         },
         {
           "word": "cap",
           "translation": "gorra",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/cap.mp3"
         },
         {
           "word": "gorilla",
           "translation": "gorila",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/gorilla.mp3"
         },
         {
           "word": "ice lolly",
@@ -2547,22 +2547,22 @@
           "word": "insect",
           "translation": "insecto",
           "subsection": "",
-          "image": "",
-          "audioPath": ""
+          "image": "/vocabulary/science/science-2-b2-s04/general/insects.webp",
+          "audioPath": "/audio/en-gb/insect.mp3"
         },
         {
           "word": "island",
           "translation": "isla",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/island.mp3"
         },
         {
           "word": "jungle",
           "translation": "jungla",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/jungle.mp3"
         },
         {
           "word": "leaf / leaves",
@@ -2576,56 +2576,56 @@
           "translation": "roca",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/rock.mp3"
         },
         {
           "word": "swim",
           "translation": "nadar",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s06/general/swim-in-the-sea.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/swim.mp3"
         },
         {
           "word": "toucan",
           "translation": "tucán",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/toucan.mp3"
         },
         {
           "word": "tree",
           "translation": "árbol",
           "subsection": "",
           "image": "/vocabulary/science/science-2-b2-s04/general/tree.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/tree.mp3"
         },
         {
           "word": "volleyball",
           "translation": "voleibol",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s06/general/play-volleyball.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/volleyball.mp3"
         },
         {
           "word": "wave",
           "translation": "ola",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s06/general/waves.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/wave.mp3"
         },
         {
           "word": "big",
           "translation": "grande",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/big.mp3"
         },
         {
           "word": "collect",
           "translation": "recoger",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/collect.mp3"
         },
         {
           "word": "collect shells",
@@ -2639,14 +2639,14 @@
           "translation": "dibujar",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/draw.mp3"
         },
         {
           "word": "favourite",
           "translation": "favorito/a",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/favourite.mp3"
         },
         {
           "word": "jungle floor",
@@ -2667,28 +2667,28 @@
           "translation": "planta",
           "subsection": "",
           "image": "/scienceworld/plants.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/plant.mp3"
         },
         {
           "word": "play",
           "translation": "jugar",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/play.mp3"
         },
         {
           "word": "scary",
           "translation": "aterrador",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/scary.mp3"
         },
         {
           "word": "small",
           "translation": "pequeño/a",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/small.mp3"
         },
         {
           "word": "top layer",
@@ -2702,14 +2702,14 @@
           "translation": "tropical",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/tropical.mp3"
         },
         {
           "word": "understory",
           "translation": "sotobosque",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/understory.mp3"
         }
       ],
       "number": 6,
@@ -2881,21 +2881,21 @@
           "translation": "aeropuerto",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/airport.mp3"
         },
         {
           "word": "boat",
           "translation": "barco",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/boat.mp3"
         },
         {
           "word": "button",
           "translation": "botón",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/button.mp3"
         },
         {
           "word": "flower garden",
@@ -2909,21 +2909,21 @@
           "translation": "acera",
           "subsection": "",
           "image": "/vocabulary/socialscience/shared/pavement.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/pavement.mp3"
         },
         {
           "word": "poster",
           "translation": "cartel",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/poster.mp3"
         },
         {
           "word": "road",
           "translation": "carretera",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/road.mp3"
         },
         {
           "word": "stop",
@@ -2937,21 +2937,21 @@
           "translation": "aventura",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/adventure.mp3"
         },
         {
           "word": "brake",
           "translation": "freno",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/brake.mp3"
         },
         {
           "word": "careful",
           "translation": "cuidadoso/a",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/careful.mp3"
         },
         {
           "word": "city centre",
@@ -2965,91 +2965,91 @@
           "translation": "conducir",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/drive.mp3"
         },
         {
           "word": "fast",
           "translation": "rápido",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/fast.mp3"
         },
         {
           "word": "fly",
           "translation": "volar",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/fly.mp3"
         },
         {
           "word": "left",
           "translation": "izquierda",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/left.mp3"
         },
         {
           "word": "pet",
           "translation": "mascota",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/pet.mp3"
         },
         {
           "word": "pull",
           "translation": "tirar",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/pull.mp3"
         },
         {
           "word": "push",
           "translation": "empujar",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/push.mp3"
         },
         {
           "word": "right",
           "translation": "derecha",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/right.mp3"
         },
         {
           "word": "sail",
           "translation": "navegar",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/sail.mp3"
         },
         {
           "word": "sign",
           "translation": "señal",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/sign.mp3"
         },
         {
           "word": "slow",
           "translation": "lento",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/slow.mp3"
         },
         {
           "word": "street",
           "translation": "calle",
           "subsection": "",
           "image": "/vocabulary/socialscience/shared/street.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/street.mp3"
         },
         {
           "word": "wait",
           "translation": "esperar",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/wait.mp3"
         }
       ],
       "number": 7,
@@ -3182,11 +3182,11 @@
           "audioPath": "/audio/en-gb/watch.mp3"
         },
         {
-          "word": "windows",
-          "translation": "ventanas",
+          "word": "window",
+          "translation": "ventana",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s08/general/windows.webp",
-          "audioPath": "/audio/en-gb/windows.mp3"
+          "audioPath": "/audio/en-gb/window.mp3"
         },
         {
           "word": "home",
@@ -3228,84 +3228,84 @@
           "translation": "pelota",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s06/general/play-volleyball.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/ball.mp3"
         },
         {
           "word": "clown",
           "translation": "payaso",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/clown.mp3"
         },
         {
           "word": "mirror",
           "translation": "espejo",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/mirror.mp3"
         },
         {
           "word": "phone",
           "translation": "teléfono",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s08/general/mobile-phone.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/phone.mp3"
         },
         {
           "word": "school",
           "translation": "colegio",
           "subsection": "",
           "image": "/vocabulary/socialscience/shared/school.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/school.mp3"
         },
         {
           "word": "table",
           "translation": "mesa",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/table.mp3"
         },
         {
           "word": "tin",
           "translation": "lata",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/tin.mp3"
         },
         {
           "word": "toy",
           "translation": "juguete",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/toy.mp3"
         },
         {
           "word": "T-shirt",
           "translation": "camiseta",
           "subsection": "",
           "image": "/vocabulary/socialscience/shared/t-shirt.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/t-shirt.mp3"
         },
         {
           "word": "wall",
           "translation": "pared",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/wall.mp3"
         },
         {
           "word": "window",
           "translation": "ventana",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s08/general/windows.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/window.mp3"
         },
         {
           "word": "craft",
           "translation": "manualidad",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/craft.mp3"
         },
         {
           "word": "craft event",
@@ -3319,7 +3319,7 @@
           "translation": "grupo",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/group.mp3"
         },
         {
           "word": "hers",
@@ -3347,14 +3347,14 @@
           "translation": "nuevo/a",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/new.mp3"
         },
         {
           "word": "old",
           "translation": "viejo/a",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/old.mp3"
         },
         {
           "word": "ours",
@@ -3368,14 +3368,14 @@
           "translation": "dueño/a",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/owner.mp3"
         },
         {
           "word": "patient",
           "translation": "paciente",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/patient.mp3"
         },
         {
           "word": "school fair",
@@ -3389,7 +3389,7 @@
           "translation": "patinete",
           "subsection": "",
           "image": "/vocabulary/socialscience/shared/scooter.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/scooter.mp3"
         },
         {
           "word": "theirs",
@@ -3442,7 +3442,7 @@
           "translation": "parque",
           "subsection": "",
           "image": "/englishworld/sports-equipment/park.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/park.mp3"
         },
         {
           "word": "café",
@@ -3526,14 +3526,14 @@
           "translation": "noche",
           "subsection": "",
           "image": "/water-cave/night.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/night.mp3"
         },
         {
           "word": "box",
           "translation": "caja",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/box.mp3"
         },
         {
           "word": "bus station",
@@ -3554,63 +3554,63 @@
           "translation": "detective",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/detective.mp3"
         },
         {
           "word": "hospital",
           "translation": "hospital",
           "subsection": "",
           "image": "/vocabulary/socialscience/shared/hospital.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/hospital.mp3"
         },
         {
           "word": "key",
           "translation": "llave",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/key.mp3"
         },
         {
           "word": "library",
           "translation": "biblioteca",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/library.mp3"
         },
         {
           "word": "market",
           "translation": "mercado",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/market.mp3"
         },
         {
           "word": "school",
           "translation": "colegio",
           "subsection": "",
           "image": "/vocabulary/socialscience/shared/school.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/school.mp3"
         },
         {
           "word": "zoo",
           "translation": "zoológico",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/zoo.mp3"
         },
         {
           "word": "afternoon",
           "translation": "tarde",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/afternoon.mp3"
         },
         {
           "word": "amazing",
           "translation": "increíble",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/amazing.mp3"
         },
         {
           "word": "aunt",
@@ -3624,14 +3624,14 @@
           "translation": "banco",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/bank.mp3"
         },
         {
           "word": "beautiful",
           "translation": "bonito/a",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/beautiful.mp3"
         },
         {
           "word": "city centre",
@@ -3645,7 +3645,7 @@
           "translation": "genial",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/cool.mp3"
         },
         {
           "word": "cousin",
@@ -3659,7 +3659,7 @@
           "translation": "papá",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/dad.mp3"
         },
         {
           "word": "father",
@@ -3687,7 +3687,7 @@
           "translation": "mañana",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/morning.mp3"
         },
         {
           "word": "mother",
@@ -3701,7 +3701,7 @@
           "translation": "mamá",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/mum.mp3"
         },
         {
           "word": "picnic area",
@@ -3715,14 +3715,14 @@
           "translation": "regalo",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/present.mp3"
         },
         {
           "word": "quiet",
           "translation": "tranquilo/a",
           "subsection": "",
           "image": "",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/quiet.mp3"
         },
         {
           "word": "security guard",
@@ -3846,11 +3846,11 @@
           "audioPath": "/audio/en-gb/body.mp3"
         },
         {
-          "word": "bones",
-          "translation": "huesos",
+          "word": "bone",
+          "translation": "hueso",
           "subsection": "",
           "image": "/vocabulary/science/science-2-b2-s01/general/bones.webp",
-          "audioPath": "/audio/en-gb/bones.mp3"
+          "audioPath": ""
         },
         {
           "word": "breathe in air",
@@ -3902,11 +3902,11 @@
           "audioPath": "/audio/en-gb/hearing.mp3"
         },
         {
-          "word": "intestines",
-          "translation": "intestinos",
+          "word": "intestine",
+          "translation": "intestino",
           "subsection": "",
           "image": "/vocabulary/science/science-2-b2-s01/general/intestines.webp",
-          "audioPath": "/audio/en-gb/intestines.mp3"
+          "audioPath": ""
         },
         {
           "word": "joint",
@@ -3923,11 +3923,11 @@
           "audioPath": "/audio/en-gb/knee.mp3"
         },
         {
-          "word": "lungs",
-          "translation": "pulmones",
+          "word": "lung",
+          "translation": "pulmón",
           "subsection": "",
           "image": "/vocabulary/science/science-2-b2-s01/general/lungs.webp",
-          "audioPath": "/audio/en-gb/lungs.mp3"
+          "audioPath": ""
         },
         {
           "word": "mouth",
@@ -3937,11 +3937,11 @@
           "audioPath": "/audio/en-gb/mouth.mp3"
         },
         {
-          "word": "muscles",
-          "translation": "músculos",
+          "word": "muscle",
+          "translation": "músculo",
           "subsection": "",
           "image": "/vocabulary/science/science-2-b2-s01/general/muscles.webp",
-          "audioPath": "/audio/en-gb/muscles.mp3"
+          "audioPath": ""
         },
         {
           "word": "nose",
@@ -3972,18 +3972,18 @@
           "audioPath": "/audio/en-gb/peg.mp3"
         },
         {
-          "word": "ribs",
-          "translation": "costillas",
+          "word": "rib",
+          "translation": "costilla",
           "subsection": "",
           "image": "/vocabulary/science/science-2-b2-s01/general/ribs.webp",
-          "audioPath": "/audio/en-gb/ribs.mp3"
+          "audioPath": ""
         },
         {
-          "word": "shells",
-          "translation": "conchas",
+          "word": "shell",
+          "translation": "concha",
           "subsection": "",
           "image": "/vocabulary/science/science-2-b2-s01/general/shells.webp",
-          "audioPath": "/audio/en-gb/shells.mp3"
+          "audioPath": ""
         },
         {
           "word": "skeleton",
@@ -4077,11 +4077,11 @@
           "audioPath": "/audio/en-gb/sensitivity.mp3"
         },
         {
-          "word": "senses",
-          "translation": "sentidos",
+          "word": "sense",
+          "translation": "sentido",
           "subsection": "",
           "image": "",
-          "audioPath": "/audio/en-gb/senses.mp3"
+          "audioPath": ""
         },
         {
           "word": "sight",
@@ -4147,18 +4147,18 @@
           "audioPath": "/audio/en-gb/food.mp3"
         },
         {
-          "word": "nutrients",
-          "translation": "nutrientes",
+          "word": "nutrient",
+          "translation": "nutriente",
           "subsection": "",
           "image": "",
-          "audioPath": "/audio/en-gb/nutrients.mp3"
+          "audioPath": ""
         },
         {
-          "word": "substances",
-          "translation": "sustancias",
+          "word": "substance",
+          "translation": "sustancia",
           "subsection": "",
           "image": "",
-          "audioPath": "/audio/en-gb/substances.mp3"
+          "audioPath": ""
         },
         {
           "word": "energy",
@@ -4355,18 +4355,18 @@
           "audioPath": "/audio/en-gb/body.mp3"
         },
         {
-          "word": "bones",
-          "translation": "huesos",
+          "word": "bone",
+          "translation": "hueso",
           "subsection": "Health and the body",
           "image": "/vocabulary/science/science-2-b2-s01/general/bones.webp",
-          "audioPath": "/audio/en-gb/bones.mp3"
+          "audioPath": ""
         },
         {
-          "word": "muscles",
-          "translation": "músculos",
+          "word": "muscle",
+          "translation": "músculo",
           "subsection": "Health and the body",
           "image": "/vocabulary/science/science-2-b2-s01/general/muscles.webp",
-          "audioPath": "/audio/en-gb/muscles.mp3"
+          "audioPath": ""
         },
         {
           "word": "bike",
@@ -4418,11 +4418,11 @@
           "audioPath": "/audio/en-gb/slip.mp3"
         },
         {
-          "word": "sockets",
-          "translation": "enchufes",
+          "word": "socket",
+          "translation": "enchufe",
           "subsection": "Accidents and safety",
           "image": "/vocabulary/science/science-2-b2-s02/accidents-and-safety/sockets.webp",
-          "audioPath": "/audio/en-gb/sockets.mp3"
+          "audioPath": ""
         },
         {
           "word": "stairs",
@@ -4516,11 +4516,11 @@
           "audioPath": "/audio/en-gb/chips.mp3"
         },
         {
-          "word": "eggs",
-          "translation": "huevos",
+          "word": "egg",
+          "translation": "huevo",
           "subsection": "Food and drinks",
-          "image": "/vocabulary/science/science-2-b2-s02/food-and-drinks/eggs-supplied.webp",
-          "audioPath": "/audio/en-gb/eggs.mp3"
+          "image": "/vocabulary/science/science-2-b2-s03/exploring-mammals-and-birds/egg.webp",
+          "audioPath": ""
         },
         {
           "word": "fish",
@@ -4544,11 +4544,11 @@
           "audioPath": "/audio/en-gb/fizzy-drink.mp3"
         },
         {
-          "word": "fruits",
-          "translation": "frutas",
+          "word": "fruit",
+          "translation": "fruta",
           "subsection": "Food and drinks",
           "image": "/vocabulary/science/science-2-b2-s02/food-and-drinks/fruits.webp",
-          "audioPath": "/audio/en-gb/fruits.mp3"
+          "audioPath": ""
         },
         {
           "word": "ham",
@@ -4635,11 +4635,11 @@
           "audioPath": "/audio/en-gb/pepper.mp3"
         },
         {
-          "word": "potatoes",
-          "translation": "patatas",
+          "word": "potato",
+          "translation": "patata",
           "subsection": "Food and drinks",
           "image": "/vocabulary/science/science-2-b2-s02/food-and-drinks/potatoes-supplied.webp",
-          "audioPath": "/audio/en-gb/potatoes.mp3"
+          "audioPath": ""
         },
         {
           "word": "rice",
@@ -4670,11 +4670,11 @@
           "audioPath": "/audio/en-gb/tomato.mp3"
         },
         {
-          "word": "vegetables",
-          "translation": "verduras",
+          "word": "vegetable",
+          "translation": "verdura",
           "subsection": "Food and drinks",
           "image": "/vocabulary/science/science-2-b2-s02/food-and-drinks/vegetables.webp",
-          "audioPath": "/audio/en-gb/vegetables.mp3"
+          "audioPath": ""
         },
         {
           "word": "water",
@@ -4789,11 +4789,11 @@
           "audioPath": "/audio/en-gb/nurse.mp3"
         },
         {
-          "word": "vaccines",
-          "translation": "vacunas",
+          "word": "vaccine",
+          "translation": "vacuna",
           "subsection": "Healthcare and illnesses",
           "image": "/vocabulary/science/science-2-b2-s02/healthcare-and-illnesses/vaccination-supplied.webp",
-          "audioPath": "/audio/en-gb/vaccines.mp3"
+          "audioPath": ""
         },
         {
           "word": "vaccination",
@@ -4817,11 +4817,11 @@
           "audioPath": "/audio/en-gb/brush-our-teeth.mp3"
         },
         {
-          "word": "germs",
-          "translation": "gérmenes",
+          "word": "germ",
+          "translation": "germen",
           "subsection": "Healthy habits and hygiene",
           "image": "/vocabulary/science/science-2-b2-s02/healthy-habits-and-hygiene/germs.webp",
-          "audioPath": "/audio/en-gb/germs.mp3"
+          "audioPath": ""
         },
         {
           "word": "good posture",
@@ -4992,11 +4992,11 @@
           "audioPath": "/audio/en-gb/illness.mp3"
         },
         {
-          "word": "illnesses",
-          "translation": "enfermedades",
+          "word": "illness",
+          "translation": "enfermedad",
           "subsection": "Health and the body",
           "image": "",
-          "audioPath": "/audio/en-gb/illnesses.mp3"
+          "audioPath": "/audio/en-gb/illness.mp3"
         },
         {
           "word": "physically",
@@ -5076,11 +5076,11 @@
           "audioPath": "/audio/en-gb/prescribes.mp3"
         },
         {
-          "word": "medicines",
-          "translation": "medicamentos",
+          "word": "medicine",
+          "translation": "medicamento",
           "subsection": "Healthcare and illnesses",
           "image": "",
-          "audioPath": "/audio/en-gb/medicines.mp3"
+          "audioPath": "/audio/en-gb/medicine.mp3"
         },
         {
           "word": "COVID-19",
@@ -5237,11 +5237,11 @@
           "audioPath": "/audio/en-gb/fibre.mp3"
         },
         {
-          "word": "vitamins",
-          "translation": "vitaminas",
+          "word": "vitamin",
+          "translation": "vitamina",
           "subsection": "Food groups and nutrition",
           "image": "/vocabulary/science/science-2-b2-s02/food-groups-and-nutrition/vitamin.webp",
-          "audioPath": "/audio/en-gb/vitamins.mp3"
+          "audioPath": "/audio/en-gb/vitamin.mp3"
         },
         {
           "word": "grow",
@@ -5454,11 +5454,11 @@
           "audioPath": "/audio/en-gb/outdoors.mp3"
         },
         {
-          "word": "objects",
-          "translation": "objetos",
+          "word": "object",
+          "translation": "objeto",
           "subsection": "Accidents and safety",
           "image": "",
-          "audioPath": "/audio/en-gb/objects.mp3"
+          "audioPath": ""
         },
         {
           "word": "floor",
@@ -5496,11 +5496,11 @@
           "audioPath": "/audio/en-gb/wear-protection.mp3"
         },
         {
-          "word": "feelings",
-          "translation": "sentimientos",
+          "word": "feeling",
+          "translation": "sentimiento",
           "subsection": "Feelings and emotions",
           "image": "",
-          "audioPath": "/audio/en-gb/feelings.mp3"
+          "audioPath": ""
         },
         {
           "word": "different feelings",
@@ -5742,8 +5742,8 @@
       ],
       "vocabulary": [
         {
-          "word": "animals",
-          "translation": "animales",
+          "word": "animal",
+          "translation": "animal",
           "subsection": "Discovering the Animal World",
           "image": "/englishworld/animals.webp",
           "audioPath": ""
@@ -5875,18 +5875,18 @@
           "audioPath": "/audio/en-gb/tail.mp3"
         },
         {
-          "word": "wings",
-          "translation": "alas",
+          "word": "wing",
+          "translation": "ala",
           "subsection": "Understanding Animal Groups",
-          "image": "/vocabulary/english/english-2-b1-s03/general/wings.webp",
-          "audioPath": "/audio/en-gb/wings.mp3"
+          "image": "/vocabulary/english/english-2-b1-s03/general/wing.webp",
+          "audioPath": ""
         },
         {
-          "word": "wings",
-          "translation": "alas",
+          "word": "wing",
+          "translation": "ala",
           "subsection": "Discovering Invertebrate Animals",
-          "image": "/vocabulary/english/english-2-b1-s03/general/wings.webp",
-          "audioPath": "/audio/en-gb/wings.mp3"
+          "image": "/vocabulary/english/english-2-b1-s03/general/wing.webp",
+          "audioPath": ""
         },
         {
           "word": "forest",
@@ -5931,11 +5931,11 @@
           "audioPath": "/audio/en-gb/helmet.mp3"
         },
         {
-          "word": "eggs",
-          "translation": "huevos",
+          "word": "egg",
+          "translation": "huevo",
           "subsection": "Discovering Invertebrate Animals",
-          "image": "/vocabulary/science/science-2-b2-s02/food-and-drinks/eggs-supplied.webp",
-          "audioPath": "/audio/en-gb/eggs.mp3"
+          "image": "/vocabulary/science/science-2-b2-s03/exploring-mammals-and-birds/egg.webp",
+          "audioPath": ""
         },
         {
           "word": "water",
@@ -5973,18 +5973,18 @@
           "audioPath": ""
         },
         {
-          "word": "bees",
-          "translation": "abejas",
+          "word": "bee",
+          "translation": "abeja",
           "subsection": "Discovering the Animal World",
-          "image": "/vocabulary/science/science-2-b2-s03/discovering-the-animal-world/bees.webp",
+          "image": "/vocabulary/science/science-2-b2-s03/understanding-animal-groups/bee.webp",
           "audioPath": ""
         },
         {
-          "word": "birds",
-          "translation": "aves",
+          "word": "bird",
+          "translation": "ave",
           "subsection": "Discovering the Animal World",
-          "image": "/vocabulary/science/science-2-b2-s03/discovering-the-animal-world/birds.webp",
-          "audioPath": ""
+          "image": "/vocabulary/english/english-2-b1-s00/animals/bird.webp",
+          "audioPath": "/audio/en-gb/bird.mp3"
         },
         {
           "word": "aquatic",
@@ -6085,8 +6085,8 @@
           "audioPath": ""
         },
         {
-          "word": "claws",
-          "translation": "garras",
+          "word": "claw",
+          "translation": "garra",
           "subsection": "Understanding Animal Groups",
           "image": "/vocabulary/science/science-2-b2-s03/understanding-animal-groups/claws.webp",
           "audioPath": ""
@@ -6120,36 +6120,36 @@
           "audioPath": ""
         },
         {
-          "word": "mammals",
-          "translation": "mamíferos",
+          "word": "mammal",
+          "translation": "mamífero",
           "subsection": "Discovering the Animal World",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "reptiles",
-          "translation": "reptiles",
+          "word": "reptile",
+          "translation": "reptil",
+          "subsection": "Discovering the Animal World",
+          "image": "/vocabulary/science/science-2-b2-s03/learning-about-aquatic-and-land-vertebrates/reptile.webp",
+          "audioPath": ""
+        },
+        {
+          "word": "amphibian",
+          "translation": "anfibio",
+          "subsection": "Discovering the Animal World",
+          "image": "/vocabulary/science/science-2-b2-s03/learning-about-aquatic-and-land-vertebrates/amphibian.webp",
+          "audioPath": ""
+        },
+        {
+          "word": "invertebrate",
+          "translation": "invertebrado",
           "subsection": "Discovering the Animal World",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "amphibians",
-          "translation": "anfibios",
-          "subsection": "Discovering the Animal World",
-          "image": "",
-          "audioPath": ""
-        },
-        {
-          "word": "invertebrates",
-          "translation": "invertebrados",
-          "subsection": "Discovering the Animal World",
-          "image": "",
-          "audioPath": ""
-        },
-        {
-          "word": "vertebrates",
-          "translation": "vertebrados",
+          "word": "vertebrate",
+          "translation": "vertebrado",
           "subsection": "Discovering the Animal World",
           "image": "",
           "audioPath": ""
@@ -6190,18 +6190,18 @@
           "audioPath": ""
         },
         {
-          "word": "limbs",
-          "translation": "extremidades",
+          "word": "limb",
+          "translation": "extremidad",
           "subsection": "Understanding Animal Groups",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "legs",
-          "translation": "patas",
+          "word": "leg",
+          "translation": "pata",
           "subsection": "Understanding Animal Groups",
           "image": "/vocabulary/english/english-2-b1-s03/general/legs.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/leg.mp3"
         },
         {
           "word": "wing",
@@ -6211,8 +6211,8 @@
           "audioPath": ""
         },
         {
-          "word": "fins",
-          "translation": "aletas",
+          "word": "fin",
+          "translation": "aleta",
           "subsection": "Understanding Animal Groups",
           "image": "/vocabulary/science/science-2-b2-s03/understanding-animal-groups/fins.webp",
           "audioPath": ""
@@ -6232,22 +6232,22 @@
           "audioPath": ""
         },
         {
-          "word": "feathers",
-          "translation": "plumas",
+          "word": "feather",
+          "translation": "pluma",
           "subsection": "Understanding Animal Groups",
           "image": "/vocabulary/science/science-2-b2-s03/understanding-animal-groups/feathers.webp",
           "audioPath": ""
         },
         {
-          "word": "scales",
-          "translation": "escamas",
+          "word": "scale",
+          "translation": "escama",
           "subsection": "Understanding Animal Groups",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "gills",
-          "translation": "branquias",
+          "word": "gill",
+          "translation": "branquia",
           "subsection": "Understanding Animal Groups",
           "image": "",
           "audioPath": ""
@@ -6267,8 +6267,8 @@
           "audioPath": ""
         },
         {
-          "word": "tentacles",
-          "translation": "tentáculos",
+          "word": "tentacle",
+          "translation": "tentáculo",
           "subsection": "Understanding Animal Groups",
           "image": "/vocabulary/science/science-2-b2-s03/understanding-animal-groups/tentacles.webp",
           "audioPath": ""
@@ -6477,22 +6477,22 @@
           "audioPath": ""
         },
         {
-          "word": "gills",
-          "translation": "branquias",
+          "word": "gill",
+          "translation": "branquia",
           "subsection": "Learning About Aquatic and Land Vertebrates",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "fins",
-          "translation": "aletas",
+          "word": "fin",
+          "translation": "aleta",
           "subsection": "Learning About Aquatic and Land Vertebrates",
           "image": "/vocabulary/science/science-2-b2-s03/understanding-animal-groups/fins.webp",
           "audioPath": ""
         },
         {
-          "word": "scales",
-          "translation": "escamas",
+          "word": "scale",
+          "translation": "escama",
           "subsection": "Learning About Aquatic and Land Vertebrates",
           "image": "",
           "audioPath": ""
@@ -6533,8 +6533,8 @@
           "audioPath": ""
         },
         {
-          "word": "tadpoles",
-          "translation": "renacuajos",
+          "word": "tadpole",
+          "translation": "renacuajo",
           "subsection": "Learning About Aquatic and Land Vertebrates",
           "image": "",
           "audioPath": ""
@@ -6592,12 +6592,12 @@
           "word": "insect",
           "translation": "insecto",
           "subsection": "Discovering Invertebrate Animals",
-          "image": "",
+          "image": "/vocabulary/science/science-2-b2-s04/general/insects.webp",
           "audioPath": ""
         },
         {
-          "word": "insects",
-          "translation": "insectos",
+          "word": "insect",
+          "translation": "insecto",
           "subsection": "Discovering Invertebrate Animals",
           "image": "/vocabulary/science/science-2-b2-s04/general/insects.webp",
           "audioPath": ""
@@ -6652,11 +6652,11 @@
           "audioPath": ""
         },
         {
-          "word": "legs",
-          "translation": "patas",
+          "word": "leg",
+          "translation": "pata",
           "subsection": "Discovering Invertebrate Animals",
           "image": "/vocabulary/english/english-2-b1-s03/general/legs.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/leg.mp3"
         },
         {
           "word": "head",
@@ -6708,8 +6708,8 @@
           "audioPath": ""
         },
         {
-          "word": "tentacles",
-          "translation": "tentáculos",
+          "word": "tentacle",
+          "translation": "tentáculo",
           "subsection": "Discovering Invertebrate Animals",
           "image": "/vocabulary/science/science-2-b2-s03/understanding-animal-groups/tentacles.webp",
           "audioPath": ""
@@ -6757,8 +6757,8 @@
           "audioPath": ""
         },
         {
-          "word": "deserts",
-          "translation": "desiertos",
+          "word": "desert",
+          "translation": "desierto",
           "subsection": "Exploring Animal Homes and Environments",
           "image": "",
           "audioPath": ""
@@ -6771,22 +6771,22 @@
           "audioPath": ""
         },
         {
-          "word": "forests",
-          "translation": "bosques",
+          "word": "forest",
+          "translation": "bosque",
           "subsection": "Exploring Animal Homes and Environments",
           "image": "/vocabulary/english/english-2-b1-s05/general/forest.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/forest.mp3"
         },
         {
-          "word": "mountains",
-          "translation": "montañas",
+          "word": "mountain",
+          "translation": "montaña",
           "subsection": "Exploring Animal Homes and Environments",
           "image": "/vocabulary/english/english-2-b1-s05/general/mountain.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/mountain.mp3"
         },
         {
-          "word": "rainforests",
-          "translation": "selvas tropicales",
+          "word": "rainforest",
+          "translation": "selva tropical",
           "subsection": "Exploring Animal Homes and Environments",
           "image": "",
           "audioPath": ""
@@ -6799,22 +6799,22 @@
           "audioPath": ""
         },
         {
-          "word": "rivers",
-          "translation": "ríos",
+          "word": "river",
+          "translation": "río",
           "subsection": "Exploring Animal Homes and Environments",
           "image": "/vocabulary/english/english-2-b1-s05/general/river.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/river.mp3"
         },
         {
-          "word": "lakes",
-          "translation": "lagos",
+          "word": "lake",
+          "translation": "lago",
           "subsection": "Exploring Animal Homes and Environments",
           "image": "/vocabulary/english/english-2-b1-s05/general/lake.webp",
-          "audioPath": ""
+          "audioPath": "/audio/en-gb/lake.mp3"
         },
         {
-          "word": "ponds",
-          "translation": "estanques",
+          "word": "pond",
+          "translation": "estanque",
           "subsection": "Exploring Animal Homes and Environments",
           "image": "/vocabulary/science/science-2-b2-s03/exploring-animal-homes-and-environments/ponds.webp",
           "audioPath": ""
@@ -7030,8 +7030,8 @@
           "audioPath": ""
         },
         {
-          "word": "pets",
-          "translation": "mascotas",
+          "word": "pet",
+          "translation": "mascota",
           "subsection": "Caring for Animals and Supporting People",
           "image": "",
           "audioPath": ""
@@ -7093,8 +7093,8 @@
       "subsections": [],
       "vocabulary": [
         {
-          "word": "plants",
-          "translation": "plantas",
+          "word": "plant",
+          "translation": "planta",
           "subsection": "",
           "image": "/scienceworld/plants.webp",
           "audioPath": ""
@@ -7156,11 +7156,11 @@
           "audioPath": "/audio/en-gb/cereals.mp3"
         },
         {
-          "word": "fruits",
-          "translation": "frutos",
+          "word": "fruit",
+          "translation": "fruta",
           "subsection": "",
           "image": "/vocabulary/science/science-2-b2-s02/food-and-drinks/fruits.webp",
-          "audioPath": "/audio/en-gb/fruits.mp3"
+          "audioPath": ""
         },
         {
           "word": "lettuce",
@@ -7170,11 +7170,11 @@
           "audioPath": "/audio/en-gb/lettuce.mp3"
         },
         {
-          "word": "vegetables",
-          "translation": "verduras",
+          "word": "vegetable",
+          "translation": "verdura",
           "subsection": "",
           "image": "/vocabulary/science/science-2-b2-s02/food-and-drinks/vegetables.webp",
-          "audioPath": "/audio/en-gb/vegetables.mp3"
+          "audioPath": ""
         },
         {
           "word": "water",
@@ -7226,15 +7226,15 @@
           "audioPath": ""
         },
         {
-          "word": "nutrients",
-          "translation": "nutrientes",
+          "word": "nutrient",
+          "translation": "nutriente",
           "subsection": "",
           "image": "",
-          "audioPath": "/audio/en-gb/nutrients.mp3"
+          "audioPath": ""
         },
         {
-          "word": "roots",
-          "translation": "raíces",
+          "word": "root",
+          "translation": "raíz",
           "subsection": "",
           "image": "/vocabulary/science/science-2-b2-s04/general/roots.webp",
           "audioPath": ""
@@ -7247,8 +7247,8 @@
           "audioPath": ""
         },
         {
-          "word": "leaves",
-          "translation": "hojas",
+          "word": "leaf",
+          "translation": "hoja",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s03/general/leaves.webp",
           "audioPath": ""
@@ -7261,10 +7261,10 @@
           "audioPath": ""
         },
         {
-          "word": "flowers",
-          "translation": "flores",
+          "word": "flower",
+          "translation": "flor",
           "subsection": "",
-          "image": "",
+          "image": "/vocabulary/science/science-2-b2-s04/general/flower.webp",
           "audioPath": ""
         },
         {
@@ -7275,8 +7275,8 @@
           "audioPath": ""
         },
         {
-          "word": "seeds",
-          "translation": "semillas",
+          "word": "seed",
+          "translation": "semilla",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -7345,8 +7345,8 @@
           "audioPath": ""
         },
         {
-          "word": "branches",
-          "translation": "ramas",
+          "word": "branch",
+          "translation": "rama",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -7450,8 +7450,8 @@
           "audioPath": ""
         },
         {
-          "word": "insects",
-          "translation": "insectos",
+          "word": "insect",
+          "translation": "insecto",
           "subsection": "",
           "image": "/vocabulary/science/science-2-b2-s04/general/insects.webp",
           "audioPath": ""
@@ -7492,8 +7492,8 @@
           "audioPath": ""
         },
         {
-          "word": "materials",
-          "translation": "materiales",
+          "word": "material",
+          "translation": "material",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -7520,8 +7520,8 @@
           "audioPath": ""
         },
         {
-          "word": "carrots",
-          "translation": "zanahorias",
+          "word": "carrot",
+          "translation": "zanahoria",
           "subsection": "",
           "image": "/vocabulary/science/science-2-b2-s04/general/carrots.webp",
           "audioPath": ""
@@ -7534,18 +7534,18 @@
           "audioPath": ""
         },
         {
-          "word": "beans",
-          "translation": "judías",
+          "word": "bean",
+          "translation": "judía",
           "subsection": "",
           "image": "/vocabulary/science/science-2-b2-s04/general/beans.webp",
           "audioPath": ""
         },
         {
-          "word": "apples",
-          "translation": "manzanas",
+          "word": "apple",
+          "translation": "manzana",
           "subsection": "",
-          "image": "/vocabulary/science/science-2-b2-s02/food-and-drinks/apple.webp",
-          "audioPath": ""
+          "image": "/vocabulary/science/science-2-b2-s01/general/apple.webp",
+          "audioPath": "/audio/en-gb/apple.mp3"
         },
         {
           "word": "super foods",
@@ -7765,11 +7765,11 @@
           "audioPath": "/audio/en-gb/cold.mp3"
         },
         {
-          "word": "gloves",
-          "translation": "guantes",
+          "word": "glove",
+          "translation": "guante",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s01/general/gloves.webp",
-          "audioPath": "/audio/en-gb/gloves.mp3"
+          "audioPath": ""
         },
         {
           "word": "elephant",
@@ -7800,8 +7800,8 @@
           "audioPath": ""
         },
         {
-          "word": "materials",
-          "translation": "materiales",
+          "word": "material",
+          "translation": "material",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -7856,8 +7856,8 @@
           "audioPath": ""
         },
         {
-          "word": "plastics",
-          "translation": "plásticos",
+          "word": "plastic",
+          "translation": "plástico",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -7933,8 +7933,8 @@
           "audioPath": ""
         },
         {
-          "word": "properties",
-          "translation": "propiedades",
+          "word": "property",
+          "translation": "propiedad",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -8045,10 +8045,10 @@
           "audioPath": ""
         },
         {
-          "word": "stars",
-          "translation": "estrellas",
+          "word": "star",
+          "translation": "estrella",
           "subsection": "",
-          "image": "/vocabulary/science/science-2-b2-s05/general/stars.webp",
+          "image": "/vocabulary/socialscience/shared/star.webp",
           "audioPath": ""
         },
         {
@@ -8129,11 +8129,11 @@
           "audioPath": "/audio/en-gb/energy.mp3"
         },
         {
-          "word": "waves",
-          "translation": "ondas",
+          "word": "wave",
+          "translation": "onda",
           "subsection": "",
           "image": "",
-          "audioPath": "/audio/en-gb/waves.mp3"
+          "audioPath": ""
         },
         {
           "word": "sound waves",
@@ -8234,8 +8234,8 @@
           "audioPath": "/audio/en-gb/safety-rules.mp3"
         },
         {
-          "word": "tools",
-          "translation": "herramientas",
+          "word": "tool",
+          "translation": "herramienta",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -8395,8 +8395,8 @@
           "audioPath": ""
         },
         {
-          "word": "bins",
-          "translation": "contenedores",
+          "word": "bin",
+          "translation": "contenedor",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -8472,8 +8472,8 @@
           "audioPath": ""
         },
         {
-          "word": "newspapers",
-          "translation": "periódicos",
+          "word": "newspaper",
+          "translation": "periódico",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -8927,8 +8927,8 @@
           "audioPath": ""
         },
         {
-          "word": "slides",
-          "translation": "diapositivas",
+          "word": "slide",
+          "translation": "diapositiva",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -8962,15 +8962,15 @@
           "audioPath": ""
         },
         {
-          "word": "risks",
-          "translation": "riesgos",
+          "word": "risk",
+          "translation": "riesgo",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "advertisements",
-          "translation": "anuncios",
+          "word": "advertisement",
+          "translation": "anuncio",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -9046,15 +9046,15 @@
           "audioPath": ""
         },
         {
-          "word": "tools",
-          "translation": "herramientas",
+          "word": "tool",
+          "translation": "herramienta",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "machines",
-          "translation": "máquinas",
+          "word": "machine",
+          "translation": "máquina",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -9067,8 +9067,8 @@
           "audioPath": ""
         },
         {
-          "word": "robots",
-          "translation": "robots",
+          "word": "robot",
+          "translation": "robot",
           "subsection": "",
           "image": "/vocabulary/science/science-2-b2-s06/general/robots.webp",
           "audioPath": ""
@@ -9119,7 +9119,7 @@
           "word": "animal",
           "translation": "animal",
           "subsection": "",
-          "image": "",
+          "image": "/englishworld/animals.webp",
           "audioPath": ""
         },
         {
@@ -9168,7 +9168,7 @@
           "word": "insect",
           "translation": "insecto",
           "subsection": "",
-          "image": "",
+          "image": "/vocabulary/science/science-2-b2-s04/general/insects.webp",
           "audioPath": ""
         },
         {
@@ -9193,8 +9193,8 @@
           "audioPath": ""
         },
         {
-          "word": "daisies",
-          "translation": "margaritas",
+          "word": "daisy",
+          "translation": "margarita",
           "subsection": "",
           "image": "/vocabulary/science/science-2-b2-s06/general/daisies.webp",
           "audioPath": ""
@@ -9252,518 +9252,518 @@
       "subsections": [],
       "vocabulary": [
         {
-          "word": "Archipelago",
+          "word": "archipelago",
           "translation": "Archipiélago",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Basalt",
+          "word": "basalt",
           "translation": "Basalto",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Bay",
+          "word": "bay",
           "translation": "Bahía",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Beach",
+          "word": "beach",
           "translation": "Playa",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s06/general/beach.webp",
           "audioPath": "/audio/en-gb/beach.mp3"
         },
         {
-          "word": "Bottles",
-          "translation": "Botellas",
+          "word": "bottle",
+          "translation": "botella",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Bridge",
+          "word": "bridge",
           "translation": "Puente",
           "subsection": "",
           "image": "/vocabulary/socialscience/shared/bridge.webp",
           "audioPath": ""
         },
         {
-          "word": "Cape",
+          "word": "cape",
           "translation": "Cabo",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Cardinal points",
+          "word": "cardinal points",
           "translation": "Puntos cardinales",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "City",
+          "word": "city",
           "translation": "Ciudad",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Clay",
+          "word": "clay",
           "translation": "Arcilla",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Cliff",
+          "word": "cliff",
           "translation": "Acantilado",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Coast",
+          "word": "coast",
           "translation": "Costa",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Coastal landscape",
+          "word": "coastal landscape",
           "translation": "Paisaje costero",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Course",
+          "word": "course",
           "translation": "Curso",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Diamond",
+          "word": "diamond",
           "translation": "Diamante",
           "subsection": "",
           "image": "/vocabulary/socialscience/shared/diamond.webp",
           "audioPath": ""
         },
         {
-          "word": "East",
+          "word": "east",
           "translation": "Este",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Farmland",
+          "word": "farmland",
           "translation": "Tierras de cultivo",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Fish",
+          "word": "fish",
           "translation": "Peces",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s00/animals/fish.webp",
           "audioPath": "/audio/en-gb/fish.mp3"
         },
         {
-          "word": "Flat landscape",
+          "word": "flat landscape",
           "translation": "Paisaje llano",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Food containers",
+          "word": "food containers",
           "translation": "Envases de comida",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Foot (of a mountain)",
+          "word": "foot (of a mountain)",
           "translation": "Pie de la montaña",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Forest",
+          "word": "forest",
           "translation": "Bosque",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s05/general/forest.webp",
           "audioPath": "/audio/en-gb/forest.mp3"
         },
         {
-          "word": "Fresh water",
+          "word": "fresh water",
           "translation": "Agua dulce",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Granite",
+          "word": "granite",
           "translation": "Granito",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Gulf",
+          "word": "gulf",
           "translation": "Golfo",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Hard rock",
+          "word": "hard rock",
           "translation": "Roca dura",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Hill",
+          "word": "hill",
           "translation": "Colina",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Human features",
+          "word": "human features",
           "translation": "Elementos humanos",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Human landscape",
+          "word": "human landscape",
           "translation": "Paisaje humanizado",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Inland landscape",
+          "word": "inland landscape",
           "translation": "Paisaje de interior",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Iron",
+          "word": "iron",
           "translation": "Hierro",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Island",
+          "word": "island",
           "translation": "Isla",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Lake",
+          "word": "lake",
           "translation": "Lago",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s05/general/lake.webp",
           "audioPath": "/audio/en-gb/lake.mp3"
         },
         {
-          "word": "Landscape",
+          "word": "landscape",
           "translation": "Paisaje",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Litter",
+          "word": "litter",
           "translation": "Basura",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Lower course",
+          "word": "lower course",
           "translation": "Curso bajo",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Marble",
+          "word": "marble",
           "translation": "Mármol",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Middle course",
+          "word": "middle course",
           "translation": "Curso medio",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Mine",
+          "word": "mine",
           "translation": "Mina",
           "subsection": "",
           "image": "",
           "audioPath": "/audio/en-gb/mine.mp3"
         },
         {
-          "word": "Mineral",
+          "word": "mineral",
           "translation": "Mineral",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Motorway",
+          "word": "motorway",
           "translation": "Autopista",
           "subsection": "",
           "image": "/vocabulary/socialscience/shared/motorway.webp",
           "audioPath": ""
         },
         {
-          "word": "Mountain",
+          "word": "mountain",
           "translation": "Montaña",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s05/general/mountain.webp",
           "audioPath": "/audio/en-gb/mountain.mp3"
         },
         {
-          "word": "Mountain range",
+          "word": "mountain range",
           "translation": "Cordillera",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Mouth",
+          "word": "mouth",
           "translation": "Desembocadura",
           "subsection": "",
           "image": "",
           "audioPath": "/audio/en-gb/mouth.mp3"
         },
         {
-          "word": "Natural landscape",
+          "word": "natural landscape",
           "translation": "Paisaje natural",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "North",
+          "word": "north",
           "translation": "Norte",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Peak",
+          "word": "peak",
           "translation": "Cima",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Peninsula",
+          "word": "peninsula",
           "translation": "Península",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Physical features",
+          "word": "physical features",
           "translation": "Elementos naturales",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Plain",
+          "word": "plain",
           "translation": "Llanura",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Plastic bags",
+          "word": "plastic bags",
           "translation": "Bolsas de plástico",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Plateau",
+          "word": "plateau",
           "translation": "Meseta",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Quarry",
+          "word": "quarry",
           "translation": "Cantera",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Rigid",
+          "word": "rigid",
           "translation": "Rígido",
           "subsection": "",
           "image": "",
           "audioPath": "/audio/en-gb/rigid.mp3"
         },
         {
-          "word": "River",
+          "word": "river",
           "translation": "Río",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s05/general/river.webp",
           "audioPath": "/audio/en-gb/river.mp3"
         },
         {
-          "word": "Road",
+          "word": "road",
           "translation": "Carretera",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Rock",
+          "word": "rock",
           "translation": "Roca",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Salt",
+          "word": "salt",
           "translation": "Sal",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Sandstone",
+          "word": "sandstone",
           "translation": "Arenisca",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Sea",
+          "word": "sea",
           "translation": "Mar",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s06/general/sea.webp",
           "audioPath": "/audio/en-gb/sea.mp3"
         },
         {
-          "word": "Slate",
+          "word": "slate",
           "translation": "Pizarra",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Slope",
+          "word": "slope",
           "translation": "Ladera",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Soft rock",
+          "word": "soft rock",
           "translation": "Roca blanda",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Source",
+          "word": "source",
           "translation": "Nacimiento",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "South",
+          "word": "south",
           "translation": "Sur",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Spring",
+          "word": "spring",
           "translation": "Primavera",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s02/general/spring.webp",
           "audioPath": "/audio/en-gb/spring.mp3"
         },
         {
-          "word": "Town",
+          "word": "town",
           "translation": "Localidad",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Tributary",
+          "word": "tributary",
           "translation": "Afluente",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Tunnel",
+          "word": "tunnel",
           "translation": "Túnel",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Upper course",
+          "word": "upper course",
           "translation": "Curso alto",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Valley",
+          "word": "valley",
           "translation": "Valle",
           "subsection": "",
           "image": "/vocabulary/socialscience/shared/valley.webp",
           "audioPath": ""
         },
         {
-          "word": "Village",
+          "word": "village",
           "translation": "Pueblo",
           "subsection": "",
           "image": "/vocabulary/socialscience/shared/village.webp",
           "audioPath": ""
         },
         {
-          "word": "West",
+          "word": "west",
           "translation": "Oeste",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "Winter",
+          "word": "winter",
           "translation": "Invierno",
           "subsection": "",
           "image": "/vocabulary/english/english-2-b1-s02/general/winter.webp",
@@ -9857,8 +9857,8 @@
           "audioPath": "/audio/en-gb/cycling.mp3"
         },
         {
-          "word": "directions",
-          "translation": "indicaciones",
+          "word": "direction",
+          "translation": "indicación",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -9941,8 +9941,8 @@
           "audioPath": ""
         },
         {
-          "word": "hiders",
-          "translation": "quienes se esconden",
+          "word": "hider",
+          "translation": "persona que se esconde",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -9976,8 +9976,8 @@
           "audioPath": "/audio/en-gb/house.mp3"
         },
         {
-          "word": "inhabitants",
-          "translation": "habitantes",
+          "word": "inhabitant",
+          "translation": "habitante",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -10144,8 +10144,8 @@
           "audioPath": ""
         },
         {
-          "word": "pedestrians",
-          "translation": "peatones",
+          "word": "pedestrian",
+          "translation": "peatón",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -10158,8 +10158,8 @@
           "audioPath": ""
         },
         {
-          "word": "players",
-          "translation": "jugadores",
+          "word": "player",
+          "translation": "jugador / jugadora",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -10455,15 +10455,15 @@
           "audioPath": ""
         },
         {
-          "word": "bees",
-          "translation": "abejas",
+          "word": "bee",
+          "translation": "abeja",
           "subsection": "",
-          "image": "/vocabulary/science/science-2-b2-s03/discovering-the-animal-world/bees.webp",
+          "image": "/vocabulary/science/science-2-b2-s03/understanding-animal-groups/bee.webp",
           "audioPath": ""
         },
         {
-          "word": "bottles",
-          "translation": "botellas",
+          "word": "bottle",
+          "translation": "botella",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -10518,8 +10518,8 @@
           "audioPath": ""
         },
         {
-          "word": "chickens",
-          "translation": "gallinas",
+          "word": "chicken",
+          "translation": "gallina",
           "subsection": "",
           "image": "/vocabulary/socialscience/shared/chickens.webp",
           "audioPath": ""
@@ -10532,8 +10532,8 @@
           "audioPath": ""
         },
         {
-          "word": "coins",
-          "translation": "monedas",
+          "word": "coin",
+          "translation": "moneda",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -10560,10 +10560,10 @@
           "audioPath": ""
         },
         {
-          "word": "cows",
-          "translation": "vacas",
+          "word": "cow",
+          "translation": "vaca",
           "subsection": "",
-          "image": "",
+          "image": "/vocabulary/science/science-2-b2-s03/understanding-animal-groups/cow.webp",
           "audioPath": ""
         },
         {
@@ -10637,11 +10637,11 @@
           "audioPath": ""
         },
         {
-          "word": "eggs",
-          "translation": "huevos",
+          "word": "egg",
+          "translation": "huevo",
           "subsection": "",
-          "image": "/vocabulary/science/science-2-b2-s02/food-and-drinks/eggs-supplied.webp",
-          "audioPath": "/audio/en-gb/eggs.mp3"
+          "image": "/vocabulary/science/science-2-b2-s03/exploring-mammals-and-birds/egg.webp",
+          "audioPath": ""
         },
         {
           "word": "factory",
@@ -10819,8 +10819,8 @@
           "audioPath": ""
         },
         {
-          "word": "machines",
-          "translation": "máquinas",
+          "word": "machine",
+          "translation": "máquina",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -10840,8 +10840,8 @@
           "audioPath": ""
         },
         {
-          "word": "markets",
-          "translation": "mercados",
+          "word": "market",
+          "translation": "mercado",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -10854,11 +10854,11 @@
           "audioPath": "/audio/en-gb/meat.mp3"
         },
         {
-          "word": "medicines",
-          "translation": "medicamentos",
+          "word": "medicine",
+          "translation": "medicamento",
           "subsection": "",
           "image": "",
-          "audioPath": "/audio/en-gb/medicines.mp3"
+          "audioPath": "/audio/en-gb/medicine.mp3"
         },
         {
           "word": "milk",
@@ -10889,8 +10889,8 @@
           "audioPath": ""
         },
         {
-          "word": "monuments",
-          "translation": "monumentos",
+          "word": "monument",
+          "translation": "monumento",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -10924,15 +10924,15 @@
           "audioPath": "/audio/en-gb/olive-oil.mp3"
         },
         {
-          "word": "olives",
-          "translation": "aceitunas",
+          "word": "olive",
+          "translation": "aceituna",
           "subsection": "",
           "image": "/vocabulary/socialscience/shared/olives.webp",
           "audioPath": ""
         },
         {
-          "word": "paints",
-          "translation": "pinturas",
+          "word": "paint",
+          "translation": "pintura",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -10966,8 +10966,8 @@
           "audioPath": ""
         },
         {
-          "word": "pigs",
-          "translation": "cerdos",
+          "word": "pig",
+          "translation": "cerdo",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -11057,8 +11057,8 @@
           "audioPath": ""
         },
         {
-          "word": "rocks",
-          "translation": "rocas",
+          "word": "rock",
+          "translation": "roca",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -11148,18 +11148,18 @@
           "audioPath": ""
         },
         {
-          "word": "stalls",
-          "translation": "puestos",
+          "word": "stall",
+          "translation": "puesto",
           "subsection": "",
           "image": "",
           "audioPath": ""
         },
         {
-          "word": "supermarkets",
-          "translation": "supermercados",
+          "word": "supermarket",
+          "translation": "supermercado",
           "subsection": "",
-          "image": "",
-          "audioPath": ""
+          "image": "/vocabulary/english/english-2-b1-s09/general/supermarket.webp",
+          "audioPath": "/audio/en-gb/supermarket.mp3"
         },
         {
           "word": "task",
@@ -11197,8 +11197,8 @@
           "audioPath": ""
         },
         {
-          "word": "tourists",
-          "translation": "turistas",
+          "word": "tourist",
+          "translation": "turista",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -11239,11 +11239,11 @@
           "audioPath": ""
         },
         {
-          "word": "vegetables",
-          "translation": "verduras",
+          "word": "vegetable",
+          "translation": "verdura",
           "subsection": "",
           "image": "/vocabulary/science/science-2-b2-s02/food-and-drinks/vegetables.webp",
-          "audioPath": "/audio/en-gb/vegetables.mp3"
+          "audioPath": ""
         },
         {
           "word": "vet",
@@ -11403,8 +11403,8 @@
           "audioPath": ""
         },
         {
-          "word": "clouds",
-          "translation": "nubes",
+          "word": "cloud",
+          "translation": "nube",
           "subsection": "",
           "image": "/vocabulary/socialscience/shared/clouds.webp",
           "audioPath": ""
@@ -11648,8 +11648,8 @@
           "audioPath": ""
         },
         {
-          "word": "poles",
-          "translation": "polos",
+          "word": "pole",
+          "translation": "polo",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -12302,7 +12302,7 @@
           "audioPath": ""
         },
         {
-          "word": "Moon",
+          "word": "moon",
           "translation": "Luna",
           "subsection": "",
           "image": "",
@@ -12435,7 +12435,7 @@
           "audioPath": ""
         },
         {
-          "word": "Solar System",
+          "word": "solar System",
           "translation": "sistema solar",
           "subsection": "",
           "image": "/vocabulary/socialscience/shared/solar-system.webp",
@@ -12540,7 +12540,7 @@
           "audioPath": ""
         },
         {
-          "word": "Universe",
+          "word": "universe",
           "translation": "universo",
           "subsection": "",
           "image": "",
@@ -12669,15 +12669,15 @@
           "audioPath": "/audio/en-gb/baby.mp3"
         },
         {
-          "word": "bones",
-          "translation": "huesos",
+          "word": "bone",
+          "translation": "hueso",
           "subsection": "",
           "image": "/vocabulary/science/science-2-b2-s01/general/bones.webp",
-          "audioPath": "/audio/en-gb/bones.mp3"
+          "audioPath": ""
         },
         {
-          "word": "bricks",
-          "translation": "ladrillos",
+          "word": "brick",
+          "translation": "ladrillo",
           "subsection": "",
           "image": "/vocabulary/socialscience/shared/bricks.webp",
           "audioPath": ""
@@ -12725,8 +12725,8 @@
           "audioPath": ""
         },
         {
-          "word": "codes",
-          "translation": "códigos",
+          "word": "code",
+          "translation": "código",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -12921,8 +12921,8 @@
           "audioPath": ""
         },
         {
-          "word": "lenses",
-          "translation": "lentes",
+          "word": "lens",
+          "translation": "lente",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -13005,8 +13005,8 @@
           "audioPath": ""
         },
         {
-          "word": "paintings",
-          "translation": "cuadros",
+          "word": "painting",
+          "translation": "cuadro",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -13026,8 +13026,8 @@
           "audioPath": ""
         },
         {
-          "word": "patterns",
-          "translation": "patrones",
+          "word": "pattern",
+          "translation": "patrón",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -13138,8 +13138,8 @@
           "audioPath": "/audio/en-gb/sister.mp3"
         },
         {
-          "word": "statues",
-          "translation": "estatuas",
+          "word": "statue",
+          "translation": "estatua",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -13208,8 +13208,8 @@
           "audioPath": "/audio/en-gb/uncle.mp3"
         },
         {
-          "word": "utensils",
-          "translation": "utensilios",
+          "word": "utensil",
+          "translation": "utensilio",
           "subsection": "",
           "image": "",
           "audioPath": ""
@@ -13222,8 +13222,8 @@
           "audioPath": ""
         },
         {
-          "word": "walls",
-          "translation": "murallas",
+          "word": "wall",
+          "translation": "muralla",
           "subsection": "",
           "image": "",
           "audioPath": ""

@@ -31,6 +31,7 @@ const locations: Record<string, [left: number, top: number, painted?: true]> = {
   bat: [72, 95],
   racket: [13, 49, true],
   helmet: [89, 25, true],
+  glove: [6, 57],
   gloves: [6, 57],
   "knee pads": [93, 52],
   "elbow pads": [65, 75],

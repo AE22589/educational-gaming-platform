@@ -662,6 +662,10 @@ Food and Drinks adds Food Group Sort and Find the Food. Both use the shared prac
 
 Both games use the 18 foods in the three groups from the supplied curriculum chart. Water is shown separately in the chart and is outside the three sorting groups.
 
+## English single-word vocabulary audio - 2026-12-05
+
+Fill missing English vocabulary audio for single words, including hyphenated words. Reuse clips across repeated pronunciations. Generate missing clips with Piper Cori high at the established pace and link the mono MP3s from `english_vocabulary_list.AudioPath`. Multi-word phrases and entries combining forms are outside this batch. Support singular food and equipment names from the workbook as well as existing plural entries. Preserve the wording of the original grammar sentences.
+
 ## British English vocabulary audio pilot - 2026-11-21
 
 Start with 20 vocabulary clips in a female British English voice. Store the

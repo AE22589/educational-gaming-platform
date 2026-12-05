@@ -1,5 +1,9 @@
 # Current setup status - 2026-11-05
 
+## English vocabulary audio - 2026-12-05
+
+The local English vocabulary tab now links audio for every single-word entry. This update filled 143 rows and generated 124 Piper Cori recordings. The curriculum export includes the updated paths. Food grouping, sports activities, and grammar phrases accept singular forms from the workbook.
+
 ## Homepage and Social Science World
 
 The local homepage links to the four requested destinations and the published
@@ -62,6 +66,9 @@ across those rows. The curriculum importer accepts the missing-media markers.
 The subsequent Social Science image review resolved 117 marked rows. It added
 54 OpenClipart files and linked the existing bridge illustration. Fifty-seven
 rows now have image paths and 60 are marked `No image found` pending artwork.
+Common English vocabulary entries use lowercase; proper names retain capitals.
+Singular noun entries reuse matching singular artwork and pronunciation when
+available, while repeated vocabulary rows remain in their original sections.
 
 The local Science workbook update resolves all 118 `Find Image` rows.
 It links 109 rows to illustrations, marks nine `No image found`, and updates

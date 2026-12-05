@@ -4,9 +4,9 @@ import { scramble, type VocabularyItem } from "./vocabulary";
 import styles from "./sports.module.css";
 
 const foodGroups = [
-  { label: "Energy", foods: ["bread", "potatoes", "olive oil", "rice", "pasta"] },
+  { label: "Energy", foods: ["bread", "potato", "potatoes", "olive oil", "rice", "pasta"] },
   { label: "Vitamins & Fibre", foods: ["lettuce", "watermelon", "tomato", "orange", "broccoli", "pepper", "apple", "banana"] },
-  { label: "Growth", foods: ["eggs", "lentils", "fish", "meat", "cheese"] },
+  { label: "Growth", foods: ["egg", "eggs", "lentils", "fish", "meat", "cheese"] },
 ];
 
 export function getGroupedFoods(vocabulary: VocabularyItem[]) {

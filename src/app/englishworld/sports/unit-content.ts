@@ -23,10 +23,13 @@ const sportPhrases: Record<string, [group: string, phrase: string, sortPhrase?: 
   "elbow pads": ["Wear", "I wear elbow pads"],
 };
 
+const singularPhraseWords = new Map([["gloves", "glove"], ["shells", "shell"]]);
+
 export function getGrammarPhraseVocabulary(vocabulary: VocabularyItem[], phrases: readonly GrammarPhrase[]): VocabularyItem[] {
   const items = new Map(vocabulary.map((item) => [item.word, item]));
   return phrases.flatMap(([word, phrase, phraseClue]) => {
-    const item = items.get(word.toLowerCase());
+    const key = word.toLowerCase();
+    const item = items.get(key) ?? items.get(singularPhraseWords.get(key) ?? key);
     if (!item) return [];
     const { phraseAudioPath, ...vocabularyItem } = item;
     return [{
@@ -72,9 +75,10 @@ export function getPracticeVocabulary(unit: CurriculumUnit, slug: PracticeUnit) 
       return [{ ...item, word, picture: item.image, group: "", phrase: word }];
     }
     if (slug === "sports") {
+      const equipmentWord = word === "glove" ? "gloves" : word;
       const [group, phrase, sortPhrase] =
-        sportPhrases[word] ?? ["Play", `I play ${word}`];
-      return [{ ...item, word, picture: item.image || sportPictures[word], group, phrase,
+        sportPhrases[equipmentWord] ?? ["Play", `I play ${word}`];
+      return [{ ...item, word, picture: item.image || sportPictures[equipmentWord], group, phrase,
         phraseAudioPath: phraseAudioPath(phrase), sortPhrase: sortPhrase ?? phrase.replace(/^I /, "") }];
     }
 

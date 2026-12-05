@@ -122,7 +122,7 @@ test("Sports sorting covers 16 workbook terms plus gymnastics", async ({ page })
   await page.getByRole("button", { name: /Play, Go, Do, Wear/ }).click();
   const play = page.locator("#unit-game");
   const go = new Set(["swimming", "cycling", "skateboarding"]);
-  const wear = new Set(["helmet", "gloves", "knee pads", "elbow pads"]);
+  const wear = new Set(["helmet", "glove", "gloves", "knee pads", "elbow pads"]);
   const sports = data.units.find(({ id }) => id === "english-2-b1-s01")!;
   const expectedGroups = [...sports.vocabulary.map(({ word }) =>
     go.has(word.toLowerCase()) ? "Go" : wear.has(word.toLowerCase()) ? "Wear" : "Play"), "Do"];
