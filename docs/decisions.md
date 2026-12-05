@@ -731,3 +731,17 @@ uses Go or Play? as its sorting game and the other units use Grammar Sort
 with their own patterns. Basics and its topics offer vocabulary practice.
 Keep at least one playable question per workbook grammar ID. The curriculum
 import checks the question bank against the workbook before the site builds.
+
+## Social Science vocabulary media
+
+Reuse illustrations from the published vocabulary library when the meaning
+matches, and reuse British English audio for the same pronunciation. Record
+`no image` and `no audio` in the workbook when a matching asset is unavailable.
+
+## Science vocabulary illustrations
+
+Use simple illustrations with verifiable reuse terms for Science vocabulary.
+Record each new image's source and license in the asset register. Reuse one
+path across sections for the same meaning and keep different meanings distinct.
+The workbook marker `No image found` keeps the image blank during import,
+including when another section uses the same spelling and translation.

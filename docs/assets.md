@@ -1,5 +1,9 @@
 # Asset Register
 
+| Public file | Illustration |
+| --- | --- |
+| `public/vocabulary/socialscience/shared/bridge.webp` | AI-generated stone bridge for Social Science vocabulary, converted to lossless WebP. |
+
 ## Social Science World sections
 
 | Public file | Illustration |
@@ -10,6 +14,154 @@
 | `public/socialscienceworld/natures-essentials.webp` | Water, plants, soil and sunlight. AI-generated for Chispitas, converted to lossless WebP. |
 | `public/socialscienceworld/beyond-planet-earth.webp` | Earth and outer space. AI-generated for Chispitas, converted to lossless WebP. |
 | `public/socialscienceworld/stories-from-the-past.webp` | Historical artifacts and buildings. AI-generated for Chispitas, converted to lossless WebP. |
+
+## Science vocabulary illustrations
+
+Selected for the Science vocabulary workbook and saved as lossless WebP. OpenClipart publishes artwork under its [CC0 policy](https://openclipart.org/faq#licensing). The source titles and uploader credits are recorded below.
+
+| Public file | Source |
+| --- | --- |
+| `public/vocabulary/science/science-2-b2-s02/healthcare-and-illnesses/prescribes.webp` | [Your Prescription](https://openclipart.org/detail/313356/your-prescription) by oksmith. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/caring-for-animals-and-supporting-people/guide-dogs.webp` | [Blind / visually impaired woman with a friend and guide dog](https://openclipart.org/detail/284526/blind-visually-impaired-woman-with-a-friend-and-guide-dog) by Juhele. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/caring-for-animals-and-supporting-people/polar-bear.webp` | [polar bear](https://openclipart.org/detail/213960/polar-bear) by spevi. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/caring-for-animals-and-supporting-people/squirrel.webp` | [Squirrel](https://openclipart.org/detail/293834/squirrel) by Odysseus. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/discovering-invertebrate-animals/crab.webp` | [cartoon crab](https://openclipart.org/detail/172494/cartoon-crab) by hatso1. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/discovering-invertebrate-animals/cricket.webp` | [Cricket](https://openclipart.org/detail/189609/cricket) by Dux_Phoenix. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/discovering-invertebrate-animals/jellyfish.webp` | [Jellyfish](https://openclipart.org/detail/192994/jellyfish) by Scout. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/discovering-invertebrate-animals/wasp.webp` | [Wasp](https://openclipart.org/detail/103177/wasp) by pesasa. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/exploring-animal-homes-and-environments/grass.webp` | [Grass](https://openclipart.org/detail/122113/grass) by dear_theophilus. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/exploring-animal-homes-and-environments/owl.webp` | [Sad Owl](https://openclipart.org/detail/332401/sad-owl) by Artemis. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/exploring-animal-homes-and-environments/ponds.webp` | [Amethyst Pond](https://openclipart.org/detail/221639/amethyst-pond) by GDJ. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/exploring-mammals-and-birds/dolphin.webp` | [dolphin](https://openclipart.org/detail/171900/dolphin) by presquesage. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/exploring-mammals-and-birds/egg.webp` | [Whiter Egg](https://openclipart.org/detail/8015/whiter-egg) by carlitos. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/exploring-mammals-and-birds/hen.webp` | [hen - coloured](https://openclipart.org/detail/248245/hen-coloured) by frankes. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/learning-about-aquatic-and-land-vertebrates/reptile.webp` | [Tortoise](https://openclipart.org/detail/355182) by AreYouPrepared. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/learning-about-aquatic-and-land-vertebrates/salmon.webp` | [Pink Salmon](https://openclipart.org/detail/333138/pink-salmon) by Deluge. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/understanding-animal-groups/clownfish.webp` | [Clownfish](https://openclipart.org/detail/298441/clownfish) by oksmith. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/understanding-animal-groups/cow.webp` | [Cartoon cow](https://openclipart.org/detail/17676/cartoon-cow) by lemmling. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/understanding-animal-groups/duck.webp` | [Duck](https://openclipart.org/detail/40441/duck) by gingercoons. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/understanding-animal-groups/feathers.webp` | [Feathers](https://openclipart.org/detail/122017/feathers) by dear_theophilus. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/understanding-animal-groups/fins.webp` | [Cá Bay Xanh - REMIX 2](https://openclipart.org/detail/346893) by Hyperslower. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/understanding-animal-groups/frog.webp` | [Frog](https://openclipart.org/detail/342905/frog) by jack7. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/understanding-animal-groups/goldfish.webp` | [Goldfish](https://openclipart.org/detail/355718/goldfish) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/understanding-animal-groups/head.webp` | [Dog head](https://openclipart.org/detail/14504/dog-head) by nicubunu. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/understanding-animal-groups/lion.webp` | [Lion](https://openclipart.org/detail/176421/lion) by MTDEWBUNNY. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/understanding-animal-groups/pigeon.webp` | [Pigeon](https://openclipart.org/detail/178278/pigeon) by kamil_stepinski. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/understanding-animal-groups/salamander.webp` | [fire salamander](https://openclipart.org/detail/304750/fire-salamander) by Prog. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/understanding-animal-groups/shell.webp` | [Snail Shell](https://openclipart.org/detail/192918/snail-shell) by Scout. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/understanding-animal-groups/snail.webp` | [Snail](https://openclipart.org/detail/172493/snail) by hatso1. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/understanding-animal-groups/spider.webp` | [spider](https://openclipart.org/detail/73135/spider) by redccshirt. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/understanding-animal-groups/tentacles.webp` | [Tentacles - Colour Remix](https://openclipart.org/detail/330269/tentacles-colour-remix) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/understanding-animal-groups/toad.webp` | [Golden Toad](https://openclipart.org/detail/341943/golden-toad) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s03/understanding-animal-groups/wolf.webp` | [wolf](https://openclipart.org/detail/176662/wolf) by stilg4r. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s04/general/asparagus.webp` | [Asparagus Line Art Logo - Colour](https://openclipart.org/detail/326377) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s04/general/beans.webp` | [Garden Sign String Beans](https://openclipart.org/detail/63025/garden-sign-string-beans) by Gerald_G. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s04/general/cactus.webp` | [cactus](https://openclipart.org/detail/285474/cactus) by pixelpadre. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s04/general/carrots.webp` | [carrots](https://openclipart.org/detail/291461/carrots) by cactus_cowboy. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s04/general/cotton.webp` | [Cotton plant](https://openclipart.org/detail/24107/cotton-plant) by warszawianka. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s04/general/egg-carton.webp` | [Carton of Brown Eggs](https://openclipart.org/detail/291679/carton-of-brown-eggs) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s04/general/flower.webp` | [Flower](https://openclipart.org/detail/22573/flower) by cemkalyoncu. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s04/general/fruit.webp` | [basket with fruit](https://openclipart.org/detail/215524/basket-with-fruit) by yamachem. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s04/general/insects.webp` | [Insects Collection 10](https://openclipart.org/detail/325741/insects-collection-10) by GDJ. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s04/general/jar.webp` | [Jar](https://openclipart.org/detail/298419/jar) by saddle88. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s04/general/rain.webp` | [Cute Rain Cloud](https://openclipart.org/detail/178744/cute-rain-cloud) by uroesch. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s04/general/roots.webp` | [Tree With Long Roots](https://openclipart.org/detail/193697/tree-with-long-roots) by Woofer. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s04/general/rose.webp` | [rose](https://openclipart.org/detail/177016/rose) by presquesage. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s04/general/soil.webp` | [Soil](https://openclipart.org/detail/298052/soil) by oksmith. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s04/general/stem.webp` | [Curvy stem](https://openclipart.org/detail/221564/curvy-stem) by barnheartowl. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s04/general/sunlight.webp` | [Sun](https://openclipart.org/detail/177333/sun) by frankes. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s04/general/tree-trunk.webp` | [Tree Stump](https://openclipart.org/detail/222946/tree-stump) by mazeo. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s04/general/tree.webp` | [Oak tree](https://openclipart.org/detail/154699/oak-tree) by rdevries. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s04/general/wood.webp` | [wood grain pack 27](https://openclipart.org/detail/269715/wood-grain-pack-27) by Lazur. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s04/general/yogurt-pot.webp` | [Blueberry Yogurt Cup](https://openclipart.org/detail/321568/blueberry-yogurt-cup) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s05/general/banana-skin.webp` | [Banana Peel](https://openclipart.org/detail/2774/banana-peel) by Gerald_G. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s05/general/candle.webp` | [Candle](https://openclipart.org/detail/192127/candle) by mart. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s05/general/drum.webp` | [drum](https://openclipart.org/detail/194307/drum) by algotruneman. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s05/general/egg-shell.webp` | [Cracked Egg](https://openclipart.org/detail/8016) by carlitos. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s05/general/fire.webp` | [Campfire](https://openclipart.org/detail/315031/campfire) by oksmith. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s05/general/glue.webp` | [Glue](https://openclipart.org/detail/169423/glue) by ensarija. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s05/general/light-bulb.webp` | [Light Bulb](https://openclipart.org/detail/170185/light-bulb) by ali_alnasir. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s05/general/lightning.webp` | [lightning](https://openclipart.org/detail/190134/lightning) by ZaWertun. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s05/general/plastic-bottle.webp` | [Pet bottle](https://openclipart.org/detail/170118/pet-bottle) by netalloy. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s05/general/scissors.webp` | [Scissors](https://openclipart.org/detail/2582/scissors) by Machovka. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s05/general/stars.webp` | [Stars in the night sky](https://openclipart.org/detail/16820/stars-in-the-night-sky) by StefanvonHalenbach. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s05/general/streetlight.webp` | [Streetlight](https://openclipart.org/detail/167058/streetlight) by roshellin. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s05/general/sun.webp` | [Sun](https://openclipart.org/detail/176488/sun) by purzen. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s05/general/wool.webp` | [Pink Ball of Yarn](https://openclipart.org/detail/23398/pink-ball-of-yarn) by adam_lowe. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s06/general/bush.webp` | [Bush](https://openclipart.org/detail/258072/bush) by raemi. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s06/general/chestnut.webp` | [Chestnut](https://openclipart.org/detail/23516/chestnut) by warszawianka. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s06/general/computer.webp` | [PERSONAL COMPUTER](https://openclipart.org/detail/265342/personal-computer) by Camilo_Morales. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s06/general/daisies.webp` | [Daisies](https://openclipart.org/detail/337468/daisies) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s06/general/horse.webp` | [Cartoon Horse](https://openclipart.org/detail/170851/cartoon-horse) by paweo111. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s06/general/keyboard.webp` | [Keyboard](https://openclipart.org/detail/26387/keyboard) by bdoin. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s06/general/ladybird.webp` | [Ladybird](https://openclipart.org/detail/3270/ladybird) by KlausGena. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s06/general/laptop.webp` | [laptop](https://openclipart.org/detail/13663/laptop) by ericlemerdy. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s06/general/listen-to-music.webp` | [Man listening to music](https://openclipart.org/detail/303357/man-listening-to-music) by oksmith. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s06/general/robots.webp` | [cartoon robot](https://openclipart.org/detail/60415/cartoon-robot) by rg1024. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s06/general/screen.webp` | [Flat screen](https://openclipart.org/detail/24000/flat-screen) by Anonymous. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s06/general/take-photos.webp` | [photographer](https://openclipart.org/detail/328279/photographer) by yenlung. CC0 via OpenClipart. |
+| `public/vocabulary/science/science-2-b2-s06/general/wheel.webp` | [Wheel](https://openclipart.org/detail/17705/wheel) by Stormcloud. CC0 via OpenClipart. |
+
+## Social Science vocabulary illustrations
+
+Source pages and uploader credits for illustrations released through OpenClipart under its CC0 policy.
+
+| Public file | Source |
+| --- | --- |
+| `public/vocabulary/socialscience/shared/a-glass-of-water.webp` | [Glass of water](https://openclipart.org/detail/204647/glass-of-water) by heartwork. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/africa.webp` | [Colourful Map of Africa](https://openclipart.org/detail/303383/colourful-map-of-africa) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/antarctica.webp` | [Antarctica on Earth](https://openclipart.org/detail/328975/antarctica-on-earth) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/asia.webp` | [Globe Icon facing Asia and Australia](https://openclipart.org/detail/211388/globe-icon-facing-asia-and-australia) by Sev. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/astronaut.webp` | [Cartoon astronaut](https://openclipart.org/detail/204448/cartoon-astronaut) by Dog99x. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/bakery.webp` | [Bakery Shop](https://openclipart.org/detail/324352/bakery-shop) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/basketball-court.webp` | [Basketball Court](https://openclipart.org/detail/75949/basketball-court) by pianoBrad. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/beekeeper.webp` | [Beekeeper / apiarist](https://openclipart.org/detail/283154/beekeeper-apiarist) by Juhele. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/binoculars.webp` | [Cartoon binoculars](https://openclipart.org/detail/313225/cartoon-binoculars) by Juhele. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/bricks.webp` | [Bricks icon](https://openclipart.org/detail/345893/bricks-icon) by dear_theophilus. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/castle.webp` | [Cartoon Grey and Red Castle](https://openclipart.org/detail/354567/cartoon-grey-and-red-castle) by qubodup. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/chickens.webp` | [chickens - coloured](https://openclipart.org/detail/248294/chickens-coloured) by frankes. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/clouds.webp` | [Simple Clouds](https://openclipart.org/detail/19440/simple-clouds) by wirelizard. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/diamond.webp` | [Single Blue Diamond Icon](https://openclipart.org/detail/195984/single-blue-diamond-icon) by barrettward. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/dishwasher.webp` | [Open Dishwasher - Dirty](https://openclipart.org/detail/340341/open-dishwasher-dirty) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/factory.webp` | [Factory Remix (With Blank Label)](https://openclipart.org/detail/302938/factory-remix-with-blank-label) by jonathan357. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/farmer.webp` | [Cartoon Farmer](https://openclipart.org/detail/301146/cartoon-farmer) by Bingenberg. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/firefighter.webp` | [Firefighter with Flames](https://openclipart.org/detail/311196/firefighter-with-flames) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/fishing.webp` | [Man Fishing for a Fish - Colour Remix](https://openclipart.org/detail/341262/man-fishing-for-a-fish-colour-remix) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/high-mountains.webp` | [A Storm In The Rocky Mountains Mt Rosalie By Albert Bierstadt Very High Quality](https://openclipart.org/detail/313604/a-storm-in-the-rocky-mountains-mt-rosalie-by-albert-bierstadt-high-quality) by GDJ. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/hospital.webp` | [Simple Art Deco Hospital](https://openclipart.org/detail/222027/simple-art-deco-hospital) by derkommander0916. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/hurricane.webp` | [Hurricane swirl](https://openclipart.org/detail/326177/hurricane-swirl) by liftarn. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/jupiter.webp` | [Jupiter Planet](https://openclipart.org/detail/337194/jupiter-planet) by Alejitao. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/magnifying-glass.webp` | [A simple magnifying glass](https://openclipart.org/detail/253004/a-simple-magnifying-glass-by-minduka-a-simple-magnifying-glass) by Wachin. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/motorway.webp` | [Empty Street Scene](https://openclipart.org/detail/347913/empty-street-scene) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/museum.webp` | [2D Museum](https://openclipart.org/detail/321857/2d-museum) by TVLuke. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/musician.webp` | [Shakespeare characters - musician 2 (colour)](https://openclipart.org/detail/270985/shakespeare-characters-musician-2-colour) by Firkin. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/neptune.webp` | [Neptune with outline](https://openclipart.org/detail/279325/neptune-with-outline) by Technaturally. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/new-moon.webp` | [weather icon - new moon](https://openclipart.org/detail/170673/weather-icon-new-moon) by gnokii. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/olives.webp` | [Olives](https://openclipart.org/detail/298610/olives) by oksmith. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/pavement.webp` | [Pavement](https://openclipart.org/detail/264740/pavement) by Firkin. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/rubber-duck.webp` | [Rubber Duck](https://openclipart.org/detail/325903/rubber-duck) by oksmith. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/rubbish.webp` | [Bags of Rubbish](https://openclipart.org/detail/304374/bags-of-rubbish) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/saturn.webp` | [Saturn Icon](https://openclipart.org/detail/170896/saturn-icon) by ghosthand. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/school.webp` | [School - Colour](https://openclipart.org/detail/298870/school-colour) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/scientist.webp` | [Cartoon scientist guy](https://openclipart.org/detail/231773/cartoon-scientist-guy) by Dog99x. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/scooter.webp` | [Kick scooter - coloured](https://openclipart.org/detail/213393/kick-scooter-coloured) by frankes. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/sheep.webp` | [Cartoon sheep](https://openclipart.org/detail/17637/cartoon-sheep) by lemmling. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/solar-system.webp` | [Solar System Animation - Japanese](https://openclipart.org/detail/351159/solar-system-japanese) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/space.webp` | [DailySketch: Space (Daily Sketch challenge)](https://openclipart.org/detail/217436/space-sketch) by Arvin61r58. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/star.webp` | [Simple Star](https://openclipart.org/detail/103885/simple-star) by meticulous. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/street.webp` | [Empty Street](https://openclipart.org/detail/324992/empty-street) by iwanPlays. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/t-shirt.webp` | [t-shirt icons](https://openclipart.org/detail/275691/tshirt-icons) by lunick. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/teacher.webp` | [Teacher and Blackboard](https://openclipart.org/detail/337197/teacher-and-blackboard) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/telescope.webp` | [Simple braun cartoony telescope](https://openclipart.org/detail/211594/simple-braun-cartoony-telescope) by rdevries. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/thermometer.webp` | [Digital Thermometer](https://openclipart.org/detail/321318/digital-thermometer) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/toilet.webp` | [Toilet and Trash](https://openclipart.org/detail/340339/toilet-and-trash) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/uranus.webp` | [my planet Uranus](https://openclipart.org/detail/262699/my-planet-uranus) by juan_camilo. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/valley.webp` | [Cartoon Valley Background](https://openclipart.org/detail/340817/cartoon-valley-background) by Athosworld. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/village.webp` | [Crooked Freshly Literate Village 2](https://openclipart.org/detail/265762/crooked-freshly-literate-village-2) by The_Martin. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/violin.webp` | [Vintage Violin Line Art](https://openclipart.org/detail/313617/vintage-violin-line-art) by GDJ. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/water-cycle.webp` | [Water Cycle - English](https://openclipart.org/detail/316593/water-cycle-english) by j4p4n. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/water-droplets.webp` | [Droplets](https://openclipart.org/detail/150283/droplets) by gblas_ivan. CC0 via OpenClipart. |
+| `public/vocabulary/socialscience/shared/water-vapour.webp` | [Water Heat / Vapour](https://openclipart.org/detail/336886/water-heat-vapour) by shyran. CC0 via OpenClipart. |
 
 ## Printable worksheets
 

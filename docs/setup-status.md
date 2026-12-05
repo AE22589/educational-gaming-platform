@@ -55,6 +55,19 @@ active game panel. Correct answers play the associated vocabulary recording.
 Spelling also offers "Listen," and Build a Phrase plays the full phrase.
 The separate body-parts mission pronounces a word on correct placement.
 
+The local Social Science workbook update fills both media columns for all 561
+vocabulary entries. It reuses 65 illustration paths and 73 pronunciation paths
+across those rows. The curriculum importer accepts the missing-media markers.
+
+The subsequent Social Science image review resolved 117 marked rows. It added
+54 OpenClipart files and linked the existing bridge illustration. Fifty-seven
+rows now have image paths and 60 are marked `No image found` pending artwork.
+
+The local Science workbook update resolves all 118 `Find Image` rows.
+It links 109 rows to illustrations, marks nine `No image found`, and updates
+24 matching rows across sections. The asset register records the sources
+and reuse terms for 80 new lossless WebP illustrations.
+
 The homepage links to `/worksheets` from the printable activities card.
 Parents can browse worksheet files by subject, grade, book, section and topic.
 The first mapped PDF is under Science, Primary 2, Book 2, Healthy Habits,

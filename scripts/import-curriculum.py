@@ -21,6 +21,7 @@ SUBSECTION_GAMES = "subsection_games"
 PRINTABLES = "worksheets"
 WORLDS = {"English": "englishworld", "Science": "scienceworld", "Social Science": "socialscienceworld"}
 HEALTHY_HABITS = "science-2-b2-s02"
+NO_IMAGE_FOUND = "no image found"
 PRACTICE_GAMES = {
     "match": "Picture Match", "mystery": "Mystery Word", "phrase": "Build a Phrase",
     "spell": "See It, Hear It, Spell It", "scramble": "Letter Scramble", "hunt": "Word Hunt",
@@ -69,7 +70,7 @@ def records(rows, sheet, required, optional, allow_empty=()):
 
 
 def image_path(value, location):
-    if not value or value.strip().casefold() in {"no image", "find", "find image", "missing"}:
+    if not value or value.strip().casefold() in {"no image", NO_IMAGE_FOUND, "find", "find image", "missing"}:
         return ""
     value = value.removeprefix("/")
     if not re.fullmatch(r"[a-z0-9_-]+(?:/[a-z0-9_-]+)*\.webp", value):
@@ -274,7 +275,8 @@ def reuse_vocabulary_images(units):
         if row["image"]:
             images.setdefault(image_key(row), row["image"])
     for row in rows:
-        if not row["image"]:
+        skip_image_reuse = row.pop("skipImageReuse", False)
+        if not row["image"] and not skip_image_reuse:
             row["image"] = images.get(image_key(row), "")
 
 
@@ -411,9 +413,11 @@ def export(workbook):
                 subsection = topic[0]["Sub Section Name English"]
             elif fields.get("Sub Section Name English"):
                 raise ValueError(f"{at('Sub Section ID')}: required for a vocabulary row with a subsection")
+            workbook_image = fields.get("ImagePath", "")
             units[unit_id]["vocabulary"].append({
                 "word": word, "translation": fields.get("Spanish translation", ""),
-                "subsection": subsection, "image": image_path(fields.get("ImagePath"), at("ImagePath")),
+                "subsection": subsection, "image": image_path(workbook_image, at("ImagePath")),
+                "skipImageReuse": workbook_image.strip().casefold() == NO_IMAGE_FOUND,
                 "audioPath": pronunciation_path(fields.get("AudioPath"), at("AudioPath")),
             })
     reuse_vocabulary_images(units)
