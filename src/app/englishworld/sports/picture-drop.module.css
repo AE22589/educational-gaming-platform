@@ -1,0 +1,105 @@
+.board {
+  max-width: 780px;
+  margin-inline: auto;
+  color: #233962;
+}
+
+.instructions {
+  max-width: 54ch;
+  margin: 10px auto;
+  font-weight: 650;
+}
+
+.progress {
+  margin: 10px 0 16px;
+  color: #4b3b87;
+  font-weight: 800;
+}
+
+.tiles,
+.pictures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 16px);
+}
+
+.tiles {
+  padding: clamp(8px, 2vw, 16px);
+  margin-bottom: 16px;
+  border-radius: 20px;
+  background: #e8e4ff;
+}
+
+.tile,
+.next {
+  min-height: 48px;
+  padding: 6px 10px;
+  border: 2px solid #6c51ca;
+  border-radius: 14px;
+  background: #fff;
+  color: #38227c;
+  font-weight: 850;
+  box-shadow: 0 3px 0 #aa97ea;
+}
+
+.tile {
+  min-width: 0;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  overflow-wrap: anywhere;
+}
+
+.tile[aria-pressed="true"] { background: #faf0be; }
+.tile[data-dragging="true"] { opacity: .48; }
+.tile:disabled { visibility: hidden; }
+
+.target {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 8px;
+  min-width: 0;
+  border: 2px solid #bad7fa;
+  border-radius: 20px;
+  background: #eff8ff;
+  color: #264776;
+  cursor: pointer;
+}
+
+.target > span:first-child { margin: 0; border: 0; background: transparent; }
+.target[data-hover="true"]:enabled { border-color: #7855d7; background: #eae2ff; }
+.target[data-retry="true"] { border-color: #ac511d; background: #fff0dd; }
+.target:disabled { border-color: #85cda8; background: #e9f9ee; color: #14513a; cursor: default; }
+
+.slot {
+  width: 100%;
+  min-height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border: 2px dashed currentColor;
+  border-radius: 10px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.target:disabled .slot { border-style: solid; background: #fff; }
+.feedback { min-height: 1.5em; margin: 10px 0 4px; font-weight: 800; }
+.next { background: #5b3cb2; color: #fff; cursor: pointer; }
+.board button:focus-visible { outline: 3px solid #24204d; outline-offset: 3px; }
+
+.ghost {
+  position: fixed;
+  z-index: 20;
+  display: grid;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+@media (max-width: 560px) {
+  .tiles,
+  .pictures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .target > span:first-child { height: 72px; }
+}

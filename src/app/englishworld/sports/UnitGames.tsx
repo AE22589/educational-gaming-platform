@@ -8,6 +8,7 @@ import { WordHunt } from "./WordHunt";
 import { SpellAndSpot } from "./SpellAndSpot";
 import { SortWords } from "./SortWords";
 import { SportsPicture } from "./SportsPicture";
+import { PictureDrop } from "./PictureDrop";
 import { FoodGroupRound, getGroupedFoods } from "./FoodGroupRound";
 import { gameName, getPracticeGames, isGrammarQuiz, type Game, type PracticeUnit } from "./game-menu";
 import { getGrammarPhraseVocabulary } from "./unit-content";
@@ -91,7 +92,7 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
   const grammarPhrases = grammarPractice ? getGrammarPhraseVocabulary(vocabulary, grammarPractice.phrases) : [];
   const menu = getPracticeGames(availableGames, unit).filter(({ id }) => {
     if (isGrammarQuiz(id)) return Boolean(grammarPractice?.[id]?.length);
-    if (id === "match") return pictureMatchVocabulary.length > 0;
+    if (id === "match" || id === "picture-drop") return pictureMatchVocabulary.length > 0;
     return !science || scienceVocabulary(vocabulary, id).length > 0;
   });
   const isGrammar = (entry: (typeof menu)[number]) =>
@@ -120,7 +121,7 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
           const questions = isGrammarQuiz(entry.id) ? grammarPractice?.[entry.id]?.length ?? 0
             : entry.id === "phrase" && grammarPhrases.length ? grammarPhrases.length
             : entry.id === "sort" ? sorting.length
-            : entry.id === "match" ? pictureMatchVocabulary.length : vocabulary.length;
+            : entry.id === "match" || entry.id === "picture-drop" ? pictureMatchVocabulary.length : vocabulary.length;
           const seasonalSort = unit === "seasons" && entry.id === "sort";
           const sportsGrammarSort = unit === "sports" && entry.id === "grammar-sort";
           const name = gameName(entry, unit);
@@ -200,13 +201,18 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
         {game && (
           <>
             <h2 id="unit-game-title" ref={heading} tabIndex={-1} lang="en">{game.name}</h2>
-            <Activity key={selection} game={game} matchOrder={matchOrder}
+            {game.id === "picture-drop" ? (
+              <PictureDrop key={selection} vocabulary={pictureMatchVocabulary}
+                onComplete={(score) => complete(game.id, score)}
+                onStar={() => setStars((count) => count + 1)}
+                onReplay={() => setSelection((previous) => previous + 1)} />
+            ) : <Activity key={selection} game={{ ...game, id: game.id }} matchOrder={matchOrder}
               grammarQuestions={isGrammarQuiz(game.id) ? grammarPractice?.[game.id] : undefined}
               vocabulary={game.id === "match" ? pictureMatchVocabulary
                 : game.id === "phrase" && grammarPhrases.length ? grammarPhrases
                 : science ? scienceVocabulary(vocabulary, game.id) : game.id === "sort" ? sorting : vocabulary} unit={unit}
               onComplete={(score) => complete(game.id, score)} onMatchRetry={playMatchRetry}
-              onStar={() => setStars((count) => count + 1)} />
+              onStar={() => setStars((count) => count + 1)} />}
           </>
         )}
       </section>
@@ -215,7 +221,7 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
 }
 
 function Activity({ game, matchOrder, vocabulary, unit, grammarQuestions, onComplete, onMatchRetry, onStar }: {
-  game: Game;
+  game: Game & { id: Exclude<Game["id"], "picture-drop"> };
   matchOrder: VocabularyItem[];
   vocabulary: VocabularyItem[];
   unit: PracticeUnit;
@@ -362,7 +368,7 @@ function GrammarRound({ question, mode, sports, round, onAnswer, onNext }: {
 }
 
 function VocabularyRound({ id, round, item, vocabulary, spanishControls, onAnswer, onNext }: {
-  id: Exclude<Game["id"], "hunt" | "spot" | "sort" | "food-sort" | "food-find" | GrammarQuizId>;
+  id: Exclude<Game["id"], "picture-drop" | "hunt" | "spot" | "sort" | "food-sort" | "food-find" | GrammarQuizId>;
   round: number;
   item: VocabularyItem;
   vocabulary: VocabularyItem[];

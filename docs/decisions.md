@@ -1,5 +1,14 @@
 # Project decisions
 
+## Picture Drop across the curriculum
+
+Assign Picture Drop in SectionList to each vocabulary game page with illustrated
+entries across English World, Science World, and Social Science World. Use
+English word tiles and the existing illustrations and pronunciation recordings.
+A round shows up to four pairs with distinct labels and images. Dragging, tapping
+and keyboard selection use the same matching rules. Correct matches earn one
+star each run, and incorrect matches allow another attempt without a deduction.
+
 ## Homepage worlds and Social Science catalog
 
 Show Science World, English World, Social Science World, and My Little Friend

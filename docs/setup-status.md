@@ -1,5 +1,13 @@
 # Current setup status - 2026-11-05
 
+## Picture Drop
+
+Picture Drop is available on vocabulary pages with illustrated entries across
+all three worlds. SectionList registers the game and assigns it per section or
+subsection. The generated curriculum supplies the images and English words.
+On narrow screens, each round uses a two-column layout for the draggable tiles
+and picture targets.
+
 ## English vocabulary audio - 2026-12-05
 
 The local English vocabulary tab now links audio for every single-word entry. This update filled 143 rows and generated 124 Piper Cori recordings. The curriculum export includes the updated paths. Food grouping, sports activities, and grammar phrases accept singular forms from the workbook.

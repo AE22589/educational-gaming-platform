@@ -283,7 +283,7 @@ test("Healthy Habits opens from Science World and runs the shared practice games
   await page.getByRole("link", { name: /La salud y el cuerpo/ }).click();
   await expect(page).toHaveURL(`${base}/unit/science-2-b2-s02/subsection/health-and-the-body/`);
   const games = [
-    "Picture Match", "Mystery Word", "Build a Phrase", "See It, Hear It, Spell It", "Letter Scramble", "Word Hunt",
+    "Picture Match", "Picture Drop", "Mystery Word", "Build a Phrase", "See It, Hear It, Spell It", "Letter Scramble", "Word Hunt",
   ];
   await expect(menu.getByRole("button")).toHaveCount(games.length);
   await expect(menu.getByRole("button").locator("strong")).toHaveText(games);
@@ -316,9 +316,9 @@ for (const unit of [
   test(`${unit.slug} legacy link opens eligible games`, async ({ page }) => {
     await page.goto(`${base}/englishworld/${unit.slug}/`);
     const menu = page.getByRole("region", { name: "Juegos de inglés" });
-    await expect(menu.getByRole("button")).toHaveCount(unit.imageMatch ? 7 : 6);
+    await expect(menu.getByRole("button")).toHaveCount(unit.imageMatch ? 8 : 6);
     for (const name of [
-      ...(unit.imageMatch ? ["Picture Match"] : []), "Mystery Word", "See It, Hear It, Spell It",
+      ...(unit.imageMatch ? ["Picture Match", "Picture Drop"] : []), "Mystery Word", "See It, Hear It, Spell It",
       "Letter Scramble", "Word Hunt", "Look & Find", unit.last,
     ]) {
       await menu.getByRole("button", { name: name, exact: false }).click();
@@ -356,7 +356,7 @@ for (const section of [
     await expect(breadcrumb.locator('[aria-current="page"]')).toContainText(section.topic);
     if (section.world === "scienceworld") {
       const menu = page.getByRole("region", { name: "Juegos de ciencias" });
-      await expect(menu.getByRole("button")).toHaveCount(8);
+      await expect(menu.getByRole("button")).toHaveCount(9);
       await menu.getByRole("button", { name: "Picture Match" }).click();
       const match = page.getByRole("region", { name: "Picture Match" });
       await expect(match.locator("img")).toBeVisible();

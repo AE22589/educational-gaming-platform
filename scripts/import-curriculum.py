@@ -22,6 +22,7 @@ PRINTABLES = "worksheets"
 WORLDS = {"English": "englishworld", "Science": "scienceworld", "Social Science": "socialscienceworld"}
 HEALTHY_HABITS = "science-2-b2-s02"
 NO_IMAGE_FOUND = "no image found"
+PICTURE_DROP = "Picture Drop"
 PRACTICE_GAMES = {
     "match": "Picture Match", "mystery": "Mystery Word", "phrase": "Build a Phrase",
     "spell": "See It, Hear It, Spell It", "scramble": "Letter Scramble", "hunt": "Word Hunt",
@@ -255,7 +256,7 @@ def assign_subsection_games(rows, units):
 def inline_subsection_games(value, location, subsection_id):
     names = [name.strip() for name in value.split(";") if name.strip()]
     games = [PRACTICE_GAMES.get(name, name) for name in names]
-    allowed = set(PRACTICE_GAMES.values())
+    allowed = {*PRACTICE_GAMES.values(), PICTURE_DROP}
     if subsection_id == "science-2-b2-s02-04":
         allowed.update(FOOD_GROUP_GAMES)
     if any(game not in allowed for game in games):
@@ -370,7 +371,7 @@ def export(workbook):
         if len(games) != len(set(games)):
             raise ValueError(f"{at('GameTypes')}: duplicate game")
         for game in games:
-            if game not in IMPLEMENTED.get(unit_id, ()):
+            if game != PICTURE_DROP and game not in IMPLEMENTED.get(unit_id, ()):
                 print(f"{at('GameTypes')}: game has no implementation: {game}", file=sys.stderr)
         flag = fields.get(flag_column, "").casefold()
         if flag not in {"", "yes", "no"}:

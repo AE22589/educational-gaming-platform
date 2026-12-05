@@ -10,6 +10,7 @@ const grammarGameNames = {
 
 const games = [
   { id: "match", name: pictureMatch, description: "Une cada dibujo con su palabra.", art: "🖼️ ⚽", color: "blue" },
+  { id: "picture-drop", name: "Picture Drop", description: "Arrastra las palabras hasta sus dibujos.", art: "🏷️ 🖼️", color: "sky" },
   { id: "mystery", name: "Mystery Word", description: "Adivina la letra que falta.", art: "🔤 ✏️", color: "green" },
   { id: "phrase", name: "Build a Phrase", description: "Ordena las palabras de la frase.", art: "💬 🧩", color: "pink" },
   { id: "fill-blank", name: grammarGameNames["fill-blank"], description: "Elige las palabras que completan la frase.", art: "✏️ 🧩", color: "lavender" },
