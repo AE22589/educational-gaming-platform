@@ -58,8 +58,14 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    if (selection > 0) heading.current?.focus();
-  }, [selection]);
+    if (selection === 0 || !heading.current) return;
+    if (game?.id === "picture-drop") {
+      heading.current.focus({ preventScroll: true });
+      heading.current.scrollIntoView({ block: "start" });
+    } else {
+      heading.current.focus();
+    }
+  }, [game?.id, selection]);
 
   useEffect(() => () => {
     void audio.current?.close().catch(() => {});

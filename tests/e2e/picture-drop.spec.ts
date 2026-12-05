@@ -51,6 +51,7 @@ test.describe("Picture Drop on a small touch screen", () => {
     }
     await client.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
     await expect(target).toBeDisabled();
+    await game.screenshot({ path: "test-results/picture-drop-mobile.png" });
 
     for (const word of ["baseball", "basketball", "bat"]) {
       await game.getByRole("button", { name: word, exact: true }).tap();

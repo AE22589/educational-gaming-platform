@@ -1,4 +1,5 @@
 .board {
+  scroll-margin-top: 16px;
   max-width: 780px;
   margin-inline: auto;
   color: #233962;

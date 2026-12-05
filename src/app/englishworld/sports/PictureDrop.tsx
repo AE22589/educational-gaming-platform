@@ -143,6 +143,7 @@ export function PictureDrop({ vocabulary, onStar, onComplete, onReplay }: {
           } else {
             setRound(round + 1);
             setMatched([]);
+            board.current?.scrollIntoView({ block: "start" });
           }
         }}>{finishedGame ? "Jugar de nuevo" : "Siguiente ronda"}</button>}
       {ghost && <span aria-hidden="true" lang="en" className={`${styles.tile} ${styles.ghost}`}

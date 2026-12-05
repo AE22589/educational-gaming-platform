@@ -30,8 +30,8 @@ The local homepage links to the four requested destinations and the published
 Adventure Map. The body-parts mission opens from Science World Section 1. The
 Social Science World homepage tile depicts a neighborhood on a globe. Its
 catalog displays six illustrated workbook sections in two rows of three on
-desktop. Each card opens a vocabulary game page offering Picture Match, Mystery
-Word, See It, Hear It, Spell It, Letter Scramble, and Word Hunt. The section
+desktop. Each card opens a vocabulary game page offering Picture Match, Picture
+Drop, Mystery Word, See It, Hear It, Spell It, Letter Scramble, and Word Hunt. The section
 assignments and vocabulary come from SectionList.xlsx.
 
 ## English vocabulary illustrations - 2026-11-28
