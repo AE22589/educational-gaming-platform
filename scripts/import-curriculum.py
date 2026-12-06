@@ -23,6 +23,7 @@ WORLDS = {"English": "englishworld", "Science": "scienceworld", "Social Science"
 HEALTHY_HABITS = "science-2-b2-s02"
 NO_IMAGE_FOUND = "no image found"
 PICTURE_DROP = "Picture Drop"
+LABEL_THE_PICTURE = "Label the Picture"
 PRACTICE_GAMES = {
     "match": "Picture Match", "mystery": "Mystery Word", "phrase": "Build a Phrase",
     "spell": "See It, Hear It, Spell It", "scramble": "Letter Scramble", "hunt": "Word Hunt",
@@ -38,6 +39,7 @@ IMPLEMENTED = {
        for number in range(1, 7)},
     **{unit_id: (COMMON_GAMES - {"Look & Find"}) | GRAMMAR_QUIZZES | {"Grammar Sort"}
        for unit_id in ENGLISH_GRAMMAR_UNITS},
+    "socialscience-2-b3-s01": set(PRACTICE_GAMES.values()) - {PRACTICE_GAMES["phrase"]} | {LABEL_THE_PICTURE},
     "english-2-b1-s01": COMMON_GAMES | GRAMMAR_QUIZZES | {"Go or Play?", "Play, Go, Do, Wear?"},
     "english-2-b1-s02": COMMON_GAMES | GRAMMAR_QUIZZES | {"Grammar Sort", "Weather, Season or Activity?"},
     HEALTHY_HABITS: set(PRACTICE_GAMES.values()),

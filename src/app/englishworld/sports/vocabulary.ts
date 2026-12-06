@@ -14,7 +14,7 @@ export function normalizeWord(value: string) {
   return value.trim().toLowerCase().replace(/\s+/g, " ");
 }
 
-export function scramble<T>(items: T[], seed: number) {
+export function scramble<T>(items: readonly T[], seed: number) {
   const shuffled = [...items];
   for (let index = shuffled.length - 1; index > 0; index--) {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;

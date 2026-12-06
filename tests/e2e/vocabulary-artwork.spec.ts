@@ -5,15 +5,16 @@ const base = process.env.GITHUB_ACTIONS === "true" ? "/educational-gaming-platfo
 const unit = data.units.find(({ id }) => id === "science-2-b2-s02")!;
 for (const section of data.units) {
   const pages = section.subsections.length
-    ? section.subsections.map(({ id, title }) => ({
+    ? section.subsections.map(({ id, title, games }) => ({
       path: `subsection/${id}/`,
+      games: games ?? [],
       vocabulary: section.vocabulary.filter(({ subsection }) => subsection === title || subsection === id),
     }))
-    : [{ path: "", vocabulary: section.vocabulary }];
-  for (const { path, vocabulary } of pages) {
+    : [{ path: "", vocabulary: section.vocabulary, games: section.games }];
+  for (const { path, vocabulary, games } of pages) {
     const illustrated = new Map(vocabulary.filter(({ image }) => image).map((entry) =>
       [JSON.stringify([entry.word.toLowerCase(), entry.image]), entry]));
-    if (!illustrated.size) continue;
+    if (!illustrated.size || !games.includes("Picture Match")) continue;
 
     test(`Picture Match loads every illustration in ${section.id}/${path}`, async ({ page }) => {
       test.setTimeout(90000);

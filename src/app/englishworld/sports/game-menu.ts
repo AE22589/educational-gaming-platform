@@ -1,6 +1,7 @@
 import type { GrammarQuizId } from "@/features/curriculum/grammar-practice";
 
 export const pictureMatch = "Picture Match";
+export const bodyGame = "Misión: partes del cuerpo";
 const grammarGameNames = {
   "fill-blank": "Fill in the Blanks",
   "choose-answer": "Choose the Correct Answer",
@@ -9,6 +10,8 @@ const grammarGameNames = {
 } as const satisfies Record<GrammarQuizId, string>;
 
 const games = [
+  { id: "body-mission", name: bodyGame, description: "Explora las partes del cuerpo.", art: "🧍", color: "mint" },
+  { id: "label-picture", name: "Label the Picture", description: "Coloca las palabras en su lugar en la imagen.", art: "📍 🖼️", color: "sky" },
   { id: "match", name: pictureMatch, description: "Une cada dibujo con su palabra.", art: "🖼️ ⚽", color: "blue" },
   { id: "picture-drop", name: "Picture Drop", description: "Arrastra las palabras hasta sus dibujos.", art: "🏷️ 🖼️", color: "sky" },
   { id: "mystery", name: "Mystery Word", description: "Adivina la letra que falta.", art: "🔤 ✏️", color: "green" },

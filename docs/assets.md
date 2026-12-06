@@ -4,6 +4,14 @@
 | --- | --- |
 | `public/vocabulary/socialscience/shared/bridge.webp` | AI-generated stone bridge for Social Science vocabulary, converted to lossless WebP. |
 
+## Label the Picture boards
+
+| Public file | Source and license |
+| --- | --- |
+| `public/vocabulary/socialscience/socialscience-2-b3-s01/label-the-picture/mountain.webp` | [Mount Fuji from Lake Kawaguchi](https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Kawaguchi.jpg) by Subramaniam K V. [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Cropped, resized and padded. |
+| `public/vocabulary/socialscience/socialscience-2-b3-s01/label-the-picture/compass.webp` | Original compass drawing created for Chispitas. [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). |
+| `public/vocabulary/socialscience/socialscience-2-b3-s01/label-the-picture/landscape.webp` | Original landscape drawing created for Chispitas. [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). |
+
 ## Social Science Unit 1 vocabulary image credits
 
 Photos were resized and padded for game cards. The three Mount Fuji cards were also cropped and annotated. Photos and their adaptations retain the license shown. The original diagrams are available under CC0 1.0.
