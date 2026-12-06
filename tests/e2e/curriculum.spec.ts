@@ -140,6 +140,31 @@ test("Picture Match can continue when the correct answer recording fails", async
   await expect(game.getByText(/^Ronda 2 de /)).toBeVisible();
 });
 
+test("Social Science Unit 1 serves the new images and uses them in picture games", async ({ page, request }) => {
+  const unitId = "socialscience-2-b3-s01";
+  const prefix = `/vocabulary/socialscience/${unitId}/general/`;
+  const unit = data.units.find(({ id }) => id === unitId)!;
+  const images = unit.vocabulary.map(({ image }) => image).filter((image) => image.startsWith(prefix));
+  expect(new Set(images).size).toBe(41);
+  await Promise.all(images.map(async (image) => {
+    const response = await request.get(`${base}${image}`);
+    expect(response.ok(), image).toBe(true);
+    expect(response.headers()["content-type"]).toContain("image/webp");
+  }));
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${base}/unit/${unitId}/`);
+  await expect(page.getByRole("link", { name: "Créditos de las imágenes" })).toHaveAttribute(
+    "href", /docs\/assets\.md#social-science-unit-1-vocabulary-image-credits$/,
+  );
+  for (const name of ["Picture Match", "Picture Drop"]) {
+    await page.getByRole("button", { name, exact: true }).click();
+    const picture = page.getByRole("region", { name }).locator(`img[src*="${prefix}"]`).first();
+    await expect(picture).toBeVisible();
+    await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+});
+
 test("Picture Match can continue when a round has no recording", async ({ page }) => {
   await page.goto(`${base}/unit/socialscience-2-b3-s04/`);
   await page.getByRole("button", { name: "Picture Match" }).click();
