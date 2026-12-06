@@ -1,5 +1,13 @@
 # Project decisions
 
+## Social Science Unit 1 vocabulary illustrations
+
+Use openly licensed photos and original diagrams for the first Social Science
+unit. Mark the peak, slope and foot on separate Mount Fuji cards, and use
+the same river diagram for the course, sections, mouth and tributaries. Store
+the picture paths against the existing workbook words and publish credits from
+the unit page.
+
 ## Picture Drop across the curriculum
 
 Assign Picture Drop in SectionList to each vocabulary game page with illustrated

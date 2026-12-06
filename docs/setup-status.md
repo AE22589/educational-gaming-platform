@@ -1,5 +1,11 @@
 # Current setup status - 2026-11-05
 
+## Social Science Unit 1 vocabulary images - 2026-12-06
+
+Earth’s Amazing Places has 41 new picture cards linked in SectionList. The
+existing vocabulary games read the images from the generated curriculum. The unit
+page links to the source and license for each card.
+
 ## Picture Drop
 
 Picture Drop is available on vocabulary pages with illustrated entries across

@@ -123,6 +123,11 @@ export function UnitDetail({ unitId, subsectionId }: { unitId: string; subsectio
         <UnitGames unit={practice ?? "vocabulary"} vocabulary={getPracticeVocabulary(unit, practice ?? "vocabulary")}
           pictureMatchVocabulary={getPictureMatchVocabulary(unit.vocabulary)} availableGames={games}
           grammarGames={isSocial ? grammarGames : englishGrammarGames} grammarPractice={grammarPractice} vocabularyOnly={vocabularyOnly} />}
+      {unit.id === "socialscience-2-b3-s01" && (
+        <a className={practiceStyles.back} href="https://github.com/AE22589/educational-gaming-platform/blob/main/docs/assets.md#social-science-unit-1-vocabulary-image-credits">
+          Créditos de las imágenes
+        </a>
+      )}
       {!activity && !grammarPractice && !isSocial && <p>¡Las actividades estarán disponibles pronto!</p>}
     </section>
   );
