@@ -158,7 +158,7 @@ test("Social Science Unit 1 serves the new images and uses them in picture games
     "href", /docs\/assets\.md#social-science-unit-1-vocabulary-image-credits$/,
   );
   for (const name of ["Picture Match", "Picture Drop"]) {
-    await page.getByRole("button", { name, exact: true }).click();
+    await page.getByRole("button", { name }).click();
     const picture = page.getByRole("region", { name }).locator(`img[src*="${prefix}"]`).first();
     await expect(picture).toBeVisible();
     await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
