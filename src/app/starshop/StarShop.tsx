@@ -1,0 +1,204 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { TitleBranch } from "@/app/_components/TitleBranch";
+import { companions } from "@/features/avatar/catalog";
+import { useProfile } from "@/features/profile/ui/ProfileProvider";
+import { bathOptions, careLevel, careTypes, clothingTypes, products, roomTypes, shopTypes, starShopProduct, type ClothingType, type Product, type RoomType } from "@/features/shop/star-catalog";
+import { productSprites } from "./product-art";
+import styles from "./starshop.module.css";
+
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const roomCompanionArt: Record<string, { src: string; width: number; height: number }> = {
+  dragon: { src: "/learning/dragon-progress.webp", width: 640, height: 640 },
+  "water-creature": { src: "/water-cave/sleep.webp", width: 512, height: 342 },
+};
+const productArt: Record<string, string> = {
+  "apple-snack": "/shop/apple.webp",
+  "cozy-bed": "/shop/leaf-bed.webp",
+  plant: "/shop/glow-plant.webp",
+};
+
+function Curtains({ item }: { item: Product }) {
+  return <span aria-hidden="true" className={styles.curtains} style={{ "--curtain-color": item.color } as CSSProperties}>
+    <span />
+    <span />
+  </span>;
+}
+
+function ItemArt({ item }: { item: Product }) {
+  if (item.category === "Curtains") return <Curtains item={item} />;
+  const sprite = productSprites.get(item.id);
+  if (sprite) return <span aria-hidden="true" className={styles.sprite} style={{
+    backgroundImage: `url("${basePath}${sprite.path}")`, backgroundSize: sprite.size, backgroundPosition: sprite.position,
+  }} />;
+  const art = productArt[item.id];
+  if (art) return <Image src={basePath + art} alt="" width={180} height={180} unoptimized className="shop-product-image" />;
+  return <span aria-hidden="true" className={styles.itemArt} data-kind={item.category} style={{ "--item-color": item.color } as CSSProperties}>{item.icon}</span>;
+}
+
+export function StarShop() {
+  const { service, state } = useProfile();
+  const [tab, setTab] = useState<(typeof shopTypes)[number]>("Room");
+  const [roomType, setRoomType] = useState<RoomType>("Beds");
+  const [clothingType, setClothingType] = useState<ClothingType>("Tops");
+  const [previewId, setPreviewId] = useState<string>();
+  const [collection, setCollection] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [now, setNow] = useState(0);
+  const [bathEffect, setBathEffect] = useState(0);
+  const roomPreview = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const update = () => setNow(Date.now());
+    const initial = window.setTimeout(update, 0);
+    const interval = window.setInterval(update, 60_000);
+    return () => { window.clearTimeout(initial); window.clearInterval(interval); };
+  }, []);
+
+  const snapshot = state.status === "ready" ? state.snapshot : null;
+  const writable = state.status === "ready" && state.ownership === "exclusive" && !!service;
+  const shop = snapshot?.starShop;
+  const friendId = snapshot?.selectedCompanionId ?? snapshot?.legacyCompanion?.avatarId;
+  const friend = companions.find(({ id }) => id === friendId) ?? companions[0];
+  const roomFriend = roomCompanionArt[friend.id] ?? { src: friend.image, width: 220, height: 220 };
+  const name = (friendId && snapshot?.companions[friendId]?.name) || snapshot?.legacyCompanion?.name || "My Friend";
+  const owns = (item: Product) => item.price === 0 || !!snapshot?.ownedItemIds.includes(item.id);
+  const owned = products.filter((item) => snapshot?.ownedItemIds.includes(item.id));
+  const preview = previewId ? starShopProduct(previewId) : undefined;
+  const roomItem = (type: RoomType) => {
+    const id = shop?.room[type.toLowerCase()];
+    return preview?.category === type ? preview : id ? starShopProduct(id) : undefined;
+  };
+  const walls = roomItem("Walls");
+  const curtains = roomItem("Curtains");
+  const choices = collection ? owned : products.filter((item) =>
+    item.category === (tab === "Room" ? roomType : tab) && (tab !== "Clothes" || item.clothingType === clothingType),
+  );
+
+  function changeView(next: (typeof shopTypes)[number]) {
+    setTab(next);
+    setCollection(false);
+    setPreviewId(undefined);
+    setMessage("");
+  }
+
+  async function activate(item: Product) {
+    if (!service || !writable || busy) return;
+    setBusy(true);
+    setMessage("");
+    try {
+      const wasOwned = owns(item);
+      const result = await service.useStarShopItem(item.id);
+      if (result === "saved") {
+        setPreviewId(undefined);
+        if (item.category === "Food") setMessage("Food refilled!");
+        else if (bathOptions.some((option) => option.id === item.id)) {
+          setBathEffect((count) => count + 1);
+          setMessage("All clean! Cleanliness is full.");
+        }
+        else if (item.category === "Cleaning") setMessage("Cleanliness refilled!");
+        else if (item.category === "Toys" && wasOwned) setMessage("Happiness refilled!");
+        else setMessage(wasOwned ? `${item.name} is in your room.` : `${item.name} added to My Collection!`);
+      } else if (result === "already-clean") setMessage("Your friend is already clean!");
+      else setMessage(result === "insufficient-stars" ? "You need more stars." : "Your change could not be saved.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const roomOpen = tab === "Room" && !collection;
+  const clean = careLevel(shop?.care.Cleanliness, now) === 100;
+  const cleaningOpen = tab === "Cleaning" && !collection;
+  const feedback = message || (state.status === "ready" && !writable ? "Open the shop in one tab to make changes." : "");
+  return (
+    <section className={`shop-window ${styles.shop}`} lang="en" aria-labelledby="starshop-title">
+      <header className={styles.header}>
+        <Link href="/myfriend">← My Friend</Link>
+        <div className="shop-title-row"><TitleBranch side="left" /><h1 id="starshop-title">Star Shop</h1><TitleBranch side="right" /></div>
+        <strong className={styles.balance} aria-label={`${snapshot?.stars ?? "Loading"} stars`}>⭐ {snapshot?.stars ?? "…"}</strong>
+      </header>
+      <nav className={styles.tabs} aria-label="Shop categories">
+        {shopTypes.map((type) => <button className="shop-filter" key={type} aria-pressed={tab === type && !collection} onClick={() => changeView(type)}>{type}</button>)}
+        <button className="shop-filter" aria-pressed={collection} onClick={() => { setCollection(true); setPreviewId(undefined); setMessage(""); }}>My Collection</button>
+      </nav>
+
+      {roomOpen ? (
+        <section aria-labelledby="room-title">
+          <h2 id="room-title">Design Your Room</h2>
+          <div ref={roomPreview} tabIndex={-1} role="group" className={styles.room} aria-label="Room preview" style={{ "--wall-color": walls?.color } as CSSProperties}>
+            {walls?.icon && <div className={styles.wallpaper} aria-hidden="true">{Array.from({ length: 18 }, (_, index) => <span key={index}>{walls.icon}</span>)}</div>}
+            <div className={styles.window} role="img" aria-label="Sunny garden through an arched window">
+              <div className={styles.windowGlass}>
+                <Image src={basePath + "/shop/sunny-window.webp"} alt="" fill sizes="(max-width: 630px) 25vw, 260px" unoptimized />
+              </div>
+              {curtains && <Curtains item={curtains} />}
+            </div>
+            <div className={styles.floor} />
+            {roomTypes.filter((type) => type !== "Walls" && type !== "Curtains").map((type) => {
+              const item = roomItem(type);
+              return item && <div key={type} className={styles.furniture} data-slot={type} title={item.name}><ItemArt item={item} /></div>;
+            })}
+            <Image className={styles.roomFriend} src={basePath + roomFriend.src} alt={name} width={roomFriend.width} height={roomFriend.height} unoptimized />
+            <span className={styles.previewLabel}>{preview ? `Previewing ${preview.name}` : "Room Preview"}</span>
+          </div>
+          <div className={styles.tabs} aria-label="Room categories">
+            {roomTypes.map((type) => <button className="shop-filter" key={type} aria-pressed={roomType === type} onClick={() => { setRoomType(type); setPreviewId(undefined); setMessage(""); }}>{type}</button>)}
+          </div>
+        </section>
+      ) : (
+        <aside className={styles.friend}>
+          <div className={styles.friendPortrait}>
+            <Image src={basePath + friend.image} alt="" width={140} height={140} unoptimized />
+            {bathEffect > 0 && <span key={bathEffect} className={styles.bubbles} aria-hidden="true">🫧</span>}
+          </div>
+          <div><h2>{name}</h2><div className={styles.meters}>{careTypes.map((type) => {
+            const value = careLevel(shop?.care[type], now);
+            return <label key={type}>{type}<meter min={0} max={100} value={value}>{value}%</meter></label>;
+          })}</div>
+          {cleaningOpen && <div className={styles.bathActions}>
+            {bathOptions.map((option) => <button key={option.id} className="shop-filter" disabled={clean || busy || !writable || (snapshot?.stars ?? 0) < option.price} onClick={() => void activate(option)}>
+              <ItemArt item={option} /> <span>{option.name} · ⭐ {option.price}</span>
+            </button>)}
+            <span role="status">{feedback || (clean ? "Your friend is clean!" : "")}</span>
+          </div>}
+          </div>
+        </aside>
+      )}
+
+      {tab === "Clothes" && !collection && <nav className={styles.tabs} aria-label="Clothing categories">
+        {clothingTypes.map((type) => <button className="shop-filter" key={type} aria-pressed={clothingType === type} onClick={() => {
+          setClothingType(type);
+          setMessage("");
+        }}>{type}</button>)}
+      </nav>}
+      <h2>{collection ? "My Collection" : roomOpen ? roomType : tab === "Clothes" ? clothingType : tab}</h2>
+      {collection && !owned.length && <p>Your toys, clothes, and room items will appear here.</p>}
+      <div className={styles.cards}>
+        {choices.map((item) => {
+          const ownedItem = owns(item);
+          const isRoomItem = roomTypes.includes(item.category as RoomType);
+          const active = isRoomItem && shop?.room[item.category.toLowerCase()] === item.id;
+          const priceLabel = item.price === 0 ? "Free" : ownedItem ? "Owned" : `⭐ ${item.price}`;
+          return (
+            <article key={item.id} className={`shop-product-card ${styles.card}`} data-preview={previewId === item.id}>
+              <div className="shop-product-art"><ItemArt item={item} /></div>
+              <h3>{item.name}</h3>
+              <p className="shop-item-price">{priceLabel}</p>
+              {isRoomItem && !collection && <button className="shop-filter" aria-pressed={previewId === item.id} onClick={() => {
+                setPreviewId(previewId === item.id ? undefined : item.id);
+                roomPreview.current?.focus();
+              }}>Preview</button>}
+              {(!ownedItem || isRoomItem || item.category === "Toys") && <button className="shop-buy-button" disabled={busy || !writable || active || (!ownedItem && (snapshot?.stars ?? 0) < item.price)} onClick={() => void activate(item)}>
+                {active ? "In Room" : ownedItem ? isRoomItem ? "Use in Room" : "Play" : (snapshot?.stars ?? 0) < item.price ? "Need more stars" : "Buy"}
+              </button>}
+            </article>
+          );
+        })}
+      </div>
+      {!cleaningOpen && <p className={styles.feedback} role="status">{feedback}</p>}
+    </section>
+  );
+}

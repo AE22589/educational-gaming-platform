@@ -789,3 +789,28 @@ Record each new image's source and license in the asset register. Reuse one
 path across sections for the same meaning and keep different meanings distinct.
 The workbook marker `No image found` keeps the image blank during import,
 including when another section uses the same spelling and translation.
+
+## Star Shop room editor
+
+The /starshop design uses large scrolling product cards and a full-width room preview. Buying food or cleaning immediately refills its meter. Toys, clothes, and room items are permanent purchases. Room items can be previewed before purchase, and owned room items can be placed again for free.
+
+The expanded Food selection follows the existing apple illustration style.
+The six new meals share a local lossless WebP atlas and use the same immediate
+Food refill as the other Food purchases.
+
+Place the paid shower and bath actions beside the Cleanliness meter in the
+Cleaning tab. Charge only when Cleanliness is below full. Save the star
+deduction and refill together and keep these actions out of My Collection.
+
+Group the Clothes catalog into Tops, Bottoms, Dress-Up, and Accessories. Keep
+existing item IDs so accessories purchased before the grouping remain owned.
+
+Use the existing transparent character artwork for the dragon and water
+creature in the room preview so the room shows behind them.
+
+Use a sunny garden for the view through the room window. Save purchased
+curtains in their own room slot so they can be swapped independently of the
+wall and furniture choices.
+
+Link the homepage Star Shop chest image to `/starshop` and keep the existing
+store text link pointed at `/shop`.

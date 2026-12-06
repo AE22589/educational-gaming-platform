@@ -357,6 +357,8 @@ body:has(.chispitas-home) .chispitas-footer {
 .support-encourage { background: linear-gradient(120deg, #c6a9ff 0%, #e8d9ff 100%); }
 .home-support-copy { min-width: 0; }
 .home-support-card img { width: clamp(54px, 6vw, 92px); height: clamp(54px, 6vw, 92px); flex: 0 0 auto; object-fit: contain; }
+.home-star-shop-image { display: grid; flex: 0 0 auto; border-radius: 8px; }
+.home-star-shop-image:focus-visible { outline: 2px solid #183c84; outline-offset: 2px; }
 .home-support-card h2 { margin: 0; color: #132f73; font-size: clamp(1.1rem, 1.8vw, 1.55rem); font-weight: 1000; line-height: 1.12; }
 .home-support-card p { max-width: 280px; margin: 6px 0 0; color: #243751; font-size: clamp(.88rem, 1vw, 1rem); line-height: 1.35; }
 .home-text-link { display: inline-flex; min-height: 36px; align-items: center; gap: 5px; margin-top: 5px; color: #183c84; font-size: .79rem; font-weight: 900; text-decoration: underline; text-underline-offset: 3px; }

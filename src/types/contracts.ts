@@ -225,6 +225,10 @@ export const profileStateSchema = z
     revision: integer,
     stars: integer,
     inventory: z.record(id, integer),
+    starShop: z.strictObject({
+      room: z.record(id, id),
+      care: z.strictObject({ Food: integer.optional(), Happiness: integer.optional(), Cleanliness: integer.optional() }),
+    }).optional(),
     ownedItemIds: ids,
     equipment: z.strictObject({
       eyewear: id.optional(),

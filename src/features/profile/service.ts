@@ -34,6 +34,7 @@ import { decodeSnapshot } from "./snapshot";
 import { APPLE_ITEM_ID, APPLE_PRICE_STARS, WATER_ITEM_ID, WATER_PRICE_STARS } from "@/features/shop/catalog";
 import { roundWords } from "@/features/learning/body-parts-mission";
 import { AVAILABLE_COMPANION_IDS } from "@/features/avatar/catalog";
+import { bathOptions, careLevel, roomTypes, starShopProduct, type RoomType } from "@/features/shop/star-catalog";
 
 export function createEmptyProfile(): ProfileState {
   return {
@@ -364,6 +365,36 @@ export class ProfileService implements ProfilePort, RecoveryPort {
       const parsed = profileStateSchema.safeParse({ ...current, revision: current.revision + 1, selectedCompanionId: id, companions: { ...current.companions, [id]: { name: nextName, birthday: nextBirthday } } });
       if (!parsed.success) return false;
       return (await this.persist(parsed.data)).status === "saved";
+    });
+  }
+
+  async useStarShopItem(itemId: string): Promise<"saved" | "already-clean" | "insufficient-stars" | "unavailable"> {
+    return this.serial(async () => {
+      if (this.state.status !== "ready" || this.state.ownership !== "exclusive" || !this.lease())
+        return "unavailable";
+      const item = starShopProduct(itemId);
+      if (!item) return "unavailable";
+      const current = this.state.snapshot as ProfileState;
+      const shop = current.starShop ?? { room: {}, care: {} };
+      const now = Date.now();
+      if (bathOptions.some((option) => option.id === itemId) && careLevel(shop.care.Cleanliness, now) === 100)
+        return "already-clean";
+      const owned = current.ownedItemIds.includes(item.id);
+      const care = item.category === "Food" ? "Food" : item.category === "Cleaning" ? "Cleanliness" : null;
+      const price = owned ? 0 : item.price;
+      if (price > current.stars) return "insufficient-stars";
+      const meter = care ?? (item.category === "Toys" && owned ? "Happiness" : null);
+      const room = roomTypes.includes(item.category as RoomType)
+        ? { ...shop.room, [item.category.toLowerCase()]: item.id }
+        : shop.room;
+      const next = profileStateSchema.parse({
+        ...current,
+        revision: current.revision + 1,
+        stars: current.stars - price,
+        ownedItemIds: care || owned ? current.ownedItemIds : [...current.ownedItemIds, item.id],
+        starShop: { room, care: meter ? { ...shop.care, [meter]: now } : shop.care },
+      });
+      return (await this.persist(next)).status === "saved" ? "saved" : "unavailable";
     });
   }
 

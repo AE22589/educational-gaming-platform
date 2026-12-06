@@ -384,3 +384,23 @@ offer vocabulary practice.
 Fill in the Blanks and Choose the Correct Answer include rounds for every
 workbook grammar topic in Units 1–9. The 71 topic IDs have 95 dedicated
 questions, with 316 total rounds across the five games.
+
+## Star Shop
+
+The English Star Shop at /starshop uses the shared profile balance and offers permanent items, immediate care purchases, and a wide room preview. Room products are grouped by furniture type. The original /shop route still serves the cave pantry.
+
+The Food tab includes illustrated hamburger, pizza, pasta, meatballs, taco, and
+pancake options. These purchases refill Food immediately through the profile.
+
+The shop also includes matching illustrations across Food, Clothes,
+Toys, Cleaning, and Room. In Cleaning, Give a Shower costs five stars and Give a
+Bath costs seven stars. Both restore Cleanliness to full.
+
+Clothes offers Tops, Bottoms, Dress-Up, and Accessories. Purchased clothing
+appears in My Collection.
+
+The room preview reuses transparent dragon and water creature artwork.
+Its arched window looks onto a sunny garden, and the Curtains category offers
+three purchasable styles that can be previewed in the window.
+The homepage Star Shop chest image opens `/starshop`. The text link still
+opens `/shop`.
