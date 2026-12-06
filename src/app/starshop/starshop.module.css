@@ -1,0 +1,69 @@
+.shop { width: min(100% - 24px, 1380px); margin-block: 20px 46px; color: #173a71; }
+.shop h2 { font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 900; margin: 24px 0 12px; }
+.header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+.header a { justify-self: start; font-weight: 800; }
+.header h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 950; white-space: nowrap; }
+.balance { justify-self: end; border: 2px solid #fff; background: #ffe59d; border-radius: 20px; padding: 8px 14px; white-space: nowrap; }
+.tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 18px; }
+.tabs button { min-height: 48px; }
+.tabs button[aria-pressed=true], .card button[aria-pressed=true] { background: #ffda7a; color: #233363; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
+.card { background: linear-gradient(160deg, #fff5d5, #ffe8ad); gap: 8px; padding: 14px; min-height: 320px; }
+.card:nth-child(3n + 2) { background: linear-gradient(160deg, #edf9ff, #d2ebff); }
+.card:nth-child(3n + 3) { background: linear-gradient(160deg, #f8edff, #eddbfc); }
+.card[data-preview=true] { border-color: #8958c6; }
+.card h3 { font-size: 1.18rem; font-weight: 900; margin: 0; }
+.card p { margin: 0; }
+.card button { min-height: 46px; }
+.sprite { display: block; width: min(100%, var(--shop-product-art-size, 180px)); aspect-ratio: 1; background-repeat: no-repeat; filter: drop-shadow(0 4px 3px #41351c1f); }
+.itemArt { display: grid; place-items: center; width: min(75%, 180px); max-height: 100%; aspect-ratio: 1.28; border-radius: 24%; font-size: clamp(3rem, 6vw, 5.2rem); background: var(--item-color, transparent); }
+.itemArt[data-kind=Walls] { border: 5px solid white; box-shadow: 0 5px 12px #29205335; }
+.room { position: relative; isolation: isolate; overflow: hidden; min-height: 290px; aspect-ratio: 2.45; border: 6px solid white; border-radius: 28px; background: var(--wall-color, #ffedca); box-shadow: 0 5px 14px #63448e26; }
+.window { position: absolute; inset: 8% auto auto 40%; width: 24%; height: 49%; }
+.windowGlass { position: absolute; inset: 0; overflow: hidden; border: clamp(4px, .75vw, 10px) solid #fff3ea; border-radius: 50% 50% 6% 6% / 39% 39% 6% 6%; background: #9cdbfc; box-shadow: 0 5px 9px #37305946; }
+.windowGlass img { object-fit: cover; object-position: center; }
+.windowGlass::before, .windowGlass::after { position: absolute; z-index: 1; background: #fff3ea; box-shadow: 0 1px 3px #6843563e; content: ""; }
+.windowGlass::before { inset: 0 auto 0 50%; width: clamp(2px, .35vw, 5px); transform: translateX(-50%); }
+.windowGlass::after { inset: 57% 0 auto; height: clamp(2px, .35vw, 5px); }
+.curtains { position: relative; display: flex; justify-content: space-between; width: min(94%, 172px); height: 72%; padding-top: 5%; }
+.curtains::before { position: absolute; inset: 3% -3% auto; height: 6%; border-radius: 1rem; background: linear-gradient(#e9bd7a, #9e613c); content: ""; }
+.curtains > span { position: relative; width: 37%; height: 100%; background: repeating-linear-gradient(105deg, #fff5 0 8%, transparent 16%, #39264845 25%), var(--curtain-color); border-radius: 4% 5% 24% 10%; clip-path: polygon(0 0, 100% 0, 88% 28%, 64% 53%, 48% 65%, 55% 83%, 68% 96%, 34% 100%, 0 95%); }
+.curtains > span:last-child { transform: scaleX(-1); }
+.curtains > span::after { position: absolute; inset: 61% auto auto 3%; width: 52%; height: 6%; border-radius: 2rem; background: #ffd785; box-shadow: 0 2px 2px #653d5240; content: ""; }
+.window .curtains { position: absolute; z-index: 2; inset: -2% -10% auto; width: auto; height: 102%; padding-top: 4%; }
+.wallpaper { display: grid; grid-template-columns: repeat(9, 1fr); position: absolute; inset: 2% 2% 31%; text-align: center; opacity: .35; font-size: clamp(1rem, 3vw, 2.5rem); }
+.floor { position: absolute; inset: 64% 0 0; border-top: 8px solid #fff8f1; background: repeating-linear-gradient(3deg, #efbc8e 0 18px, #e9af7c 19px 21px); }
+.furniture { position: absolute; display: grid; place-items: center; width: 15%; }
+.furniture .itemArt { width: 100%; font-size: clamp(1.35rem, 4.8vw, 4.3rem); background: transparent; filter: drop-shadow(0 5px 4px #4026543b); }
+.furniture[data-slot=Beds] { inset: auto auto 21% 6%; width: 24%; }
+.furniture[data-slot=Beds] .itemArt { width: 100%; }
+.furniture[data-slot=Seating] { inset: auto 28% 22% auto; }
+.furniture[data-slot=Tables] { inset: auto 16% 22% auto; width: 11%; }
+.furniture[data-slot=Storage] { inset: auto 3% 29% auto; }
+.furniture[data-slot=Lights] { inset: 3% 22% auto auto; width: 10%; }
+.furniture[data-slot=Rugs] { inset: auto auto -6% 42%; width: 22%; }
+.furniture[data-slot=Decor] { inset: auto 6% 8% auto; width: 12%; }
+.roomFriend { position: absolute; inset: auto auto 14% 29%; width: 17%; height: auto; border-radius: 25%; filter: drop-shadow(0 5px 3px #4c326b36); }
+.previewLabel { position: absolute; inset: auto auto 8px 8px; padding: 6px 12px; border-radius: 18px; background: #fff7e6; font-weight: 800; }
+.friend { display: flex; align-items: center; gap: 16px; background: #fff9e5; border: 3px solid white; border-radius: 24px; padding: 12px; }
+.friendPortrait { position: relative; flex: 0 0 min(28%, 140px); }
+.friendPortrait img { width: 100%; height: auto; border-radius: 20px; }
+.bubbles { position: absolute; inset: auto 0 8%; text-align: center; font-size: clamp(2rem, 6vw, 4rem); pointer-events: none; animation: bubbles 1.3s ease-out both; }
+@keyframes bubbles { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-80%); } }
+@media (prefers-reduced-motion: reduce) { .bubbles { animation: none; opacity: 0; } }
+.bathActions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.bathActions button { display: flex; align-items: center; justify-content: flex-start; gap: 8px; padding: 5px 12px; min-height: 48px; }
+.bathActions button:disabled { opacity: .65; cursor: default; }
+.bathActions .sprite { flex: 0 0 36px; }
+.friend h2 { margin-top: 0; }
+.meters { display: flex; gap: 14px; flex-wrap: wrap; }
+.meters label { display: grid; font-weight: 800; }
+.meters meter { width: 110px; height: 20px; }
+.feedback { min-height: 1.5em; font-weight: 800; }
+@media (max-width: 630px) {
+  .header { grid-template-columns: 1fr 1fr; }
+  .header :global(.shop-title-row) { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  .room { aspect-ratio: 1.55; min-height: 0; }
+  .wallpaper { grid-template-columns: repeat(6, 1fr); }
+  .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+}

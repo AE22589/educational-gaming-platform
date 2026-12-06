@@ -41,6 +41,6 @@ export function FriendDetails({ basePath, friend, onBack, onEdit }: {
         <div className={styles.birthday}><span aria-hidden="true">🎂</span><div lang="en"><strong>Birthday</strong><time dateTime={friend.birthday}>{new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${friend.birthday}T00:00:00Z`))}</time></div></div>
       </div>
     </article>
-    <div className={styles.actions}><button type="button" className={styles.cave} onClick={onBack}>Volver</button><Link href="/shop" className={styles.shop}><span aria-hidden="true">⭐</span> <span lang="en">Star Shop</span><span aria-hidden="true">→</span></Link></div>
+    <div className={styles.actions}><button type="button" className={styles.cave} onClick={onBack}>Volver</button><Link href="/shop" className={styles.shop}><span aria-hidden="true">⭐</span> <span lang="en">Star Shop</span><span aria-hidden="true">→</span></Link><Link href="/starshop" className={styles.shop} lang="en">Design Your Room <span aria-hidden="true">→</span></Link></div>
   </section>;
 }

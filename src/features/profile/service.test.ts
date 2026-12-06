@@ -181,6 +181,49 @@ describe("shop profile transactions", () => {
     reloaded.dispose();
   });
 
+  it("buys curtains independently of the wall and rehangs owned curtains for free", async () => {
+    const store = new MemorySnapshotStore();
+    const service = createService(store);
+    await service.initialize();
+
+    expect(await service.useStarShopItem("sky")).toBe("saved");
+    expect(await service.useStarShopItem("rose-curtains")).toBe("saved");
+    expect(await service.useStarShopItem("sky-curtains")).toBe("saved");
+    expect(await service.useStarShopItem("rose-curtains")).toBe("saved");
+    expect(store.value).toMatchObject({
+      stars: 58,
+      ownedItemIds: ["sky", "rose-curtains", "sky-curtains"],
+      starShop: { room: { walls: "sky", curtains: "rose-curtains" } },
+    });
+    service.dispose();
+  });
+
+  it("charges for a shower once, refills cleanliness, and adds no owned item", async () => {
+    const store = new MemorySnapshotStore();
+    const service = createService(store);
+    await service.initialize();
+
+    expect(await service.useStarShopItem("shower")).toBe("saved");
+    expect(await service.useStarShopItem("bath")).toBe("already-clean");
+    expect(store.value).toMatchObject({
+      stars: 95,
+      ownedItemIds: [],
+      starShop: { care: { Cleanliness: expect.any(Number) } },
+    });
+    service.dispose();
+  });
+
+  it("rejects an unaffordable bath without changing cleanliness", async () => {
+    const store = new MemorySnapshotStore({ ...createEmptyProfile(), stars: 6 });
+    const service = createService(store);
+    await service.initialize();
+
+    expect(await service.useStarShopItem("bath")).toBe("insufficient-stars");
+    expect(store.value).toMatchObject({ stars: 6, ownedItemIds: [] });
+    expect(store.value).not.toHaveProperty("starShop");
+    service.dispose();
+  });
+
   it("preserves an existing profile balance when it cannot afford an apple", async () => {
     const existing = { ...createEmptyProfile(), stars: 0 };
     const store = new MemorySnapshotStore(existing);

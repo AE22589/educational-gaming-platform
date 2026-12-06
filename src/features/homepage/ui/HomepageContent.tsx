@@ -132,7 +132,9 @@ export function HomepageContent() {
               <p>Más adelante podrás canjearlas por sorpresas.</p>
               <Link href="/shop" className="home-text-link">Visitar tienda <Arrow /></Link>
             </div>
-            <Image src={assetPath("/homepage/star-chest.webp")} alt="" width={164} height={142} unoptimized />
+            <Link href="/starshop" className="home-star-shop-image" aria-label="Abrir Star Shop">
+              <Image src={assetPath("/homepage/star-chest.webp")} alt="" width={164} height={142} unoptimized />
+            </Link>
           </article>
 
           <article className="home-support-card support-encourage">
