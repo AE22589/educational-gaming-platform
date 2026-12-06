@@ -5,12 +5,14 @@ import { getBook, getSectionTone, grammarGames, units } from "@/features/curricu
 import { getGrammarPractice } from "@/features/curriculum/grammar-practice";
 import { getSectionTranslation } from "@/features/curriculum/section-translations";
 import { UnitGames } from "../englishworld/sports/UnitGames";
+import { pictureMatch } from "../englishworld/sports/game-menu";
 import { getPictureMatchVocabulary, getPracticeVocabulary } from "../englishworld/sports/unit-content";
 import practiceStyles from "../englishworld/sports/sports.module.css";
 import styles from "../englishworld/english-world.module.css";
 import socialStyles from "../socialscienceworld/social-science-world.module.css";
 import { PrintWorksheetsLink } from "./PrintWorksheetsLink";
-import { bodyGame, getUnitActivity, getVocabularyGames } from "./unit-activity";
+import { getUnitActivity } from "./unit-activity";
+import { pictureLabelRounds } from "@/features/curriculum/picture-label-rounds";
 import topicStyles from "./subsections.module.css";
 
 const assetBase = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -32,7 +34,7 @@ export function UnitDetail({ unitId, subsectionId }: { unitId: string; subsectio
     const spanishTitle = subsection.spanishTitle || translation?.topics[subsection.id];
     const vocabulary = unit.vocabulary.filter(({ subsection: topic }) =>
       topic.toLowerCase() === subsection.title.toLowerCase() || topic.toLowerCase() === subsection.id);
-    const games = getVocabularyGames(subsection.games ?? [], vocabulary);
+    const games = subsection.games ?? [];
     const practice = world === "scienceworld" ? "healthy-habits" : "vocabulary";
 
     return (
@@ -51,7 +53,7 @@ export function UnitDetail({ unitId, subsectionId }: { unitId: string; subsectio
           {printWorksheets}
         </header>
         <Link href={sectionHref} className={topicStyles.back}><span aria-hidden="true">←</span> Volver a las subsecciones</Link>
-        {games.length > 0 && vocabulary.length > 0 ? (
+        {games.length > 0 && (vocabulary.length > 0 || games.includes(pictureMatch)) ? (
           <div className={practiceStyles.page}>
             <UnitGames unit={practice} vocabulary={getPracticeVocabulary({ ...unit, vocabulary }, practice)}
               pictureMatchVocabulary={getPictureMatchVocabulary(vocabulary)} availableGames={games}
@@ -102,7 +104,7 @@ export function UnitDetail({ unitId, subsectionId }: { unitId: string; subsectio
 
   const activity = getUnitActivity(unit);
   const practice = activity === "body" ? "healthy-habits" : activity;
-  const games = getVocabularyGames(unit.games, unit.vocabulary);
+  const games = unit.games;
   const tone = getSectionTone(unit);
 
   return (
@@ -117,11 +119,11 @@ export function UnitDetail({ unitId, subsectionId }: { unitId: string; subsectio
         {unit.description && <p>{unit.description}</p>}
         {printWorksheets}
       </header>
-      {activity === "body" && <Link className={`home-tile-button ${styles.button}`} href="/scienceworld/body/">{bodyGame}</Link>}
       {isSocial && <h2 className={socialStyles.vocabularyHeading}>Vocabulario</h2>}
-      {(practice || grammarPractice || isSocial) && (activity !== "body" || unit.vocabulary.some(({ image }) => image)) &&
+      {(practice || grammarPractice || isSocial) &&
         <UnitGames unit={practice ?? "vocabulary"} vocabulary={getPracticeVocabulary(unit, practice ?? "vocabulary")}
           pictureMatchVocabulary={getPictureMatchVocabulary(unit.vocabulary)} availableGames={games}
+          labelRounds={pictureLabelRounds[unit.id]} bodyMissionHref={activity === "body" ? "/scienceworld/body/" : undefined}
           grammarGames={isSocial ? grammarGames : englishGrammarGames} grammarPractice={grammarPractice} vocabularyOnly={vocabularyOnly} />}
       {unit.id === "socialscience-2-b3-s01" && (
         <a className={practiceStyles.back} href="https://github.com/AE22589/educational-gaming-platform/blob/main/docs/assets.md#social-science-unit-1-vocabulary-image-credits">

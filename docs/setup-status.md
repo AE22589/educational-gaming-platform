@@ -1,5 +1,11 @@
 # Current setup status - 2026-11-05
 
+## Label the Picture and game menus
+
+Social Science Section 1 offers a mountain, compass and landscape round in Label
+the Picture. The menu uses the order in SectionList GameTypes, and Picture Match
+requires an explicit assignment. Correct labels earn one star each run.
+
 ## Social Science Unit 1 vocabulary images - 2026-12-06
 
 Earth’s Amazing Places has 41 new picture cards linked in SectionList. The

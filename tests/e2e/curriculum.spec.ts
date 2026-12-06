@@ -165,6 +165,47 @@ test("Social Science Unit 1 serves the new images and uses them in picture games
   }
 });
 
+test("An explicitly assigned Picture Match card can show an empty state", async ({ page }) => {
+  await page.goto(`${base}/unit/science-2-b2-s02/subsection/time-and-frequency-expressions/`);
+  await page.getByRole("button", { name: "Picture Match" }).click();
+  const game = page.getByRole("region", { name: "Picture Match" });
+  await expect(game.getByText("Las imágenes de este juego estarán disponibles pronto.")).toBeVisible();
+});
+
+test("Social Science orders the game cards from the workbook and plays Label the Picture", async ({ page }) => {
+  const unitId = "socialscience-2-b3-s01";
+  const section = data.units.find(({ id }) => id === unitId)!;
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${base}/unit/${unitId}/`);
+  const menu = page.getByRole("region", { name: "Juegos de vocabulario" });
+  await expect(menu.getByRole("button").locator("strong")).toHaveText(section.games);
+  await menu.getByRole("button", { name: "Label the Picture" }).click();
+  const game = page.getByRole("region", { name: "Label the Picture" });
+  const tile = (word: string) => game.getByRole("group", { name: "Palabras en inglés" })
+    .getByRole("button", { name: word, exact: true });
+  await tile("slope").press("Space");
+  await game.getByRole("button", { name: "Lugar 1" }).press("Space");
+  await expect(game.getByRole("status")).toHaveText("Casi. Prueba otro lugar.");
+  for (const [index, round] of [
+    ["peak", "slope", "foot"],
+    ["north", "east", "south", "west"],
+    ["mountain", "cliff", "valley", "hill", "farmland", "river"],
+  ].entries()) {
+    await expect(game.getByText(new RegExp(`Ronda ${index + 1} de 3`))).toBeVisible();
+    await expect.poll(() => game.locator("img").evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    for (const [spot, word] of round.entries()) {
+      await tile(word).press("Space");
+      await game.getByRole("button", { name: `Lugar ${spot + 1}`, exact: true }).press("Space");
+      await expect(game.locator(`[data-label-target="${word}"]`)).toBeDisabled();
+    }
+    if (index < 2) await game.getByRole("button", { name: "Siguiente ronda" }).click();
+  }
+  await expect(page.getByText("Stars 13")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await game.getByRole("button", { name: "Volver a jugar" }).click();
+  await expect(game.getByText(/Ronda 1 de 3/)).toBeVisible();
+});
+
 test("Picture Match can continue when a round has no recording", async ({ page }) => {
   await page.goto(`${base}/unit/socialscience-2-b3-s04/`);
   await page.getByRole("button", { name: "Picture Match" }).click();
@@ -389,10 +430,8 @@ for (const section of [
     } else {
       await expect(page.getByRole("tab", { name: "Gramática" })).toHaveCount(0);
       await expect(page.getByRole("button", { name: "Build a Phrase" })).toHaveCount(0);
-      await page.getByRole("button", { name: "Picture Match" }).click();
-      const match = page.getByRole("region", { name: "Picture Match" });
-      await expect(match.getByText("Ronda 1 de 13")).toBeVisible();
-      await expect(match.locator("img")).toBeVisible();
+      await expect(page.getByRole("button", { name: "Picture Match" })).toHaveCount(0);
+      await expect(page.getByRole("button", { name: "Picture Drop" })).toBeVisible();
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await breadcrumb.getByRole("link", { name: section.title }).click();

@@ -72,6 +72,7 @@ test("Social Science World opens the six Primary 2 workbook sections", async ({ 
     await expect(page.getByRole("tablist")).toHaveCount(0);
     const menu = page.getByRole("region", { name: "Juegos de vocabulario" });
     const gameNames = ["Picture Match", "Picture Drop", "Mystery Word", "See It, Hear It, Spell It", "Letter Scramble", "Word Hunt"];
+    if (index === 0) gameNames.push("Label the Picture");
     await expect(menu.getByRole("button").locator("strong")).toHaveText(gameNames);
     if (index === 0) {
       await menu.screenshot({ path: "test-results/social-science-games-desktop.png" });
@@ -91,7 +92,7 @@ test("Social Science World opens the six Primary 2 workbook sections", async ({ 
   )).toBe(1);
   await sections.first().click();
   const mobileMenu = page.getByRole("region", { name: "Juegos de vocabulario" });
-  await expect(mobileMenu.getByRole("button")).toHaveCount(6);
+  await expect(mobileMenu.getByRole("button")).toHaveCount(7);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await mobileMenu.screenshot({ path: "test-results/social-science-games-mobile.png" });
 });

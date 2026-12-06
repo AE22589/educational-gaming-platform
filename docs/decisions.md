@@ -1,5 +1,14 @@
 # Project decisions
 
+## Workbook game order and Label the Picture
+
+Use the semicolon-separated GameTypes order for each section or subsection.
+Only show Picture Match when its name is explicitly assigned. Show an empty
+state if the assignment has no images. Keep the English vocabulary and grammar tabs,
+with workbook order inside each tab. Display the body mission in its assigned
+position with the other games. Label the Picture places several English labels
+on one scene and starts in Social Science Section 1 with three rounds.
+
 ## Social Science Unit 1 vocabulary illustrations
 
 Use openly licensed photos and original diagrams for the first Social Science

@@ -1,5 +1,8 @@
 "use client";
 
+import Link from "next/link";
+import type { LabelRound } from "@/features/curriculum/picture-label-rounds";
+import { LabelThePicture } from "./LabelThePicture";
 import { useEffect, useId, useRef, useState } from "react";
 import type { GrammarPractice, GrammarQuestion, GrammarQuizId } from "@/features/curriculum/grammar-practice";
 import { usePronunciation } from "@/features/curriculum/use-pronunciation";
@@ -37,7 +40,7 @@ function scienceVocabulary(vocabulary: VocabularyItem[], game: Game["id"]) {
   return vocabulary;
 }
 
-export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableGames, grammarGames, grammarPractice, vocabularyOnly }: {
+export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableGames, grammarGames, grammarPractice, vocabularyOnly, labelRounds, bodyMissionHref }: {
   vocabulary: VocabularyItem[];
   pictureMatchVocabulary: VocabularyItem[];
   availableGames: string[];
@@ -45,6 +48,8 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
   grammarGames?: readonly string[] | undefined;
   grammarPractice?: GrammarPractice | undefined;
   vocabularyOnly?: boolean;
+  labelRounds?: readonly LabelRound[] | undefined;
+  bodyMissionHref?: string | undefined;
 }) {
   const [game, setGame] = useState<Game | null>(null);
   const [category, setCategory] = useState<(typeof categories)[number]["id"]>("vocabulary");
@@ -97,8 +102,11 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
   const science = unit === "healthy-habits";
   const grammarPhrases = grammarPractice ? getGrammarPhraseVocabulary(vocabulary, grammarPractice.phrases) : [];
   const menu = getPracticeGames(availableGames, unit).filter(({ id }) => {
+    if (id === "body-mission") return Boolean(bodyMissionHref);
+    if (id === "label-picture") return Boolean(labelRounds?.length);
     if (isGrammarQuiz(id)) return Boolean(grammarPractice?.[id]?.length);
-    if (id === "match" || id === "picture-drop") return pictureMatchVocabulary.length > 0;
+    if (id === "picture-drop") return pictureMatchVocabulary.length > 0;
+    if (id === "match") return true;
     return !science || scienceVocabulary(vocabulary, id).length > 0;
   });
   const isGrammar = (entry: (typeof menu)[number]) =>
@@ -123,9 +131,21 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
       <section className={styles.catalog} aria-label={vocabularyOnly ? "Juegos de vocabulario" : grammarGames ? "Juegos de inglés" : "Juegos de ciencias"}>
         {entries.length === 0 && <p className={styles.emptyCategory}>Todavía no hay juegos de esta categoría.</p>}
         {entries.map((entry) => {
+          if (entry.id === "body-mission" && bodyMissionHref) {
+            return (
+              <Link key={entry.id} href={bodyMissionHref} className={styles.card} data-color={entry.color}
+                aria-label={entry.name}>
+                <span className={styles.cardArt} aria-hidden="true">{entry.art}</span>
+                <span className={styles.cardCopy}><strong className={styles.cardTitle}>{entry.name}</strong>
+                  <span>{entry.description}</span></span>
+                <span className={styles.arrow} aria-hidden="true">›</span>
+              </Link>
+            );
+          }
           const best = bestScores[entry.id];
           const questions = isGrammarQuiz(entry.id) ? grammarPractice?.[entry.id]?.length ?? 0
             : entry.id === "phrase" && grammarPhrases.length ? grammarPhrases.length
+            : entry.id === "label-picture" ? labelRounds?.reduce((total, round) => total + round.spots.length, 0) ?? 0
             : entry.id === "sort" ? sorting.length
             : entry.id === "match" || entry.id === "picture-drop" ? pictureMatchVocabulary.length : vocabulary.length;
           const seasonalSort = unit === "seasons" && entry.id === "sort";
@@ -207,12 +227,19 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
         {game && (
           <>
             <h2 id="unit-game-title" ref={heading} tabIndex={-1} lang="en">{game.name}</h2>
-            {game.id === "picture-drop" ? (
+            {game.id === "match" && !pictureMatchVocabulary.length ? (
+              <p>Las imágenes de este juego estarán disponibles pronto.</p>
+            ) : game.id === "picture-drop" ? (
               <PictureDrop key={selection} vocabulary={pictureMatchVocabulary}
                 onComplete={(score) => complete(game.id, score)}
                 onStar={() => setStars((count) => count + 1)}
                 onReplay={() => setSelection((previous) => previous + 1)} />
-            ) : <Activity key={selection} game={{ ...game, id: game.id }} matchOrder={matchOrder}
+            ) : game.id === "label-picture" && labelRounds ? (
+              <LabelThePicture key={selection} rounds={labelRounds}
+                onComplete={(score) => complete(game.id, score)}
+                onStar={() => setStars((count) => count + 1)}
+                onReplay={() => setSelection((previous) => previous + 1)} />
+            ) : game.id !== "body-mission" && game.id !== "label-picture" && <Activity key={selection} game={{ ...game, id: game.id }} matchOrder={matchOrder}
               grammarQuestions={isGrammarQuiz(game.id) ? grammarPractice?.[game.id] : undefined}
               vocabulary={game.id === "match" ? pictureMatchVocabulary
                 : game.id === "phrase" && grammarPhrases.length ? grammarPhrases
@@ -227,7 +254,7 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
 }
 
 function Activity({ game, matchOrder, vocabulary, unit, grammarQuestions, onComplete, onMatchRetry, onStar }: {
-  game: Game & { id: Exclude<Game["id"], "picture-drop"> };
+  game: Game & { id: Exclude<Game["id"], "picture-drop" | "label-picture" | "body-mission"> };
   matchOrder: VocabularyItem[];
   vocabulary: VocabularyItem[];
   unit: PracticeUnit;
@@ -374,7 +401,7 @@ function GrammarRound({ question, mode, sports, round, onAnswer, onNext }: {
 }
 
 function VocabularyRound({ id, round, item, vocabulary, spanishControls, onAnswer, onNext }: {
-  id: Exclude<Game["id"], "picture-drop" | "hunt" | "spot" | "sort" | "food-sort" | "food-find" | GrammarQuizId>;
+  id: Exclude<Game["id"], "picture-drop" | "label-picture" | "body-mission" | "hunt" | "spot" | "sort" | "food-sort" | "food-find" | GrammarQuizId>;
   round: number;
   item: VocabularyItem;
   vocabulary: VocabularyItem[];
