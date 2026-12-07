@@ -387,7 +387,7 @@ questions, with 316 total rounds across the five games.
 
 ## Star Shop
 
-The English Star Shop at /starshop uses the shared profile balance and offers permanent items, immediate care purchases, and a wide room preview. Room products are grouped by furniture type. The original /shop route still serves the cave pantry.
+The English Star Shop at /starshop uses the shared profile balance and offers permanent items, immediate care purchases, and a room preview. Room products are grouped by furniture type. The original /shop route still serves the cave pantry.
 
 The Food tab includes illustrated hamburger, pizza, pasta, meatballs, taco, and
 pancake options. These purchases refill Food immediately through the profile.
@@ -404,3 +404,10 @@ Its arched window looks onto a sunny garden, and the Curtains category offers
 three purchasable styles that can be previewed in the window.
 The homepage Star Shop chest image opens `/starshop`. The text link still
 opens `/shop`.
+
+Star Shop displays the friend portrait and shared Food, Happiness, and
+Cleanliness meters beside the catalog on wide screens and above it on phones.
+The room preview appears below the decoration category controls and above
+the item cards. It draws the friend above the decorations. My Friend details
+show the same saved care values and open the companion picker through
+“Cambiar de amigo”.

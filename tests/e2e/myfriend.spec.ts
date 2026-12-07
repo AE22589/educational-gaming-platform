@@ -59,9 +59,11 @@ test("chooses, names and edits a companion without losing its birthday", async (
   await page.getByRole("button", { name: "Mi amigo" }).click();
   const birthday = await page.locator("time").getAttribute("datetime");
   await expect(page.getByRole("heading", { name: "Draco" })).toBeVisible();
-  for (const label of ["Happiness", "Hunger", "Cleanliness"]) await expect(page.getByRole("meter", { name: label })).toBeVisible();
+  for (const label of ["Happiness", "Food", "Cleanliness"]) await expect(page.getByRole("meter", { name: label })).toBeVisible();
   await expect(page.getByRole("link", { name: /Star Shop/ })).toBeVisible();
-  await page.getByRole("button", { name: "Volver", exact: true }).click();
+  await page.getByRole("button", { name: "Cambiar de amigo" }).click();
+  await expect(page.getByRole("heading", { name: "Elige a tu pequeño amigo" })).toBeVisible();
+  await page.getByRole("button", { name: "Volver con Chispitas" }).click();
   await page.getByRole("button", { name: "Cambiar nombre" }).click();
   await page.getByLabel("Elige un nombre para tu amigo").fill("Luna");
   await page.getByRole("button", { name: "Guardar y continuar" }).click();
