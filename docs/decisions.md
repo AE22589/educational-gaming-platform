@@ -792,7 +792,7 @@ including when another section uses the same spelling and translation.
 
 ## Star Shop room editor
 
-The /starshop design uses large scrolling product cards and a full-width room preview. Buying food or cleaning immediately refills its meter. Toys, clothes, and room items are permanent purchases. Room items can be previewed before purchase, and owned room items can be placed again for free.
+The /starshop design uses large scrolling product cards and a room preview. Buying food or cleaning immediately refills its meter. Toys, clothes, and room items are permanent purchases. Room items can be previewed before purchase, and owned room items can be placed again for free.
 
 The expanded Food selection follows the existing apple illustration style.
 The six new meals share a local lossless WebP atlas and use the same immediate
@@ -814,3 +814,13 @@ wall and furniture choices.
 
 Link the homepage Star Shop chest image to `/starshop` and keep the existing
 store text link pointed at `/shop`.
+
+## Shared friend care display
+
+Use the same icon meters and saved care values in My Friend and Star Shop.
+Keep the friend portrait and care meters present across Star Shop categories,
+with a left column on wide screens and a panel above the shop on phones.
+In Room, place the preview below the decoration category controls and above
+the selected category’s item cards.
+Render the friend above room decorations. The My Friend details action
+“Cambiar de amigo” reopens the existing companion picker.

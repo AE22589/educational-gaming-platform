@@ -62,7 +62,7 @@ export function CompanionArea({ basePath }: { basePath: string }) {
     </form>
   </section>;
   const details = detailsId ? state.snapshot.companions[detailsId] : undefined;
-  if (details && detailsId) return <FriendDetails basePath={basePath} friend={{ avatarId: detailsId, ...details }} onBack={() => setDetailsId(null)} onEdit={(detailsId === "dragon" || detailsId === "water-creature") ? () => { setDetailsId(null); setName(details.name); setNaming(detailsId); } : undefined} />;
+  if (details && detailsId) return <FriendDetails basePath={basePath} friend={{ avatarId: detailsId, ...details }} onBack={() => setDetailsId(null)} onChooseFriend={() => { setDetailsId(null); setChoosing(true); }} onEdit={(detailsId === "dragon" || detailsId === "water-creature") ? () => { setDetailsId(null); setName(details.name); setNaming(detailsId); } : undefined} />;
   if (!choosing && (selected === "dragon" || selected === "water-creature")) return <CaveRoom basePath={basePath} companionId={selected} onChooseFriend={() => setChoosing(true)} onDetails={() => setDetailsId(selected)} onEditName={() => { setName(state.snapshot.companions[selected]?.name ?? ""); setNaming(selected); }} />;
   return <section className="friend-picker" aria-labelledby="friend-title">
     <div className="friend-picker-heading"><p className="friend-eyebrow">Una aventura juntos</p><h1 id="friend-title">Elige a tu pequeño amigo</h1><p>¡Un amigo especial te espera para explorar y jugar!</p></div>
