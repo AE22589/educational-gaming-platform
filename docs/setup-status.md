@@ -415,3 +415,15 @@ show the same saved care values and open the companion picker through
 ## Star economy and Friend care
 
 The Adventure Map derives its level from the lifetime reward ledger at 100 stars per level. Star Shop spends the separate balance. Correct answers award one star per identifiable question. Friend care drops 15 percentage points per elapsed day and paid care uses catalog boosts.
+
+## Star Shop care pricing
+
+The Star Shop displays prices without boost percentages. Food and cleaning prices reflect how much care fits before the meter reaches 100. Permanent items keep their catalog prices.
+
+## Star Shop catalog expansion
+
+Star Shop lists 16 foods and 16 toys. Clothes includes additional tops, bottoms and dresses in the existing categories.
+
+## Star Shop grooming and clothing collections
+
+Cleaning, Tops, Bottoms, Dress-Up, and Accessories each display 16 product cards. Shower and Bath are available beside the Cleanliness meter.

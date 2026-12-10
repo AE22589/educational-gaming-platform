@@ -37,6 +37,44 @@ test("opens Star Shop from the homepage and saves purchased curtains", async ({ 
   await expect(page.getByLabel("88 stars", { exact: true })).toBeVisible();
 });
 
+test("shows 16 products in Food, Toys, Cleaning and each Clothes category", async ({ page }) => {
+  const base = process.env.GITHUB_ACTIONS === "true" ? "/educational-gaming-platform" : "";
+  await page.goto(`${base}/starshop/`);
+  await page.getByRole("button", { name: "Food", exact: true }).click();
+  await expect(page.getByRole("article")).toHaveCount(16);
+  await expect(page.getByRole("heading", { name: "Paella", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tortilla de Patatas" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Toys", exact: true }).click();
+  await expect(page.getByRole("article")).toHaveCount(16);
+  const robot = page.getByRole("article").filter({ hasText: "Toy Robot" });
+  await robot.getByRole("button", { name: "Buy" }).click();
+  await expect(robot.getByRole("button", { name: "Play", exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: "Cleaning", exact: true }).click();
+  await expect(page.getByRole("article")).toHaveCount(16);
+  await expect(page.getByRole("heading", { name: "Wide-Tooth Comb" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Shampoo", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Conditioner", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Give a Shower/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Give a Bath/ })).toBeVisible();
+  const comb = page.getByRole("article").filter({ hasText: "Wide-Tooth Comb" });
+  await comb.getByRole("button", { name: "Buy" }).click();
+  await expect(page.getByLabel("64 stars", { exact: true })).toBeVisible();
+
+  await page.getByRole("button", { name: "Clothes", exact: true }).click();
+  for (const [tab, item] of [
+    ["Tops", "Sky Blue Polo"],
+    ["Bottoms", "Coral Pleated Skirt"],
+    ["Dress-Up", "Flamenco Dress"],
+    ["Accessories", "Star Hair Clip"],
+  ] as const) {
+    await page.getByRole("button", { name: tab, exact: true }).click();
+    await expect(page.getByRole("article")).toHaveCount(16);
+    await expect(page.getByRole("heading", { name: item, exact: true })).toBeVisible();
+  }
+});
+
 test("spending stars leaves the Adventure Map at its earned level", async ({ page }) => {
   const base = process.env.GITHUB_ACTIONS === "true" ? "/educational-gaming-platform" : "";
   await page.goto(`${base}/starshop/`);
@@ -58,9 +96,10 @@ test("spending stars leaves the Adventure Map at its earned level", async ({ pag
   await page.goto(`${base}/starshop/`);
   await page.getByRole("button", { name: "Food", exact: true }).click();
   const apple = page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Apple", exact: true }) });
-  await expect(apple).toContainText("+10% Food");
+  await expect(apple.locator(".shop-item-price")).toHaveText("⭐ 10");
+  await expect(page.getByText(/\+\d+%/)).toHaveCount(0);
   await apple.getByRole("button", { name: "Buy" }).click();
-  await expect(page.getByLabel("99 stars", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("90 stars", { exact: true })).toBeVisible();
   await page.goto(`${base}/adventuremap/`);
   await expect(page.getByRole("heading", { name: "Nivel 2" })).toBeVisible();
   await expect(page.getByText("200 estrellas ganadas")).toBeVisible();

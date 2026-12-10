@@ -34,7 +34,7 @@ import { decodeSnapshot } from "./snapshot";
 import { APPLE_ITEM_ID, APPLE_PRICE_STARS, WATER_ITEM_ID, WATER_PRICE_STARS } from "@/features/shop/catalog";
 import { roundWords } from "@/features/learning/body-parts-mission";
 import { AVAILABLE_COMPANION_IDS } from "@/features/avatar/catalog";
-import { careGain, careLevel, careMeterFor, careTypes, roomTypes, starShopProduct, type RoomType } from "@/features/shop/star-catalog";
+import { careGain, careLevel, careMeterFor, careTypes, roomTypes, shopPrice, starShopProduct, type RoomType } from "@/features/shop/star-catalog";
 
 export function createEmptyProfile(): ProfileState {
   return {
@@ -400,7 +400,7 @@ export class ProfileService implements ProfilePort, RecoveryPort {
     });
   }
 
-  async useStarShopItem(itemId: string): Promise<"saved" | "already-clean" | "insufficient-stars" | "unavailable"> {
+  async useStarShopItem(itemId: string): Promise<"saved" | "already-clean" | "already-fed" | "insufficient-stars" | "unavailable"> {
     return this.serial(async () => {
       if (this.state.status !== "ready" || this.state.ownership !== "exclusive" || !this.lease())
         return "unavailable";
@@ -412,9 +412,9 @@ export class ProfileService implements ProfilePort, RecoveryPort {
       const meter = careMeterFor(item);
       const consumable = meter !== "Happiness";
       const owned = !consumable && current.ownedItemIds.includes(item.id);
-      const price = owned ? 0 : item.price;
       const level = careLevel(shop.care[meter], now, current.careStartedAt);
-      if (meter === "Cleanliness" && level === 100) return "already-clean";
+      if (consumable && level === 100) return meter === "Cleanliness" ? "already-clean" : "already-fed";
+      const price = shopPrice(item, level, owned);
       if (price > current.stars) return "insufficient-stars";
       const gain = careGain(item, level, owned);
       const care = { ...shop.care };

@@ -7,7 +7,7 @@ import { TitleBranch } from "@/app/_components/TitleBranch";
 import { FriendCareMeters, useCareClock } from "@/features/avatar/ui/FriendCareMeters";
 import { companions } from "@/features/avatar/catalog";
 import { useProfile } from "@/features/profile/ui/ProfileProvider";
-import { bathOptions, careGain, careLevel, careMeterFor, clothingTypes, products, roomTypes, shopTypes, starShopProduct, type ClothingType, type Product, type RoomType } from "@/features/shop/star-catalog";
+import { bathOptions, careLevel, careMeterFor, clothingTypes, products, roomTypes, shopPrice, shopTypes, starShopProduct, type ClothingType, type Product, type RoomType } from "@/features/shop/star-catalog";
 import { productSprites } from "./product-art";
 import styles from "./starshop.module.css";
 
@@ -97,6 +97,7 @@ export function StarShop() {
         else if (item.category === "Toys" && wasOwned) setMessage(`Playing with ${item.name}!`);
         else setMessage(wasOwned ? `${item.name} is in your room.` : `${item.name} added to My Collection!`);
       } else if (result === "already-clean") setMessage("Your friend is already clean!");
+      else if (result === "already-fed") setMessage("Food is already full!");
       else setMessage(result === "insufficient-stars" ? "You need more stars." : "Your change could not be saved.");
     } finally {
       setBusy(false);
@@ -105,11 +106,9 @@ export function StarShop() {
 
   const roomOpen = tab === "Room" && !collection;
   const clean = careLevel(shop?.care.Cleanliness, now, snapshot?.careStartedAt) === 100;
-  function gainLabel(item: Product) {
+  function itemPrice(item: Product) {
     const meter = careMeterFor(item);
-    if (meter === "Happiness") return "";
-    const gain = careGain(item, careLevel(shop?.care[meter], now, snapshot?.careStartedAt), owns(item));
-    return item.boost > 0 && !owns(item) ? `+${gain}% ${meter}` : "";
+    return shopPrice(item, careLevel(shop?.care[meter], now, snapshot?.careStartedAt), owns(item));
   }
   const cleaningOpen = tab === "Cleaning" && !collection;
   const feedback = message || (state.status === "ready" && !writable ? "Open the shop in one tab to make changes." : "");
@@ -135,9 +134,12 @@ export function StarShop() {
             <h2>{name}</h2>
             <FriendCareMeters basePath={basePath} care={shop?.care} now={now} startedAt={snapshot?.careStartedAt} />
             {cleaningOpen && <div className={styles.bathActions}>
-              {bathOptions.map((option) => <button key={option.id} className="shop-filter" disabled={clean || busy || !writable || (snapshot?.stars ?? 0) < option.price} onClick={() => void activate(option)}>
-                <ItemArt item={option} /> <span>{option.name} · ⭐ {option.price} · {gainLabel(option)}</span>
-              </button>)}
+              {bathOptions.map((option) => {
+                const price = itemPrice(option);
+                return <button key={option.id} className="shop-filter" disabled={clean || busy || !writable || (snapshot?.stars ?? 0) < price} onClick={() => void activate(option)}>
+                  <ItemArt item={option} /> <span>{option.name} · ⭐ {price}</span>
+                </button>;
+              })}
               <span role="status">{feedback || (clean ? "Your friend is clean!" : "")}</span>
             </div>}
           </div>
@@ -180,19 +182,21 @@ export function StarShop() {
               const ownedItem = owns(item);
               const isRoomItem = roomTypes.includes(item.category as RoomType);
               const active = isRoomItem && shop?.room[item.category.toLowerCase()] === item.id;
-              const priceLabel = item.price === 0 ? "Free" : ownedItem ? "Owned" : `⭐ ${item.price}`;
+              const price = itemPrice(item);
+              const full = price === 0 && careMeterFor(item) !== "Happiness";
+              const affordable = (snapshot?.stars ?? 0) >= price;
+              const priceLabel = full ? "Full" : item.price === 0 ? "Free" : ownedItem ? "Owned" : `⭐ ${price}`;
               return (
                 <article key={item.id} className={`shop-product-card ${styles.card}`} data-preview={previewId === item.id}>
                   <div className="shop-product-art"><ItemArt item={item} /></div>
                   <h3>{item.name}</h3>
                   <p className="shop-item-price">{priceLabel}</p>
-                    {gainLabel(item) && <p>{gainLabel(item)}</p>}
                   {isRoomItem && !collection && <button className="shop-filter" aria-pressed={previewId === item.id} onClick={() => {
                     setPreviewId(previewId === item.id ? undefined : item.id);
                     roomPreview.current?.focus();
                   }}>Preview</button>}
-                  {(!ownedItem || isRoomItem || item.category === "Toys") && <button className="shop-buy-button" disabled={busy || !writable || active || (clean && item.category === "Cleaning") || (!ownedItem && (snapshot?.stars ?? 0) < item.price)} onClick={() => void activate(item)}>
-                    {active ? "In Room" : ownedItem ? isRoomItem ? "Use in Room" : "Play" : (snapshot?.stars ?? 0) < item.price ? "Need more stars" : "Buy"}
+                  {(!ownedItem || isRoomItem || item.category === "Toys") && <button className="shop-buy-button" disabled={busy || !writable || active || full || !affordable} onClick={() => void activate(item)}>
+                    {active ? "In Room" : ownedItem ? isRoomItem ? "Use in Room" : "Play" : full ? "Full" : affordable ? "Buy" : "Need more stars"}
                   </button>}
                 </article>
               );

@@ -823,4 +823,16 @@ Render the friend above room decorations. The My Friend details action
 
 ## Star economy and Friend care
 
-Each identifiable question can earn one star on its first correct answer. Wrong answers do not change the balance. Existing earned ledger amounts carry forward. The map uses 100 lifetime stars per level. Keep showers at 5 stars and baths at 7 stars. Price soap, sponges and bubbles at 1, 3 and 5 stars, and Strawberry at 3. Care loses 15 points per day and saved care values and purchases are shared across the Friend and Star Shop views. A first purchase of a permanent item adds one Happiness point per star spent, up to 100. Product cards display the price without a Happiness boost label.
+Each identifiable question can earn one star on its first correct answer. Wrong answers do not change the balance. Existing earned ledger amounts carry forward. The map uses 100 lifetime stars per level. The original fixed food and cleaning prices were superseded by "Star Shop care pricing". Care loses 15 points per day and saved care values and purchases are shared across the Friend and Star Shop views. A first purchase of a permanent item adds one Happiness point per star spent, up to 100. Product cards display the price without a Happiness boost label.
+
+## Star Shop care pricing
+
+Food and cleaning purchases, including showers and baths, cost one star per point actually restored. At full care, the shop disables repeatable care purchases. Permanent items keep their catalog prices and grant Happiness on the first purchase. The shop displays each purchase price and the current meters.
+
+## Star Shop catalog expansion
+
+Expand the Star Shop to 16 foods and 16 toys. Add Paella, Tortilla de Patatas and Gazpacho alongside other foods. Place the new dresses in Dress-Up, with new tops and bottoms in their existing categories. Use the existing product cards, care pricing and ownership flow.
+
+## Star Shop grooming and clothing collections
+
+Keep 16 buyable product cards in Cleaning and in each Clothes category: Tops, Bottoms, Dress-Up, and Accessories. Treat Shower and Bath as separate Cleanliness actions beside the meter. Grooming consumables restore Cleanliness through the same care purchase flow as cleaning supplies.

@@ -85,7 +85,7 @@ function createService(store: SnapshotStore): ProfileService {
 
 describe("shop profile transactions", () => {
   it("keeps one lifetime reward when concurrent answers repeat and the star is spent", async () => {
-    const store = new MemorySnapshotStore({ ...createEmptyProfile(), stars: 0 });
+    const store = new MemorySnapshotStore({ ...createEmptyProfile(), stars: 9 });
     const service = createService(store);
     await service.initialize();
     const attempts = await Promise.all([
@@ -250,9 +250,31 @@ describe("shop profile transactions", () => {
     expect(await service.useStarShopItem("shower")).toBe("saved");
     expect(await service.useStarShopItem("bath")).toBe("already-clean");
     expect(store.value).toMatchObject({
-      stars: 95,
+      stars: 60,
       ownedItemIds: [],
       starShop: { care: { Cleanliness: { level: 100, updatedAt: expect.any(Number) } } },
+    });
+    service.dispose();
+  });
+
+  it("charges only for the care points that fit and does not sell care at full", async () => {
+    const store = new MemorySnapshotStore({
+      ...createEmptyProfile(),
+      stars: 8,
+      starShop: { room: {}, care: {
+        Food: { level: 95, updatedAt: Date.now() },
+        Cleanliness: { level: 97, updatedAt: Date.now() },
+      } },
+    });
+    const service = createService(store);
+    await service.initialize();
+    expect(await service.useStarShopItem("apple-snack")).toBe("saved");
+    expect(await service.useStarShopItem("apple-snack")).toBe("already-fed");
+    expect(await service.useStarShopItem("bath")).toBe("saved");
+    expect(await service.useStarShopItem("soap")).toBe("already-clean");
+    expect(store.value).toMatchObject({
+      stars: 0,
+      starShop: { care: { Food: { level: 100 }, Cleanliness: { level: 100 } } },
     });
     service.dispose();
   });
