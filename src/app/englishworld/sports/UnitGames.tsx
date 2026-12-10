@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useProfile } from "@/features/profile/ui/ProfileProvider";
 import type { LabelRound } from "@/features/curriculum/picture-label-rounds";
 import { LabelThePicture } from "./LabelThePicture";
 import { useEffect, useId, useRef, useState } from "react";
@@ -57,6 +58,14 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
   const tabButtons = useRef<(HTMLButtonElement | null)[]>([]);
   const [selection, setSelection] = useState(0);
   const [stars, setStars] = useState(0);
+  const { service } = useProfile();
+
+  function earnStar(question: readonly unknown[]) {
+    if (!game || !service) return;
+    void service.earnPracticeStar([game.id, ...question]).then((earned) => {
+      if (earned) setStars((count) => count + 1);
+    });
+  }
   const [bestScores, setBestScores] = useState<Partial<Record<Game["id"], number>>>({});
   const [matchOrder, setMatchOrder] = useState(pictureMatchVocabulary);
   const audio = useRef<AudioContext | null>(null);
@@ -232,12 +241,12 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
             ) : game.id === "picture-drop" ? (
               <PictureDrop key={selection} vocabulary={pictureMatchVocabulary}
                 onComplete={(score) => complete(game.id, score)}
-                onStar={() => setStars((count) => count + 1)}
+                onStar={earnStar}
                 onReplay={() => setSelection((previous) => previous + 1)} />
             ) : game.id === "label-picture" && labelRounds ? (
               <LabelThePicture key={selection} rounds={labelRounds}
                 onComplete={(score) => complete(game.id, score)}
-                onStar={() => setStars((count) => count + 1)}
+                onStar={earnStar}
                 onReplay={() => setSelection((previous) => previous + 1)} />
             ) : game.id !== "body-mission" && game.id !== "label-picture" && <Activity key={selection} game={{ ...game, id: game.id }} matchOrder={matchOrder}
               grammarQuestions={isGrammarQuiz(game.id) ? grammarPractice?.[game.id] : undefined}
@@ -245,7 +254,7 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
                 : game.id === "phrase" && grammarPhrases.length ? grammarPhrases
                 : science ? scienceVocabulary(vocabulary, game.id) : game.id === "sort" ? sorting : vocabulary} unit={unit}
               onComplete={(score) => complete(game.id, score)} onMatchRetry={playMatchRetry}
-              onStar={() => setStars((count) => count + 1)} />}
+              onStar={earnStar} />}
           </>
         )}
       </section>
@@ -261,7 +270,7 @@ function Activity({ game, matchOrder, vocabulary, unit, grammarQuestions, onComp
   grammarQuestions: readonly GrammarQuestion[] | undefined;
   onComplete: (score: number) => void;
   onMatchRetry: () => void;
-  onStar: () => void;
+  onStar: (question: readonly unknown[]) => void;
 }) {
   const [round, setRound] = useState(0);
   const [words, setWords] = useState(game.id === "match" ? matchOrder : vocabulary);
@@ -273,14 +282,17 @@ function Activity({ game, matchOrder, vocabulary, unit, grammarQuestions, onComp
   const questions = grammarQuestions?.length ?? vocabulary.length;
   const total = game.id === "hunt" ? Math.ceil(questions / 4) : questions;
 
-  function recordAnswer(correct: boolean, audioPath?: string) {
+  function recordAnswer(correct: boolean, audioPath?: string, foundWord?: string) {
     const score = run.current;
     if (correct) {
       play(audioPath);
-      if (!score.missed) {
-        score.firstTry += 1;
-        onStar();
-      }
+      if (!score.missed) score.firstTry += 1;
+      const item = game.id === "match" || game.id === "phrase" ? words[round] : vocabulary[round];
+      const grammar = grammarQuestions?.[round];
+      if (grammar) onStar(grammar.slice(0, 2));
+      else if (foundWord) onStar([normalizeWord(foundWord)]);
+      else if (item) onStar([normalizeWord(item.word), item.translation,
+        game.id === "phrase" ? item.phrase : game.id === "match" ? item.picture : undefined]);
       score.missed = false;
       score.solved += 1;
       setCorrectCount(score.solved);

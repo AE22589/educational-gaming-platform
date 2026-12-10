@@ -2,13 +2,20 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { adventurePreview, completedSections } from "./map-preview";
+import { useProfile } from "@/features/profile/ui/ProfileProvider";
+import { adventurePreview } from "./map-preview";
 import styles from "./map.module.css";
 
 const assetBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export function AdventureMap() {
   const [showForest, setShowForest] = useState(false);
+  const { state } = useProfile();
+  const lifetimeStars = state.status === "ready"
+    ? state.snapshot.rewardLedger.reduce((total, reward) => total + reward.amount, 0)
+    : 0;
+  const level = Math.floor(lifetimeStars / 100);
+  const levelProgress = lifetimeStars % 100;
 
   return (
     <div className={styles.page}>
@@ -27,25 +34,16 @@ export function AdventureMap() {
             height={92}
             unoptimized
           />
-          <h2 id="map-progress-title">Your adventure</h2>
-          <p className={styles.stars}><span aria-hidden="true">★</span> {adventurePreview.starBalance} stars</p>
-          <div className={styles.counts}>
-            <p>English {adventurePreview.completedBySubject.english} completed</p>
-            <p>Science {adventurePreview.completedBySubject.science} completed</p>
-          </div>
-          <label className={styles.progressLabel} htmlFor="map-progress">Total progress</label>
-          <progress
-            id="map-progress"
-            value={completedSections}
-            max={adventurePreview.sections.length}
-          />
-          <p className={styles.progressText}>{completedSections} sections completed</p>
+          <h2 id="map-progress-title">Nivel {level}</h2>
+          <p className={styles.stars}><span aria-hidden="true">★</span> {lifetimeStars} estrellas ganadas</p>
+          <label className={styles.progressLabel} htmlFor="map-progress">Progreso al nivel {level + 1}</label>
+          <progress id="map-progress" value={levelProgress} max={100} />
+          <p className={styles.progressText}>Te faltan {100 - levelProgress} estrellas</p>
           {showForest && (
             <button className={styles.overviewButton} type="button" onClick={() => setShowForest(false)}>
               See the big map
             </button>
           )}
-          <small>Preview progress</small>
         </aside>
 
         <section className={styles.map} aria-label={showForest ? "Bosque Encantado detail" : "Adventure world map"}>

@@ -35,7 +35,7 @@ export function FriendDetails({ basePath, friend, onBack, onChooseFriend, onEdit
         <h2 id="friend-details-name" className={styles.name}>{friend.name}</h2>
       </div>
       <div className={styles.details}>
-        <FriendCareMeters basePath={basePath} care={care} now={now} />
+        <FriendCareMeters basePath={basePath} care={care} now={now} startedAt={state.status === "ready" ? state.snapshot.careStartedAt : undefined} />
         <div className={styles.birthday}><span aria-hidden="true">🎂</span><div lang="en"><strong>Birthday</strong><time dateTime={friend.birthday}>{new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${friend.birthday}T00:00:00Z`))}</time></div></div>
       </div>
     </article>

@@ -411,3 +411,7 @@ The room preview appears below the decoration category controls and above
 the item cards. It draws the friend above the decorations. My Friend details
 show the same saved care values and open the companion picker through
 “Cambiar de amigo”.
+
+## Star economy and Friend care
+
+The Adventure Map derives its level from the lifetime reward ledger at 100 stars per level. Star Shop spends the separate balance. Correct answers award one star per identifiable question. Friend care drops 15 percentage points per elapsed day and paid care uses catalog boosts.

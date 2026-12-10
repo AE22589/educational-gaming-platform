@@ -22,7 +22,7 @@ function makeRounds(vocabulary: VocabularyItem[]) {
 
 export function PictureDrop({ vocabulary, onStar, onComplete, onReplay }: {
   vocabulary: VocabularyItem[];
-  onStar: () => void;
+  onStar: (question: readonly unknown[]) => void;
   onComplete: (score: number) => void;
   onReplay: () => void;
 }) {
@@ -55,7 +55,7 @@ export function PictureDrop({ vocabulary, onStar, onComplete, onReplay }: {
     setSelected(undefined);
     setRetry(undefined);
     play(picture.audioPath);
-    onStar();
+    onStar([picture.word, picture.translation, picture.picture]);
     if (matched.length + 1 === pictures.length && round + 1 === totalRounds) {
       onComplete(vocabulary.length - missed.current.size);
     }

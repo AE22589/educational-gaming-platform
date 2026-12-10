@@ -36,3 +36,32 @@ test("opens Star Shop from the homepage and saves purchased curtains", async ({ 
   }
   await expect(page.getByLabel("88 stars", { exact: true })).toBeVisible();
 });
+
+test("spending stars leaves the Adventure Map at its earned level", async ({ page }) => {
+  const base = process.env.GITHUB_ACTIONS === "true" ? "/educational-gaming-platform" : "";
+  await page.goto(`${base}/starshop/`);
+  await expect(page.getByLabel("100 stars", { exact: true })).toBeVisible();
+
+  await page.evaluate(() => {
+    const key = "tier-abenteuer.profile.v1";
+    const snapshot = JSON.parse(localStorage.getItem(key)!);
+    const timestamp = new Date().toISOString();
+    snapshot.rewardLedger = Array.from({ length: 200 }, (_, index) => ({
+      key: `test-question-${index}`, runId: "test-run", kind: "practice-question", amount: 1, timestamp,
+    }));
+    snapshot.processedRewardKeys = snapshot.rewardLedger.map((reward: { key: string }) => reward.key);
+    localStorage.setItem(key, JSON.stringify(snapshot));
+  });
+
+  await page.goto(`${base}/adventuremap/`);
+  await expect(page.getByRole("heading", { name: "Nivel 2" })).toBeVisible();
+  await page.goto(`${base}/starshop/`);
+  await page.getByRole("button", { name: "Food", exact: true }).click();
+  const apple = page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Apple", exact: true }) });
+  await expect(apple).toContainText("+10% Food");
+  await apple.getByRole("button", { name: "Buy" }).click();
+  await expect(page.getByLabel("99 stars", { exact: true })).toBeVisible();
+  await page.goto(`${base}/adventuremap/`);
+  await expect(page.getByRole("heading", { name: "Nivel 2" })).toBeVisible();
+  await expect(page.getByText("200 estrellas ganadas")).toBeVisible();
+});

@@ -207,7 +207,7 @@ export const rewardEntrySchema = z.strictObject({
   key: id,
   runId: id,
   questionId: id.optional(),
-  kind: z.enum(["question-solved", "run-complete", "body-round-complete", "body-mission-complete"]),
+  kind: z.enum(["question-solved", "practice-question", "run-complete", "body-round-complete", "body-mission-complete"]),
   amount: integer,
   timestamp,
 });
@@ -219,15 +219,17 @@ export const bodyMissionProgressSchema = z.strictObject({
   assistedWordIds: ids,
   status: z.enum(["active", "completed"]),
 });
+const careMeter = z.union([integer, z.strictObject({ level: integer.max(100), updatedAt: integer })]);
 export const profileStateSchema = z
   .strictObject({
     schemaVersion: z.literal(PROFILE_SCHEMA_VERSION),
     revision: integer,
     stars: integer,
+    careStartedAt: integer.optional(),
     inventory: z.record(id, integer),
     starShop: z.strictObject({
       room: z.record(id, id),
-      care: z.strictObject({ Food: integer.optional(), Happiness: integer.optional(), Cleanliness: integer.optional() }),
+      care: z.strictObject({ Food: careMeter.optional(), Happiness: careMeter.optional(), Cleanliness: careMeter.optional() }),
     }).optional(),
     ownedItemIds: ids,
     equipment: z.strictObject({

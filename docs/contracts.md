@@ -123,3 +123,7 @@ across an entire profile's active and archived sessions. See
 
 These are local author review findings. The project now uses a solo workflow;
 automated checks remain required where specified before release.
+
+## Star economy and Friend care
+
+Lifetime earned stars are derived from reward amounts in the ledger. The spendable stars field is updated in the same profile transition as each new ledger entry. Shop care accepts historical timestamps and stores bounded care levels with an update timestamp. New practice rewards use stable keys derived from the game and question content.

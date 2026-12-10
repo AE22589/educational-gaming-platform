@@ -34,13 +34,14 @@ import { decodeSnapshot } from "./snapshot";
 import { APPLE_ITEM_ID, APPLE_PRICE_STARS, WATER_ITEM_ID, WATER_PRICE_STARS } from "@/features/shop/catalog";
 import { roundWords } from "@/features/learning/body-parts-mission";
 import { AVAILABLE_COMPANION_IDS } from "@/features/avatar/catalog";
-import { bathOptions, careLevel, roomTypes, starShopProduct, type RoomType } from "@/features/shop/star-catalog";
+import { careGain, careLevel, careMeterFor, careTypes, roomTypes, starShopProduct, type RoomType } from "@/features/shop/star-catalog";
 
 export function createEmptyProfile(): ProfileState {
   return {
     schemaVersion: PROFILE_SCHEMA_VERSION,
     revision: 0,
     stars: 100,
+    careStartedAt: Date.now(),
     inventory: {},
     ownedItemIds: [],
     equipment: {},
@@ -104,6 +105,20 @@ export class ProfileService implements ProfilePort, RecoveryPort {
           return;
         }
         this.persisted = loaded.snapshot;
+        if (this.lease() && loaded.snapshot.careStartedAt === undefined) {
+          const now = Date.parse(this.now());
+          const shop = loaded.snapshot.starShop;
+          const care = { ...shop?.care };
+          for (const label of careTypes) {
+            const reading = care[label];
+            if (typeof reading === "number") care[label] = { level: careLevel(reading, now), updatedAt: now };
+          }
+          await this.persist({
+            ...loaded.snapshot, revision: loaded.snapshot.revision + 1, careStartedAt: now,
+            ...(shop ? { starShop: { ...shop, care } } : {}),
+          });
+          return;
+        }
         this.publishReady(loaded.snapshot);
         return;
       }
@@ -203,15 +218,20 @@ export class ProfileService implements ProfilePort, RecoveryPort {
       };
       if (correct) {
         nextSession.questionStates[question.id] = "solved";
-        const rewardKey = `${session.runId}:${question.id}:solved`;
-        this.addReward(next, {
-          key: rewardKey,
-          runId: session.runId,
-          questionId: question.id,
-          kind: "question-solved",
-          amount: 2,
-          timestamp: attempt.timestamp,
-        });
+        const rewardKey = `mission:${session.missionId}:${question.id}`;
+        const previouslyEarned = snapshot.rewardLedger.some((entry) =>
+          entry.kind === "question-solved" && entry.questionId === question.id &&
+          snapshot.archivedSessions.some((run) => run.runId === entry.runId && run.missionId === session.missionId));
+        if (!previouslyEarned) {
+          this.addReward(next, {
+            key: rewardKey,
+            runId: session.runId,
+            questionId: question.id,
+            kind: "question-solved",
+            amount: 1,
+            timestamp: attempt.timestamp,
+          });
+        }
         const nextQuestionId = nextSession.questionOrder.find(
           (id) => nextSession.questionStates[id] !== "solved",
         );
@@ -223,13 +243,6 @@ export class ProfileService implements ProfilePort, RecoveryPort {
       );
       if (completed) {
         nextSession.status = "completed";
-        this.addReward(next, {
-          key: `${session.runId}:complete`,
-          runId: session.runId,
-          kind: "run-complete",
-          amount: 10,
-          timestamp: attempt.timestamp,
-        });
         next.archivedSessions = [...next.archivedSessions, nextSession];
         next.activeSession = null;
       } else {
@@ -317,14 +330,16 @@ export class ProfileService implements ProfilePort, RecoveryPort {
       const assistedWordIds = assisted && !progress.assistedWordIds.includes(wordId) ? [...progress.assistedWordIds, wordId] : progress.assistedWordIds;
       const next = profileStateSchema.parse({ ...current, revision: current.revision + 1, bodyMissionProgress: { ...progress, placedWordIds, assistedWordIds } });
       const completeRound = validWords.every((word) => placedWordIds.includes(word));
-      if (completeRound) {
-        const key = `body-parts:${progress.runId}:round-${expectedRound}`;
-        this.addReward(next, { key, runId: progress.runId, kind: "body-round-complete", amount: validWords.length * 2, timestamp: this.now() });
-        if (expectedRound === 2) {
-          this.addReward(next, { key: `body-parts:${progress.runId}:complete`, runId: progress.runId, kind: "body-mission-complete", amount: 10, timestamp: this.now() });
-          next.bodyMissionProgress = { ...next.bodyMissionProgress!, status: "completed" };
-        }
+      const legacyRoundEarned = current.rewardLedger.some(({ kind, key }) =>
+        kind === "body-round-complete" && key.endsWith(`:round-${expectedRound}`));
+      if (!assisted && !legacyRoundEarned) {
+        this.addReward(next, {
+          key: `body-parts:${expectedRound}:${wordId}`, runId: progress.runId,
+          kind: "question-solved", amount: 1, timestamp: this.now(),
+        });
       }
+      if (completeRound && expectedRound === 2)
+        next.bodyMissionProgress = { ...next.bodyMissionProgress!, status: "completed" };
       const saved = await this.persist(next);
       if (saved.status !== "saved") return { status: "unsaved" };
       return { status: completeRound ? expectedRound === 2 ? "mission-complete" : "round-complete" : "placed", progress: next.bodyMissionProgress!, stars: next.stars };
@@ -368,6 +383,23 @@ export class ProfileService implements ProfilePort, RecoveryPort {
     });
   }
 
+  async earnPracticeStar(question: readonly unknown[]): Promise<boolean> {
+    const bytes = new TextEncoder().encode(JSON.stringify(question));
+    const hash = await crypto.subtle.digest("SHA-256", bytes);
+    const key = `practice:${Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("")}`;
+    return this.serial(async () => {
+      if (this.state.status !== "ready" || this.state.ownership !== "exclusive" || !this.lease()) return false;
+      const current = this.state.snapshot as ProfileState;
+      if (current.processedRewardKeys.includes(key)) return false;
+      const next = {
+        ...current, revision: current.revision + 1,
+        processedRewardKeys: [...current.processedRewardKeys], rewardLedger: [...current.rewardLedger],
+      };
+      this.addReward(next, { key, runId: key, kind: "practice-question", amount: 1, timestamp: this.now() });
+      return (await this.persist(next)).status === "saved";
+    });
+  }
+
   async useStarShopItem(itemId: string): Promise<"saved" | "already-clean" | "insufficient-stars" | "unavailable"> {
     return this.serial(async () => {
       if (this.state.status !== "ready" || this.state.ownership !== "exclusive" || !this.lease())
@@ -377,13 +409,20 @@ export class ProfileService implements ProfilePort, RecoveryPort {
       const current = this.state.snapshot as ProfileState;
       const shop = current.starShop ?? { room: {}, care: {} };
       const now = Date.now();
-      if (bathOptions.some((option) => option.id === itemId) && careLevel(shop.care.Cleanliness, now) === 100)
-        return "already-clean";
-      const owned = current.ownedItemIds.includes(item.id);
-      const care = item.category === "Food" ? "Food" : item.category === "Cleaning" ? "Cleanliness" : null;
+      const meter = careMeterFor(item);
+      const consumable = meter !== "Happiness";
+      const owned = !consumable && current.ownedItemIds.includes(item.id);
       const price = owned ? 0 : item.price;
+      const level = careLevel(shop.care[meter], now, current.careStartedAt);
+      if (meter === "Cleanliness" && level === 100) return "already-clean";
       if (price > current.stars) return "insufficient-stars";
-      const meter = care ?? (item.category === "Toys" && owned ? "Happiness" : null);
+      const gain = careGain(item, level, owned);
+      const care = { ...shop.care };
+      for (const label of careTypes) {
+        const reading = care[label];
+        if (typeof reading === "number") care[label] = { level: careLevel(reading, now), updatedAt: now };
+      }
+      if (gain) care[meter] = { level: level + gain, updatedAt: now };
       const room = roomTypes.includes(item.category as RoomType)
         ? { ...shop.room, [item.category.toLowerCase()]: item.id }
         : shop.room;
@@ -391,8 +430,9 @@ export class ProfileService implements ProfilePort, RecoveryPort {
         ...current,
         revision: current.revision + 1,
         stars: current.stars - price,
-        ownedItemIds: care || owned ? current.ownedItemIds : [...current.ownedItemIds, item.id],
-        starShop: { room, care: meter ? { ...shop.care, [meter]: now } : shop.care },
+        careStartedAt: current.careStartedAt ?? now,
+        ownedItemIds: consumable || owned || price === 0 ? current.ownedItemIds : [...current.ownedItemIds, item.id],
+        starShop: { room, care },
       });
       return (await this.persist(next)).status === "saved" ? "saved" : "unavailable";
     });
