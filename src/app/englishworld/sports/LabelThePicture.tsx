@@ -7,7 +7,7 @@ import styles from "./label-the-picture.module.css";
 
 export function LabelThePicture({ rounds, onStar, onComplete, onReplay }: {
   rounds: readonly LabelRound[];
-  onStar: () => void;
+  onStar: (question: readonly unknown[]) => void;
   onComplete: (score: number) => void;
   onReplay: () => void;
 }) {
@@ -40,7 +40,7 @@ export function LabelThePicture({ rounds, onStar, onComplete, onReplay }: {
     setMatched(next);
     setSelected(undefined);
     setRetry(undefined);
-    onStar();
+    onStar([round.title, word]);
     if (last && next.length === round.spots.length) {
       onComplete(rounds.reduce((total, item) => total + item.spots.length, 0) - mistakes.current.size);
     }

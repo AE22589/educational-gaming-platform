@@ -5,25 +5,29 @@ export const careTypes = ["Food", "Happiness", "Cleanliness"] as const;
 export const clothingTypes = ["Tops", "Bottoms", "Dress-Up", "Accessories"] as const;
 export type ClothingType = (typeof clothingTypes)[number];
 
+type CareType = (typeof careTypes)[number];
+type CareReading = number | { level: number; updatedAt: number };
+
 export type Product = {
   id: string;
   name: string;
   icon: string;
   price: number;
+  boost: number;
   category: Exclude<(typeof shopTypes)[number], "Room"> | RoomType;
   color?: string;
   clothingType?: ClothingType;
 };
 
 export const bathOptions = [
-  { id: "shower", name: "Give a Shower", icon: "🚿", price: 5, category: "Cleaning" },
-  { id: "bath", name: "Give a Bath", icon: "🛁", price: 7, category: "Cleaning" },
+  { id: "shower", name: "Give a Shower", icon: "🚿", price: 5, boost: 40, category: "Cleaning" },
+  { id: "bath", name: "Give a Bath", icon: "🛁", price: 7, boost: 100, category: "Cleaning" },
 ] as const satisfies readonly Product[];
 
 const entries: [string, string, string, number, Product["category"], (string | undefined)?, ClothingType?][] = [
   ["apple-snack", "Apple", "🍎", 1, "Food"],
   ["banana", "Banana", "🍌", 3, "Food"],
-  ["berry-bowl", "Strawberry", "🍓", 5, "Food"],
+  ["berry-bowl", "Strawberry", "🍓", 3, "Food"],
   ["sandwich", "Sandwich", "🥪", 7, "Food"],
   ["hamburger", "Hamburger", "🍔", 9, "Food"],
   ["pizza", "Pizza Slice", "🍕", 8, "Food"],
@@ -31,9 +35,9 @@ const entries: [string, string, string, number, Product["category"], (string | u
   ["meatballs", "Meatballs", "🍽️", 10, "Food"],
   ["taco", "Crunchy Taco", "🌮", 8, "Food"],
   ["pancakes", "Blueberry Pancakes", "🥞", 10, "Food"],
-  ["soap", "Bubble Soap", "🧼", 2, "Cleaning"],
-  ["sponge", "Soft Sponge", "🧽", 4, "Cleaning"],
-  ["bubble-bath", "Bath Bubbles", "🫧", 7, "Cleaning"],
+  ["soap", "Bubble Soap", "🧼", 1, "Cleaning"],
+  ["sponge", "Soft Sponge", "🧽", 3, "Cleaning"],
+  ["bubble-bath", "Bath Bubbles", "🫧", 5, "Cleaning"],
   ["star-t-shirt", "Star T-Shirt", "👕", 10, "Clothes", undefined, "Tops"],
   ["purple-hoodie", "Purple Hoodie", "🧥", 18, "Clothes", undefined, "Tops"],
   ["varsity-jacket", "Varsity Jacket", "🧥", 28, "Clothes", undefined, "Tops"],
@@ -85,6 +89,9 @@ const entries: [string, string, string, number, Product["category"], (string | u
 
 export const products: Product[] = entries.map(([id, name, icon, price, category, color, clothingType]) => ({
   id, name, icon, price,
+  boost: category === "Food" ? price === 1 ? 10 : price <= 3 ? 20 : 35
+    : category === "Cleaning" ? id === "soap" ? 15 : id === "sponge" ? 25 : 40
+    : price,
   category, ...(color === undefined ? {} : { color }),
   ...(clothingType === undefined ? {} : { clothingType }),
 }));
@@ -93,6 +100,22 @@ export function starShopProduct(id: string): Product | undefined {
   return products.find((product) => product.id === id) ?? bathOptions.find((option) => option.id === id);
 }
 
-export function careLevel(updatedAt: number | undefined, now: number) {
-  return updatedAt === undefined ? 60 : Math.max(0, 100 - Math.floor(Math.max(0, now - updatedAt) / 864_000));
+const dayMs = 86_400_000;
+
+export function careLevel(reading: CareReading | undefined, now: number, startedAt = now) {
+  if (typeof reading === "number") {
+    return Math.max(0, 100 - Math.floor(Math.max(0, now - reading) / 864_000));
+  }
+  const elapsedDays = Math.floor(Math.max(0, now - (reading?.updatedAt ?? startedAt)) / dayMs);
+  return Math.max(0, (reading?.level ?? 60) - 15 * elapsedDays);
+}
+
+export function careMeterFor(item: Product): CareType {
+  if (item.category === "Food") return "Food";
+  if (item.category === "Cleaning") return "Cleanliness";
+  return "Happiness";
+}
+
+export function careGain(item: Product, level: number, owned: boolean) {
+  return owned ? 0 : Math.min(100 - level, item.boost);
 }

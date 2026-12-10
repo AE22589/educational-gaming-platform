@@ -45,7 +45,7 @@ function lineBetween(start: number, end: number, columns: number) {
 export function WordHunt({ round, vocabulary, onAnswer, onNext }: {
   round: number;
   vocabulary: VocabularyItem[];
-  onAnswer: (correct: boolean, audioPath?: string) => void;
+  onAnswer: (correct: boolean, audioPath?: string, word?: string) => void;
   onNext: () => void;
 }) {
   const targets = vocabulary.slice(round * 4, round * 4 + 4).map(({ word, audioPath }) => ({
@@ -76,7 +76,7 @@ export function WordHunt({ round, vocabulary, onAnswer, onNext }: {
       } else {
         setFound({ ...found, [target.word]: line });
         setFeedback("¡Palabra encontrada!");
-        onAnswer(true, target.audioPath);
+        onAnswer(true, target.audioPath, target.word);
       }
     } else {
       setFeedback("Prueba otra vez.");

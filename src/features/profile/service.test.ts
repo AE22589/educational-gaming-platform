@@ -84,6 +84,50 @@ function createService(store: SnapshotStore): ProfileService {
 }
 
 describe("shop profile transactions", () => {
+  it("keeps one lifetime reward when concurrent answers repeat and the star is spent", async () => {
+    const store = new MemorySnapshotStore({ ...createEmptyProfile(), stars: 0 });
+    const service = createService(store);
+    await service.initialize();
+    const attempts = await Promise.all([
+      service.earnPracticeStar(["match", "apple"]),
+      service.earnPracticeStar(["match", "apple"]),
+    ]);
+    expect(attempts.sort()).toEqual([false, true]);
+    expect(await service.useStarShopItem("apple-snack")).toBe("saved");
+    expect(store.value).toMatchObject({
+      stars: 0,
+      rewardLedger: [{ amount: 1 }],
+      starShop: { care: { Food: { level: 70 } } },
+    });
+    service.dispose();
+  });
+
+  it("adds one Happiness point per star spent on the first purchase only", async () => {
+    const store = new MemorySnapshotStore();
+    const service = createService(store);
+    await service.initialize();
+    expect(await service.useStarShopItem("cozy-bed")).toBe("saved");
+    expect(await service.useStarShopItem("cozy-bed")).toBe("saved");
+    expect(store.value).toMatchObject({
+      stars: 80,
+      ownedItemIds: ["cozy-bed"],
+      starShop: { care: { Happiness: { level: 80 } } },
+    });
+    service.dispose();
+  });
+
+  it("carries a timestamp-only meter into the daily care schedule", async () => {
+    const timestamp = Date.now() - 3 * 864_000;
+    const store = new MemorySnapshotStore({
+      ...createEmptyProfile(),
+      careStartedAt: undefined,
+      starShop: { room: {}, care: { Food: timestamp } },
+    });
+    const service = createService(store);
+    await service.initialize();
+    expect(store.value).toMatchObject({ starShop: { care: { Food: { level: 97 } } } });
+    service.dispose();
+  });
   it("preserves a legacy companion name and birthday with existing profile data", async () => {
     const initial = { ...createEmptyProfile(), stars: 17, inventory: { apple: 3 } };
     const store = new MemorySnapshotStore(initial);
@@ -208,7 +252,7 @@ describe("shop profile transactions", () => {
     expect(store.value).toMatchObject({
       stars: 95,
       ownedItemIds: [],
-      starShop: { care: { Cleanliness: expect.any(Number) } },
+      starShop: { care: { Cleanliness: { level: 100, updatedAt: expect.any(Number) } } },
     });
     service.dispose();
   });
@@ -310,7 +354,7 @@ describe("shop profile transactions", () => {
 });
 
 describe("body-parts mission profile rewards", () => {
-  it("persists placements and grants each completed round and mission once per run", async () => {
+  it("awards one star per placement across replays", async () => {
     const store = new MemorySnapshotStore();
     const service = createService(store);
     await service.initialize();
@@ -319,20 +363,21 @@ describe("body-parts mission profile rewards", () => {
     await service.setBodyMissionDemoSeen();
     for (const id of ["eye", "ear", "nose", "mouth"])
       await service.placeBodyMissionWord(id, 1);
-    expect(service.getState()).toMatchObject({ status: "ready", snapshot: { stars: 108, bodyMissionProgress: { round: 1, placedWordIds: ["eye", "ear", "nose", "mouth"] } } });
+    expect(service.getState()).toMatchObject({ status: "ready", snapshot: { stars: 104, bodyMissionProgress: { round: 1, placedWordIds: ["eye", "ear", "nose", "mouth"] } } });
     expect(await service.placeBodyMissionWord("mouth", 1)).toMatchObject({ status: "duplicate" });
     expect(await service.continueBodyMission()).toBe(true);
     for (const id of ["head", "arm", "hand", "leg", "foot"])
       await service.placeBodyMissionWord(id, 2);
-    expect(service.getState()).toMatchObject({ status: "ready", snapshot: { stars: 128, bodyMissionProgress: { status: "completed", placedWordIds: ["eye", "ear", "nose", "mouth", "head", "arm", "hand", "leg", "foot"] } } });
+    expect(service.getState()).toMatchObject({ status: "ready", snapshot: { stars: 109, bodyMissionProgress: { status: "completed", placedWordIds: ["eye", "ear", "nose", "mouth", "head", "arm", "hand", "leg", "foot"] } } });
     service.dispose();
 
     const reloaded = createService(store);
     await reloaded.initialize();
-    expect(reloaded.getState()).toMatchObject({ status: "ready", snapshot: { stars: 128, bodyMissionProgress: { status: "completed" } } });
+    expect(reloaded.getState()).toMatchObject({ status: "ready", snapshot: { stars: 109, bodyMissionProgress: { status: "completed" } } });
     const replay = await reloaded.startBodyMission();
     expect(replay).toMatchObject({ status: "started", progress: { round: 1, placedWordIds: [], demoSeen: true } });
-    expect(reloaded.getState()).toMatchObject({ status: "ready", snapshot: { stars: 128 } });
+    expect(await reloaded.placeBodyMissionWord("eye", 1)).toMatchObject({ status: "placed" });
+    expect(reloaded.getState()).toMatchObject({ status: "ready", snapshot: { stars: 109 } });
     reloaded.dispose();
   });
 

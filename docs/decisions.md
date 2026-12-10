@@ -134,11 +134,8 @@ scrolling background with the welcome panel near the bottom of the hero.
 Superseded by "Shared Adventure Map preview - 2026-11-09". The earlier
 prototype had separate English and Science trails with selectable stops.
 
-The future progression model allows variable game counts per unit and up to
-three stars per game. Completing all games in a unit adds one shared map step
-independently of other units. A separate star balance can later be
-spent without affecting unit or game completion. The prototype uses sample data
-and does not record game completions or award stars.
+The game reward and unit-based map progression proposal was superseded by
+"Star economy and Friend care".
 
 ## Homepage hero copy - 2026-11-06
 
@@ -367,11 +364,9 @@ The visible path has no numeric counter. Face targets and the body target
 configuration live with the learning feature. A profile-schema-v4 migration
 preserves existing profiles and adds
 versioned mission progress. The profile service persists each placement and
-awards the existing two stars per solved learning item, a round completion
-ledger event, and the existing ten-star completion bonus. Rewards are
-idempotent per run; an explicit replay starts a fresh run and is eligible for
-the normal full reward. Errors, hints and demonstration steps never grant or
-deduct stars. The mission practices vocabulary without recording mastery.
+records mission progress. The original round and completion rewards were
+superseded by "Star economy and Friend care". Errors, hints and demonstration
+steps never grant or deduct stars. The mission practices vocabulary without recording mastery.
 Review Spanish copy and asset suitability before a child pilot.
 
 ## Visual review in Codex browser - 2026-11-03
@@ -573,8 +568,8 @@ with Spanish instructions and English answers. Phrase tiles support drag and
 tap. Spelling uses a local English browser voice when available and always
 offers a visual clue.
 
-Sports tracks correct answers and mistakes per run and awards one Sports star
-for each first-try correct answer across the eight games. In Word Hunt, an invalid
+Sports tracks correct answers and mistakes per run. Its original first-try
+reward was superseded by "Star economy and Friend care". In Word Hunt, an invalid
 guess uses up the first try for the next word found. After a completed run, the
 game card shows a star filled to the best first-try score for that page visit.
 Picture Match plays separate sounds for correct and incorrect answers and
@@ -720,7 +715,8 @@ paths are reused. Playback integration is a separate change.
 Picture Match replaces the correct-answer tone with the pronunciation and
 keeps the retry tone. Mystery Word plays the pronunciation on a correct letter
 selection. Both use the workbook's audio paths. Shared games
-in English and Science show "Stars" and award one per first-try correct answer.
+in English and Science show "Stars". The original first-try reward rule was
+superseded by "Star economy and Friend care".
 
 Spelling uses the workbook recording for "Listen." Build a Phrase and Letter
 Scramble play the recording after a correct "Check." Sports and Seasons use
@@ -824,3 +820,7 @@ In Room, place the preview below the decoration category controls and above
 the selected category’s item cards.
 Render the friend above room decorations. The My Friend details action
 “Cambiar de amigo” reopens the existing companion picker.
+
+## Star economy and Friend care
+
+Each identifiable question can earn one star on its first correct answer. Wrong answers do not change the balance. Existing earned ledger amounts carry forward. The map uses 100 lifetime stars per level. Keep showers at 5 stars and baths at 7 stars. Price soap, sponges and bubbles at 1, 3 and 5 stars, and Strawberry at 3. Care loses 15 points per day and saved care values and purchases are shared across the Friend and Star Shop views. A first purchase of a permanent item adds one Happiness point per star spent, up to 100. Product cards display the price without a Happiness boost label.

@@ -24,16 +24,17 @@ export function useCareClock() {
   return now;
 }
 
-export function FriendCareMeters({ basePath, care, now }: {
+export function FriendCareMeters({ basePath, care, now, startedAt }: {
   basePath: string;
   care: NonNullable<ProfileState["starShop"]>["care"] | undefined;
   now: number;
+  startedAt?: number | undefined;
 }) {
   const id = useId();
   return <div className={styles.stats}>
     {careTypes.map((label) => {
       const { image, tone } = meterArt[label];
-      const value = careLevel(care?.[label], now);
+      const value = careLevel(care?.[label], now, startedAt);
       return <div className={styles.stat} key={label}>
         <label htmlFor={`${id}-${label}`} lang="en">
           {image ? <Image src={basePath + image} alt="" width={26} height={26} unoptimized /> : <span aria-hidden="true">😊</span>}
