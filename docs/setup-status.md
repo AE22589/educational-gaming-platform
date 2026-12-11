@@ -10,6 +10,8 @@ curriculum and the existing game cards. The selection is held during
 navigation within exam preparation and resets when the tab is reloaded.
 Picture Match and Picture Drop use the illustrated subset of the list when
 at least two selected entries have distinct spellings and illustrations.
+On short desktop screens, the homepage world illustrations leave space for
+the exam card description.
 
 ## Label the Picture and game menus
 
