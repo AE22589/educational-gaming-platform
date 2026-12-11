@@ -1,0 +1,95 @@
+.page {
+  color: #173b78;
+}
+
+.intro {
+  margin: 0 0 20px;
+}
+
+.panel {
+  display: grid;
+  align-content: start;
+  justify-content: stretch;
+  gap: 12px;
+  min-width: 0;
+}
+
+.panel h2, .panel p {
+  margin: 0;
+}
+
+.panel h2 {
+  color: #123777;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.subjects button, .words button, .panel input {
+  min-height: 44px;
+  border: 1px solid #9bb9e1;
+  border-radius: 12px;
+  padding: 8px 12px;
+  color: #123777;
+  background: #edf5ff;
+}
+
+.subjects button, .words button {
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.subjects button[data-subject="englishworld"] { background: var(--english-world-color); }
+.subjects button[data-subject="scienceworld"] { background: var(--science-world-color); }
+.subjects button[data-subject="socialscienceworld"] { background: #ffda8d; }
+
+.subjects button[aria-pressed="true"] {
+  outline: 2px solid #123777;
+  outline-offset: 2px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 335px), 1fr));
+  align-items: start;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.words {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.words li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #d5e4f6;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+
+.words small {
+  display: block;
+}
+
+.words button:disabled, .page .create:disabled {
+  opacity: .65;
+  cursor: default;
+}
+
+.page .create {
+  justify-self: start;
+  margin-top: 4px;
+}

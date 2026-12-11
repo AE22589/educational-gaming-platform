@@ -154,6 +154,10 @@
   box-shadow: 0 10px 24px #3a327325;
 }
 
+.standalone .catalog {
+  margin-top: 0;
+}
+
 .page .card {
   text-decoration: none;
   position: relative;

@@ -139,8 +139,9 @@ export function HomepageContent() {
 
           <article className="home-support-card support-encourage">
             <div className="home-support-copy">
-              <h2>Fichas de actividades para niños</h2>
-              <Link href="/worksheets" className="home-text-link">Descargar fichas <Arrow /></Link>
+              <h2>Practica para tu examen</h2>
+              <p>Elige las palabras de tu examen y practícalas con juegos.</p>
+              <Link href="/exampreparation" className="home-text-link">Empezar a practicar <Arrow /></Link>
             </div>
             <Image src={assetPath("/homepage/worksheet-activities.webp")} alt="" width={146} height={146} unoptimized />
           </article>

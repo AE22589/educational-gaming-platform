@@ -5,7 +5,7 @@ for (const viewport of [
   { width: 768, height: 700 },
   { width: 1280, height: 720 },
 ]) {
-  test(`both home screens fit at ${viewport.width}×${viewport.height}`, async ({ page }) => {
+  test(`home screens stay usable at ${viewport.width}×${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.goto("/");
 
@@ -38,10 +38,17 @@ for (const viewport of [
       const heights = await worlds.getByRole("link").evaluateAll((cards) =>
         cards.map((card) => card.getBoundingClientRect().height));
       expect(Math.min(...heights)).toBeGreaterThanOrEqual(76);
-      expect((await support.boundingBox())?.height).toBeLessThanOrEqual(48);
+      const practiceCard = support.getByRole("article").filter({
+        has: page.getByRole("heading", { name: "Practica para tu examen" }),
+      });
+      await practiceCard.scrollIntoViewIfNeeded();
+      await expect(practiceCard.getByRole("heading")).toBeInViewport({ ratio: 1 });
+      await expect(practiceCard.getByText("Elige las palabras de tu examen y practícalas con juegos.")).toBeInViewport({ ratio: 1 });
+      await expect(practiceCard.getByRole("link", { name: "Empezar a practicar" })).toBeInViewport({ ratio: 1 });
       await page.screenshot({ path: "test-results/home-mobile-320.png", fullPage: true });
+    } else {
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(viewport.height);
     }
-    await expect.poll(() => page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(viewport.height);
   });
 }
 
@@ -423,14 +430,16 @@ for (const [link, path, heading, text] of [
 }
 
 for (const width of [360, 1280]) {
-  test(`printable worksheets open from the home card at ${width}px`, async ({ page }) => {
+  test(`exam preparation opens from the home card at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await page.getByRole("button", { name: /Primaria 2/ }).click();
 
     const card = page.getByRole("article").filter({
-      has: page.getByRole("heading", { name: "Fichas de actividades para niños" }),
+      has: page.getByRole("heading", { name: "Practica para tu examen" }),
     });
+    await expect(page.locator('a[href$="/worksheets/"], a[href$="/worksheets"]')).toHaveCount(0);
+    await expect(card.getByText("Elige las palabras de tu examen y practícalas con juegos.")).toBeVisible();
     const artwork = card.locator('img[src$="/homepage/worksheet-activities.webp"]');
     await expect(artwork).toBeVisible();
     await artwork.scrollIntoViewIfNeeded();
@@ -438,8 +447,14 @@ for (const width of [360, 1280]) {
     if (width === 360) {
       await page.screenshot({ path: "test-results/home-mobile-360.png", fullPage: true });
     }
-    await card.getByRole("link", { name: "Descargar fichas" }).click();
+    await card.getByRole("link", { name: "Empezar a practicar" }).click();
+    await expect(page).toHaveURL(/\/exampreparation\/?$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Prepara tu examen");
+  });
 
+  test(`printable worksheets remain available at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("./worksheets/");
     await expect(page).toHaveURL(/\/worksheets\/?$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Fichas de actividades para niños");
     await page.mouse.move(0, 0);

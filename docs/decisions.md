@@ -1,5 +1,19 @@
 # Project decisions
 
+## Exam preparation from selected vocabulary
+
+Use the existing worksheet artwork on the homepage card for exam preparation.
+Families can search the workbook vocabulary in English or Spanish, combine
+entries across subjects, and edit the selection before opening the games page.
+Use the selected entries for all prompts and word choices. Offer Picture Match
+and Picture Drop when at least two selected entries have distinct spellings and
+illustrations. Use those entries for the picture games and show their count
+when they cover part of the list. Offer Word Hunt when the selected spellings
+fit its grid and can be found independently. Keep the list while navigating
+between the two pages. The homepage links to exam practice. Keep the worksheets
+browser and PDFs accessible at their existing URLs and omit a worksheets link
+from the homepage.
+
 ## Workbook game order and Label the Picture
 
 Use the semicolon-separated GameTypes order for each section or subsection.

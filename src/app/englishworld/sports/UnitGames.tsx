@@ -41,7 +41,7 @@ function scienceVocabulary(vocabulary: VocabularyItem[], game: Game["id"]) {
   return vocabulary;
 }
 
-export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableGames, grammarGames, grammarPractice, vocabularyOnly, labelRounds, bodyMissionHref }: {
+export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableGames, grammarGames, grammarPractice, vocabularyOnly, labelRounds, bodyMissionHref, examPractice = false }: {
   vocabulary: VocabularyItem[];
   pictureMatchVocabulary: VocabularyItem[];
   availableGames: string[];
@@ -49,6 +49,7 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
   grammarGames?: readonly string[] | undefined;
   grammarPractice?: GrammarPractice | undefined;
   vocabularyOnly?: boolean;
+  examPractice?: boolean;
   labelRounds?: readonly LabelRound[] | undefined;
   bodyMissionHref?: string | undefined;
 }) {
@@ -253,6 +254,7 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
               vocabulary={game.id === "match" ? pictureMatchVocabulary
                 : game.id === "phrase" && grammarPhrases.length ? grammarPhrases
                 : science ? scienceVocabulary(vocabulary, game.id) : game.id === "sort" ? sorting : vocabulary} unit={unit}
+              examPractice={examPractice}
               onComplete={(score) => complete(game.id, score)} onMatchRetry={playMatchRetry}
               onStar={earnStar} />}
           </>
@@ -262,7 +264,8 @@ export function UnitGames({ vocabulary, pictureMatchVocabulary, unit, availableG
   );
 }
 
-function Activity({ game, matchOrder, vocabulary, unit, grammarQuestions, onComplete, onMatchRetry, onStar }: {
+function Activity({ game, matchOrder, vocabulary, unit, grammarQuestions, examPractice, onComplete, onMatchRetry, onStar }: {
+  examPractice: boolean;
   game: Game & { id: Exclude<Game["id"], "picture-drop" | "label-picture" | "body-mission"> };
   matchOrder: VocabularyItem[];
   vocabulary: VocabularyItem[];
@@ -347,7 +350,7 @@ function Activity({ game, matchOrder, vocabulary, unit, grammarQuestions, onComp
       ) : (
         <VocabularyRound key={round} id={game.id}
           vocabulary={vocabulary} item={(game.id === "match" || game.id === "phrase" ? words : vocabulary)[round]!}
-          spanishControls={unit === "healthy-habits"} {...roundProps} />
+          spanishControls={unit === "healthy-habits" || examPractice} {...roundProps} />
       )}
       <div className={styles.results} role="status">
         <span lang={unit === "healthy-habits" ? "es" : "en"}>✓ {unit === "healthy-habits" ? "Aciertos" : "Correct"} <strong>{correctCount}</strong></span>

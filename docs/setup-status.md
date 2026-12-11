@@ -1,5 +1,16 @@
 # Current setup status - 2026-11-05
 
+## Exam practice - 2026-12-11
+
+The homepage card is titled “Practica para tu examen” and links to
+`/exampreparation/`. Families can search Inglés, Ciencias,
+and Ciencias Sociales, review and edit one vocabulary list, and open the
+compatible games at `/exampreparation/games/`. The feature reuses the workbook
+curriculum and the existing game cards. The selection is held during
+navigation within exam preparation and resets when the tab is reloaded.
+Picture Match and Picture Drop use the illustrated subset of the list when
+at least two selected entries have distinct spellings and illustrations.
+
 ## Label the Picture and game menus
 
 Social Science Section 1 offers a mountain, compass and landscape round in Label
