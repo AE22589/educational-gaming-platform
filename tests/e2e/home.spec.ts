@@ -238,6 +238,7 @@ for (const width of [360, 768, 1280]) {
     await page.getByRole("button", { name: "Elegir a Chispitas" }).click();
     await page.getByLabel("Elige un nombre para tu amigo").fill("Draco");
     await page.getByRole("button", { name: "Guardar y continuar" }).click();
+    await page.getByRole("button", { name: "Visitar la cueva" }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "La cueva de Chispitas",
     );
@@ -266,6 +267,7 @@ for (const viewport of [
     await page.getByRole("button", { name: "Elegir a Chispitas" }).click();
     await page.getByLabel("Elige un nombre para tu amigo").fill("Draco");
     await page.getByRole("button", { name: "Guardar y continuar" }).click();
+    await page.getByRole("button", { name: "Visitar la cueva" }).click();
 
     const caveImage = page.locator(".cave-art");
     const dragonImage = page.getByRole("img", { name: /Chispitas duerme enroscado/ });
@@ -302,6 +304,7 @@ test("the companion cave follows the 06:00 and 18:00 local-time changes", async 
   await page.getByRole("button", { name: "Elegir a Chispitas" }).click();
   await page.getByLabel("Elige un nombre para tu amigo").fill("Draco");
   await page.getByRole("button", { name: "Guardar y continuar" }).click();
+  await page.getByRole("button", { name: "Visitar la cueva" }).click();
   const caveImage = page.locator(".cave-art");
   await expect(page.getByRole("img", { name: /luna.*estrellas/i })).toBeVisible();
   await expect.poll(() => caveImage.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
@@ -380,6 +383,7 @@ test("feeding the dragon plays the lossless WebP animations and returns to sleep
   await page.getByRole("button", { name: "Elegir a Chispitas" }).click();
   await page.getByLabel("Elige un nombre para tu amigo").fill("Draco");
   await page.getByRole("button", { name: "Guardar y continuar" }).click();
+  await page.getByRole("button", { name: "Visitar la cueva" }).click();
   const dragon = page.locator(".cave-dragon");
   await expect(dragon).toHaveAttribute("src", /dragon-sleep.webp$/);
   // The feeding animations are fetched in the background before they are needed.

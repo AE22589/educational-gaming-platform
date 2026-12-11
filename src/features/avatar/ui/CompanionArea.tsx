@@ -25,7 +25,8 @@ export function CompanionArea({ basePath }: { basePath: string }) {
   const [legacyStatus, setLegacyStatus] = useState<"loading" | "ready" | "error">("loading");
   const [choosing, setChoosing] = useState(false);
   const [naming, setNaming] = useState<string | null>(null);
-  const [detailsId, setDetailsId] = useState<string | null>(null);
+  const [viewingLegacy, setViewingLegacy] = useState(false);
+  const [showCave, setShowCave] = useState(false);
   const [name, setName] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
@@ -41,18 +42,25 @@ export function CompanionArea({ basePath }: { basePath: string }) {
   }, [service, state]);
   if (state.status === "loading" || (state.status === "ready" && legacyStatus === "loading")) return <p className="friend-message">Cargando a tus amigos…</p>;
   if (state.status !== "ready" || legacyStatus === "error") return <p className="friend-message" role="alert">No podemos leer o guardar tu amigo ahora. Tus datos anteriores se conservan.</p>;
-  const selected = state.snapshot.selectedCompanionId;
+  const legacy = state.snapshot.legacyCompanion;
+  const selected = state.snapshot.selectedCompanionId ?? legacy?.avatarId;
+  const details = selected ? state.snapshot.companions[selected] : undefined;
+  const caveId = selected === "dragon" || selected === "water-creature" ? selected : undefined;
+  const beginNaming = (id: string, initialName = "") => {
+    setError(false);
+    setName(initialName);
+    setNaming(id);
+  };
   const save = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!name.trim() || !service) return;
+    if (!naming || !name.trim() || !service) return;
     setSaving(true); setError(false);
-    if (!naming) return;
     const saved = await service.selectCompanion(naming, name.trim(), localDate());
     setSaving(false);
-    if (saved) { setNaming(null); setChoosing(false); } else setError(true);
+    if (saved) { setNaming(null); setChoosing(false); setShowCave(false); } else setError(true);
   };
   if (naming) return <section className="friend-picker" aria-labelledby="friend-name-title">
-    <h1 id="friend-name-title">{naming === "dragon" ? "¿Cómo se llamará tu dragón?" : "¿Cómo se llamará tu criatura del agua?"}</h1>
+    <h1 id="friend-name-title">¿Cómo se llamará tu amigo?</h1>
     <form className="friend-name-form" onSubmit={(event) => void save(event)}>
       <label htmlFor="friend-name-input">Elige un nombre para tu amigo</label>
       <input id="friend-name-input" value={name} onChange={(event) => setName(event.target.value)} maxLength={24} required autoComplete="off" />
@@ -61,18 +69,55 @@ export function CompanionArea({ basePath }: { basePath: string }) {
       {error && <p role="alert">No se pudo guardar. Inténtalo de nuevo.</p>}
     </form>
   </section>;
-  const details = detailsId ? state.snapshot.companions[detailsId] : undefined;
-  if (details && detailsId) return <FriendDetails basePath={basePath} friend={{ avatarId: detailsId, ...details }} onBack={() => setDetailsId(null)} onChooseFriend={() => { setDetailsId(null); setChoosing(true); }} onEdit={(detailsId === "dragon" || detailsId === "water-creature") ? () => { setDetailsId(null); setName(details.name); setNaming(detailsId); } : undefined} />;
-  if (!choosing && (selected === "dragon" || selected === "water-creature")) return <CaveRoom basePath={basePath} companionId={selected} onChooseFriend={() => setChoosing(true)} onDetails={() => setDetailsId(selected)} onEditName={() => { setName(state.snapshot.companions[selected]?.name ?? ""); setNaming(selected); }} />;
+  const chooseFriend = () => {
+    setShowCave(false);
+    setChoosing(true);
+  };
+  if (viewingLegacy && legacy) {
+    return <FriendDetails basePath={basePath} friend={legacy} onChooseFriend={() => setViewingLegacy(false)} />;
+  }
+  if (!choosing && selected && details) {
+    const canEdit = companions.some((friend) => friend.id === selected);
+    const editName = () => beginNaming(selected, details.name);
+    if (showCave && caveId) {
+      return <CaveRoom basePath={basePath} companionId={caveId} onChooseFriend={chooseFriend} onDetails={() => setShowCave(false)} onEditName={editName} />;
+    }
+    return <FriendDetails basePath={basePath} friend={{ avatarId: selected, ...details }}
+      onOpenCave={caveId ? () => setShowCave(true) : undefined}
+      onChooseFriend={chooseFriend} onEdit={canEdit ? editName : undefined} />;
+  }
+
+  const selectFriend = async (id: string) => {
+    if (!service) return;
+    if (id === selected) {
+      setChoosing(false);
+      return;
+    }
+    if (!state.snapshot.companions[id]) {
+      beginNaming(id);
+      return;
+    }
+    setSaving(true);
+    setError(false);
+    const saved = await service.selectCompanion(id);
+    setSaving(false);
+    if (saved) setChoosing(false);
+    else setError(true);
+  };
+
   return <section className="friend-picker" aria-labelledby="friend-title">
     <div className="friend-picker-heading"><p className="friend-eyebrow">Una aventura juntos</p><h1 id="friend-title">Elige a tu pequeño amigo</h1><p>¡Un amigo especial te espera para explorar y jugar!</p></div>
     <div className="friend-grid">{companions.map((friend) => <article className="friend-card" key={friend.id}>
       <div className="friend-art"><Image src={`${basePath}${friend.image}`} alt="" width={220} height={220} unoptimized /></div>
       <h2>{friend.name}</h2>
-      {friend.available ? <button type="button" disabled={state.ownership !== "exclusive" || saving} onClick={() => { const existing = state.snapshot.companions[friend.id]; if (selected === friend.id) { setChoosing(false); } else if (existing && service) { setSaving(true); void service.selectCompanion(friend.id).then((ok) => { setSaving(false); if (ok) setChoosing(false); else setError(true); }); } else { setName(""); setNaming(friend.id); } }}>{selected === friend.id ? `Volver con ${friend.name}` : `Elegir a ${friend.name}`}</button> : <span className="friend-soon">¡Próximamente!</span>}
+      <button type="button" disabled={state.ownership !== "exclusive" || saving} onClick={() => void selectFriend(friend.id)}>
+        {selected === friend.id ? `Volver con ${friend.name}` : `Elegir a ${friend.name}`}
+      </button>
     </article>)}</div>
     {state.ownership !== "exclusive" && <p role="alert">Abre esta aventura en una sola pestaña para elegir a tu amigo.</p>}
     {error && <p role="alert">No se pudo guardar. Inténtalo de nuevo.</p>}
-    <div className="friend-links">{selected && <button type="button" onClick={() => setChoosing(false)}>Volver con mi amigo</button>}{state.snapshot.legacyCompanion && state.snapshot.legacyCompanion.avatarId !== "dragon" && <button type="button" onClick={() => setDetailsId(state.snapshot.legacyCompanion!.avatarId)}>Ver a {state.snapshot.legacyCompanion.name}</button>}<Link href="/">Volver al mundo</Link></div>
+    <div className="friend-links">{selected && <button type="button" onClick={() => setChoosing(false)}>Volver con mi amigo</button>}{legacy && legacy.avatarId !== selected && !companions.some((friend) => friend.id === legacy.avatarId) && (
+      <button type="button" onClick={() => setViewingLegacy(true)}>Ver a {legacy.name}</button>
+    )}<Link href="/">Volver al mundo</Link></div>
   </section>;
 }

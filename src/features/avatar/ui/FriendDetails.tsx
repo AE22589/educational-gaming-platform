@@ -15,10 +15,10 @@ const legacyImages: Record<string, string> = {
   hamster: "/vocabulary/english/english-2-b1-s00/animals/hamster.webp",
 };
 
-export function FriendDetails({ basePath, friend, onBack, onChooseFriend, onEdit }: {
+export function FriendDetails({ basePath, friend, onOpenCave, onChooseFriend, onEdit }: {
   basePath: string;
   friend: { avatarId: string; name: string; birthday: string };
-  onBack: () => void;
+  onOpenCave?: (() => void) | undefined;
   onChooseFriend: () => void;
   onEdit?: (() => void) | undefined;
 }) {
@@ -39,6 +39,6 @@ export function FriendDetails({ basePath, friend, onBack, onChooseFriend, onEdit
         <div className={styles.birthday}><span aria-hidden="true">🎂</span><div lang="en"><strong>Birthday</strong><time dateTime={friend.birthday}>{new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${friend.birthday}T00:00:00Z`))}</time></div></div>
       </div>
     </article>
-    <div className={styles.actions}><button type="button" className={styles.cave} onClick={onBack}>Volver</button><Link href="/shop" className={styles.shop}><span aria-hidden="true">⭐</span> <span lang="en">Star Shop</span><span aria-hidden="true">→</span></Link><button type="button" className={styles.shop} onClick={onChooseFriend}>Cambiar de amigo <span aria-hidden="true">→</span></button></div>
+    <div className={styles.actions}>{onOpenCave && <button type="button" className={styles.cave} onClick={onOpenCave}>Visitar la cueva</button>}<Link href="/starshop" className={styles.shop}><span aria-hidden="true">⭐</span> <span lang="en">Star Shop</span><span aria-hidden="true">→</span></Link><button type="button" className={styles.shop} onClick={onChooseFriend}>Cambiar de amigo <span aria-hidden="true">→</span></button></div>
   </section>;
 }

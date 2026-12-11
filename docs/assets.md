@@ -1992,3 +1992,21 @@ Original AI-generated vocabulary illustrations for Chispitas, recorded as transp
 | Raccoon | `public/vocabulary/english/english-2-b1-s03/general/raccoon.webp` | Grey raccoon with a dark eye mask and ringed tail. |
 | Shoebill stork | `public/vocabulary/english/english-2-b1-s03/general/shoebill-stork.webp` | Blue-grey shoebill with a broad shoe-shaped bill. |
 | Wing | `public/vocabulary/english/english-2-b1-s03/general/wing.webp` | One pale blue feathered wing. |
+
+## Star Shop companion cutouts
+
+These transparent lossless WebP sprites were edited with ImageGen from the
+existing My Little Friend portraits for use in the Star Shop room editor.
+The source portraits remain in use elsewhere. Follow the source artwork's
+existing review status for the cutouts.
+
+| Asset | Companion |
+| --- | --- |
+| `public/myfriend/kitten-room.webp` | Kitten |
+| `public/myfriend/fairy-room.webp` | Fairy |
+| `public/myfriend/fox-room.webp` | Fox |
+| `public/myfriend/panda-room.webp` | Panda |
+| `public/myfriend/unicorn-room.webp` | Unicorn |
+| `public/myfriend/dog-room.webp` | Dog |
+| `public/myfriend/griffin-room.webp` | Griffin |
+| `public/myfriend/dino-room.webp` | Dino |

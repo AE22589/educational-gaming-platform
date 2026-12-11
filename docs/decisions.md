@@ -850,3 +850,20 @@ Expand the Star Shop to 16 foods and 16 toys. Add Paella, Tortilla de Patatas an
 ## Star Shop grooming and clothing collections
 
 Keep 16 buyable product cards in Cleaning and in each Clothes category: Tops, Bottoms, Dress-Up, and Accessories. Treat Shower and Bath as separate Cleanliness actions beside the meter. Grooming consumables restore Cleanliness through the same care purchase flow as cleaning supplies.
+
+## Friend entry and Star Shop room artwork
+
+Open the companion picker only for a new profile or when the player chooses
+to switch friends. Enable all ten catalog companions. Open the care and
+birthday view after choosing or naming a companion and when returning to
+My Friend. Link its Star Shop action to /starshop/. Keep the two interactive
+caves available from the details view. In Star Shop, use the existing daytime
+cave backgrounds for Chispitas and the Water Creature, with furniture and
+companions rendered above the artwork.
+
+## Transparent Star Shop room sprites
+
+Use transparent character sprites for every companion in the room editor so
+the room artwork shows around each character. Reuse the dragon and Water
+Creature sprites. Derive separate cutouts from the other eight companion
+portraits for the room editor.

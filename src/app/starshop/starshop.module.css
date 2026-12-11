@@ -32,6 +32,8 @@
 .curtains > span::after { position: absolute; inset: 61% auto auto 3%; width: 52%; height: 6%; border-radius: 2rem; background: #ffd785; box-shadow: 0 2px 2px #653d5240; content: ""; }
 .window .curtains { position: absolute; z-index: 2; inset: -2% -10% auto; width: auto; height: 102%; padding-top: 4%; }
 .wallpaper { display: grid; grid-template-columns: repeat(9, 1fr); position: absolute; inset: 2% 2% 31%; text-align: center; opacity: .35; font-size: clamp(1rem, 3vw, 2.5rem); }
+.caveArt { object-fit: cover; object-position: center; }
+.wallpaper[data-cave] { background: var(--wall-color); border-radius: 20px; }
 .floor { position: absolute; inset: 64% 0 0; border-top: 8px solid #fff8f1; background: repeating-linear-gradient(3deg, #efbc8e 0 18px, #e9af7c 19px 21px); }
 .furniture { position: absolute; display: grid; place-items: center; width: 15%; }
 .furniture .itemArt { width: 100%; font-size: clamp(1.35rem, 4.8vw, 4.3rem); background: transparent; filter: drop-shadow(0 5px 4px #4026543b); }
@@ -43,7 +45,7 @@
 .furniture[data-slot=Lights] { inset: 3% 22% auto auto; width: 10%; }
 .furniture[data-slot=Rugs] { inset: auto auto -6% 42%; width: 22%; }
 .furniture[data-slot=Decor] { inset: auto 6% 8% auto; width: 12%; }
-.roomFriend { position: absolute; z-index: 1; pointer-events: none; inset: auto auto 14% 29%; width: 17%; height: auto; border-radius: 25%; filter: drop-shadow(0 5px 3px #4c326b36); }
+.roomFriend { position: absolute; z-index: 1; pointer-events: none; inset: auto auto 14% 29%; width: 17%; height: auto; filter: drop-shadow(0 5px 3px #4c326b36); }
 .previewLabel { position: absolute; z-index: 2; inset: auto auto 8px 8px; padding: 6px 12px; border-radius: 18px; background: #fff7e6; font-weight: 800; }
 .layout { display: grid; grid-template-columns: minmax(265px, 1fr) minmax(0, 3fr); gap: 20px; align-items: start; }
 .previewPanel .room { width: 100%; }

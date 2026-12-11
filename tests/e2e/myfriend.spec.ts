@@ -8,97 +8,97 @@ for (const [hour, time] of [[10, "day"], [21, "night"]] as const) {
     await page.getByRole("button", { name: "Elegir a La Criatura del Agua" }).click();
     await page.getByLabel("Elige un nombre para tu amigo").fill("Nami");
     await page.getByRole("button", { name: "Guardar y continuar" }).click();
+    await page.getByRole("button", { name: "Visitar la cueva" }).click();
     await expect(page.locator(".cave-art")).toHaveAttribute("src", new RegExp(`/water-cave/${time}\\.webp`));
     await expect.poll(() => page.locator(".cave-art").evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     await expect(page.getByRole("img", { name: "La criatura del agua duerme en la arena." })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.screenshot({ path: `water-mobile-${time}.png` });
+    await page.screenshot({ path: test.info().outputPath(`water-mobile-${time}.png`) });
   });
 }
 
-test("switches companions while keeping names, birthdays, stars and inventory", async ({ page }) => {
-  await page.goto("/myfriend/");
-  await page.getByRole("button", { name: "Elegir a La Criatura del Agua" }).click();
-  await page.getByLabel("Elige un nombre para tu amigo").fill("Nami");
-  await page.getByRole("button", { name: "Guardar y continuar" }).click();
-  await expect(page.getByRole("heading", { name: "La cueva submarina" })).toBeVisible();
-  await page.getByRole("button", { name: "Mi amigo" }).click();
-  const birthday = await page.locator("time").getAttribute("datetime");
-  await page.getByRole("link", { name: /Star Shop/ }).click();
-  await page.locator(".product-apple").getByRole("button", { name: "Comprar" }).click();
-  await expect(page.locator(".shop-star-balance strong")).toHaveText("99");
-  await page.goto("/myfriend/");
-  await page.getByRole("button", { name: "Cambiar de amigo" }).click();
-  await page.getByRole("button", { name: "Elegir a Chispitas" }).click();
-  await page.getByLabel("Elige un nombre para tu amigo").fill("Draco");
-  await page.getByRole("button", { name: "Guardar y continuar" }).click();
-  await expect(page.getByRole("heading", { name: "La cueva de Chispitas" })).toBeVisible();
-  await page.getByRole("button", { name: "Cambiar de amigo" }).click();
-  await page.getByRole("button", { name: "Elegir a La Criatura del Agua" }).click();
-  await expect(page.locator(".cave-intro").filter({ hasText: "Nami" })).toBeVisible();
-  await expect(page.getByRole("button", { name: /Arrastra manzana.*1 disponible/ })).toBeVisible();
-  await page.getByRole("button", { name: "Mi amigo" }).click();
-  await expect(page.locator("time")).toHaveAttribute("datetime", birthday!);
-  await page.getByRole("button", { name: "Volver", exact: true }).click();
-  await page.reload();
-  await expect(page.locator(".cave-intro").filter({ hasText: "Nami" })).toBeVisible();
-  await page.getByRole("button", { name: /Arrastra manzana/ }).press("Enter");
-  await expect(page.getByRole("img", { name: "La criatura del agua está comiendo una manzana." })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Manzana agotada" })).toBeVisible();
-});
+for (const [width, height] of [[1280, 800], [390, 844]] as const) {
+  test(`opens Friend details and the matching Star Shop rooms at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/myfriend/");
+    await expect(page.getByRole("heading", { name: "Elige a tu pequeño amigo" })).toBeVisible();
+    await expect(page.getByText("¡Un amigo especial te espera para explorar y jugar!")).toBeVisible();
+    const options = page.getByRole("button", { name: /^Elegir a / });
+    await expect(options).toHaveCount(10);
+    for (const option of await options.all()) await expect(option).toBeEnabled();
 
-test("chooses, names and edits a companion without losing its birthday", async ({ page }) => {
-  await page.goto("/myfriend/");
-  await expect(page.locator(".friend-card")).toHaveCount(10);
-  await expect(page.getByText("¡Próximamente!", { exact: true })).toHaveCount(8);
-  await page.getByRole("button", { name: "Elegir a Chispitas" }).click();
-  await page.getByLabel("Elige un nombre para tu amigo").fill("Draco");
-  await page.getByRole("button", { name: "Guardar y continuar" }).click();
-  await expect(page.getByRole("heading", { name: "La cueva de Chispitas" })).toBeVisible();
-  await expect(page.locator(".cave-intro").filter({ hasText: "Draco" })).toBeVisible();
-  await page.getByRole("button", { name: "Mi amigo" }).click();
-  const birthday = await page.locator("time").getAttribute("datetime");
-  await expect(page.getByRole("heading", { name: "Draco" })).toBeVisible();
-  for (const label of ["Happiness", "Food", "Cleanliness"]) await expect(page.getByRole("meter", { name: label })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Star Shop/ })).toBeVisible();
-  await page.getByRole("button", { name: "Cambiar de amigo" }).click();
-  await expect(page.getByRole("heading", { name: "Elige a tu pequeño amigo" })).toBeVisible();
-  await page.getByRole("button", { name: "Volver con Chispitas" }).click();
-  await page.getByRole("button", { name: "Cambiar nombre" }).click();
-  await page.getByLabel("Elige un nombre para tu amigo").fill("Luna");
-  await page.getByRole("button", { name: "Guardar y continuar" }).click();
-  await expect(page.locator(".cave-intro").filter({ hasText: "Luna" })).toBeVisible();
-  await page.getByRole("button", { name: "Mi amigo" }).click();
-  await expect(page.locator("time")).toHaveAttribute("datetime", birthday!);
-  await page.getByRole("button", { name: "Volver", exact: true }).click();
-  await page.reload();
-  await expect(page.locator(".cave-intro").filter({ hasText: "Luna" })).toBeVisible();
-  await page.getByRole("button", { name: "Cambiar de amigo" }).click();
-  await expect(page.getByText("¡Próximamente!", { exact: true })).toHaveCount(8);
-  await page.getByRole("button", { name: "Volver con Chispitas" }).click();
-  await expect(page.locator(".cave-intro").filter({ hasText: "Luna" })).toBeVisible();
-});
+    for (const [option, name, art] of [
+      ["Chispitas", "Draco", "dragon-cave/cave-day.webp"],
+      ["La Criatura del Agua", "Nami", "water-cave/day.webp"],
+    ] as const) {
+      await page.getByRole("button", { name: `Elegir a ${option}` }).click();
+      await page.getByLabel("Elige un nombre para tu amigo").fill(name);
+      await page.getByRole("button", { name: "Guardar y continuar" }).click();
+      await expect(page.getByRole("heading", { name: name, exact: true })).toBeVisible();
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(/My Little Friend.*Mi pequeño amigo/);
+      for (const label of ["Happiness", "Food", "Cleanliness"]) {
+        await expect(page.getByRole("meter", { name: label })).toBeVisible();
+      }
+      await expect(page.locator("time")).toBeVisible();
+      await page.screenshot({ path: test.info().outputPath(`friend-${name}-${width}.png`), fullPage: true });
+      await page.getByRole("link", { name: /Star Shop/ }).click();
+      await expect(page).toHaveURL(/\/starshop\/$/);
+      const room = page.getByRole("group", { name: "Room preview" });
+      const background = room.locator(`img[src$="/${art}"]`);
+      await expect(background).toBeVisible();
+      await expect.poll(() => background.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      await room.screenshot({ path: test.info().outputPath(`room-${name}-${width}.png`) });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await page.getByRole("link", { name: /My Friend/, exact: false }).filter({ hasText: "←" }).click();
+      await expect(page.getByRole("heading", { name: name, exact: true })).toBeVisible();
+      await page.getByRole("button", { name: "Cambiar de amigo" }).click();
+    }
 
-test("keeps an earlier unavailable friend accessible after choosing the dragon", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("chispitas.myfriend.v1", JSON.stringify({ avatarId: "kitten", name: "Luna", birthday: "2025-06-01" })));
+    await page.getByRole("button", { name: "Elegir a El Gatito" }).click();
+    await page.getByLabel("Elige un nombre para tu amigo").fill("Luna");
+    await page.getByRole("button", { name: "Guardar y continuar" }).click();
+    const birthday = await page.locator("time").getAttribute("datetime");
+    await page.getByRole("button", { name: "Editar nombre" }).click();
+    await page.getByLabel("Elige un nombre para tu amigo").fill("Sol");
+    await page.getByRole("button", { name: "Guardar y continuar" }).click();
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "Sol" })).toBeVisible();
+    await expect(page.locator("time")).toHaveAttribute("datetime", birthday!);
+
+    await page.getByRole("button", { name: "Cambiar de amigo" }).click();
+    await page.getByRole("button", { name: "Elegir a La Criatura del Agua" }).click();
+    await expect(page.getByRole("heading", { name: "Nami" })).toBeVisible();
+
+    await page.getByRole("button", { name: "Cambiar de amigo" }).click();
+    await page.getByRole("button", { name: "Elegir a El Gatito" }).click();
+    await page.getByRole("link", { name: /Star Shop/ }).click();
+    const room = page.getByRole("group", { name: "Room preview" });
+    const sprite = room.getByRole("img", { name: "Sol" });
+    await expect(sprite).toHaveAttribute("src", /\/myfriend\/kitten-room\.webp$/);
+    await expect.poll(() => sprite.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    await room.screenshot({ path: test.info().outputPath(`room-kitten-${width}.png`) });
+  });
+}
+
+for (const avatarId of ["dragon", "kitten"]) {
+  test(`opens the saved ${avatarId} directly and preserves its birthday`, async ({ page }) => {
+    await page.addInitScript((id) => localStorage.setItem("chispitas.myfriend.v1", JSON.stringify({ avatarId: id, name: "Luna", birthday: "2025-06-01" })), avatarId);
+    await page.goto("/myfriend/");
+    await expect(page.getByRole("heading", { name: "Luna" })).toBeVisible();
+    await expect(page.locator("time")).toHaveAttribute("datetime", "2025-06-01");
+  });
+}
+
+test("keeps a legacy friend outside the picker accessible after switching", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("chispitas.myfriend.v1", JSON.stringify({ avatarId: "puppy", name: "Luna", birthday: "2025-06-01" })));
   await page.goto("/myfriend/");
-  await page.getByRole("button", { name: "Ver a Luna" }).click();
   await expect(page.getByRole("heading", { name: "Luna" })).toBeVisible();
-  await expect(page.locator("time")).toHaveAttribute("datetime", "2025-06-01");
-  await page.getByRole("button", { name: "Volver", exact: true }).click();
+  await page.getByRole("button", { name: "Cambiar de amigo" }).click();
   await page.getByRole("button", { name: "Elegir a Chispitas" }).click();
   await page.getByLabel("Elige un nombre para tu amigo").fill("Draco");
   await page.getByRole("button", { name: "Guardar y continuar" }).click();
   await page.getByRole("button", { name: "Cambiar de amigo" }).click();
   await page.getByRole("button", { name: "Ver a Luna" }).click();
-  await expect(page.getByRole("heading", { name: "Luna" })).toBeVisible();
-});
-
-test("migrates a previously named dragon and preserves its birthday", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("chispitas.myfriend.v1", JSON.stringify({ avatarId: "dragon", name: "Draco", birthday: "2025-06-01" })));
-  await page.goto("/myfriend/");
-  await expect(page.locator(".cave-intro").filter({ hasText: "Draco" })).toBeVisible();
-  await page.getByRole("button", { name: "Mi amigo" }).click();
   await expect(page.locator("time")).toHaveAttribute("datetime", "2025-06-01");
 });
 

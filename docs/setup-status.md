@@ -440,3 +440,14 @@ Star Shop lists 16 foods and 16 toys. Clothes includes additional tops, bottoms 
 ## Star Shop grooming and clothing collections
 
 Cleaning, Tops, Bottoms, Dress-Up, and Accessories each display 16 product cards. Shower and Bath are available beside the Cleanliness meter.
+
+## Friend navigation and room previews
+
+The picker offers all ten companions. Selecting a friend opens My Little
+Friend with Food, Happiness, Cleanliness and Birthday. The Friend details
+link to /starshop/ and offer a cave visit for Chispitas and the Water Creature.
+Their Star Shop room previews reuse the daytime artwork from their respective
+caves. Other companions use the standard room preview.
+
+Star Shop uses transparent character sprites over every room preview. The
+picker, profile, and shop sidebar continue to use their portrait artwork.

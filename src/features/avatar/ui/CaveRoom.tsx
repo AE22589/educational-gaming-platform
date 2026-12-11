@@ -1,5 +1,7 @@
 "use client";
 
+import { caveArt } from "../cave-art";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
@@ -109,7 +111,7 @@ export function CaveRoom({ basePath, companionId = "dragon", onChooseFriend, onE
   };
 
   const imagePath = timeOfDay
-    ? isWater ? `${basePath}/water-cave/${timeOfDay}.webp` : `${basePath}/dragon-cave/cave-${timeOfDay}.webp`
+    ? basePath + caveArt[companionId][timeOfDay]
     : undefined;
   const dragonPath = `${basePath}/dragon-cave/dragon-sleep.webp`;
   const dragonImage = isWater ? `${basePath}/water-cave/${dragonAnimation === "apple" ? "eat" : dragonAnimation === "water" ? "drink" : "sleep"}.webp` : dragonAnimation === "apple"

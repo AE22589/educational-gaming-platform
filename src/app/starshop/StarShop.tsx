@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRef, useState, type CSSProperties } from "react";
 import { TitleBranch } from "@/app/_components/TitleBranch";
 import { FriendCareMeters, useCareClock } from "@/features/avatar/ui/FriendCareMeters";
+import { caveArt } from "@/features/avatar/cave-art";
 import { companions } from "@/features/avatar/catalog";
 import { useProfile } from "@/features/profile/ui/ProfileProvider";
 import { bathOptions, careLevel, careMeterFor, clothingTypes, products, roomTypes, shopPrice, shopTypes, starShopProduct, type ClothingType, type Product, type RoomType } from "@/features/shop/star-catalog";
@@ -12,9 +13,17 @@ import { productSprites } from "./product-art";
 import styles from "./starshop.module.css";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const roomCompanionArt: Record<string, { src: string; width: number; height: number }> = {
+const roomCompanionArt: Record<(typeof companions)[number]["id"], { src: string; width: number; height: number }> = {
   dragon: { src: "/learning/dragon-progress.webp", width: 640, height: 640 },
   "water-creature": { src: "/water-cave/sleep.webp", width: 512, height: 342 },
+  kitten: { src: "/myfriend/kitten-room.webp", width: 1281, height: 1228 },
+  unicorn: { src: "/myfriend/unicorn-room.webp", width: 1290, height: 1219 },
+  fairy: { src: "/myfriend/fairy-room.webp", width: 1265, height: 1244 },
+  fox: { src: "/myfriend/fox-room.webp", width: 1275, height: 1233 },
+  dog: { src: "/myfriend/dog-room.webp", width: 1287, height: 1222 },
+  dino: { src: "/myfriend/dino-room.webp", width: 1300, height: 1209 },
+  griffin: { src: "/myfriend/griffin-room.webp", width: 1288, height: 1221 },
+  panda: { src: "/myfriend/panda-room.webp", width: 1288, height: 1221 },
 };
 const productArt: Record<string, string> = {
   "apple-snack": "/shop/apple.webp",
@@ -57,7 +66,8 @@ export function StarShop() {
   const shop = snapshot?.starShop;
   const friendId = snapshot?.selectedCompanionId ?? snapshot?.legacyCompanion?.avatarId;
   const friend = companions.find(({ id }) => id === friendId) ?? companions[0];
-  const roomFriend = roomCompanionArt[friend.id] ?? { src: friend.image, width: 220, height: 220 };
+  const cave = friend.id === "dragon" || friend.id === "water-creature" ? caveArt[friend.id].day : undefined;
+  const roomFriend = roomCompanionArt[friend.id];
   const name = (friendId && snapshot?.companions[friendId]?.name) || snapshot?.legacyCompanion?.name || "My Friend";
   const owns = (item: Product) => item.price === 0 || !!snapshot?.ownedItemIds.includes(item.id);
   const owned = products.filter((item) => snapshot?.ownedItemIds.includes(item.id));
@@ -152,14 +162,15 @@ export function StarShop() {
                 {roomTypes.map((type) => <button className="shop-filter" key={type} aria-pressed={roomType === type} onClick={() => { setRoomType(type); setPreviewId(undefined); setMessage(""); }}>{type}</button>)}
               </div>
               <div ref={roomPreview} tabIndex={-1} role="group" className={styles.room} aria-label="Room preview" style={{ "--wall-color": walls?.color } as CSSProperties}>
-                {walls?.icon && <div className={styles.wallpaper} aria-hidden="true">{Array.from({ length: 18 }, (_, index) => <span key={index}>{walls.icon}</span>)}</div>}
-                <div className={styles.window} role="img" aria-label="Sunny garden through an arched window">
-                  <div className={styles.windowGlass}>
+                {cave && <Image className={styles.caveArt} src={basePath + cave} alt="" fill sizes="(max-width: 630px) 100vw, 75vw" unoptimized />}
+                {walls?.icon && <div className={styles.wallpaper} data-cave={cave ? "" : undefined} aria-hidden="true">{Array.from({ length: 18 }, (_, index) => <span key={index}>{walls.icon}</span>)}</div>}
+                {(!cave || curtains) && <div className={styles.window}>
+                  {!cave && <div className={styles.windowGlass} role="img" aria-label="Sunny garden through an arched window">
                     <Image src={basePath + "/shop/sunny-window.webp"} alt="" fill sizes="(max-width: 630px) 25vw, 260px" unoptimized />
-                  </div>
+                  </div>}
                   {curtains && <Curtains item={curtains} />}
-                </div>
-                <div className={styles.floor} />
+                </div>}
+                {!cave && <div className={styles.floor} />}
                 {roomTypes.filter((type) => type !== "Walls" && type !== "Curtains").map((type) => {
                   const item = roomItem(type);
                   return item && <div key={type} className={styles.furniture} data-slot={type} title={item.name}><ItemArt item={item} /></div>;
