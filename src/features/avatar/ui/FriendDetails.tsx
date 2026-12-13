@@ -6,14 +6,8 @@ import { TitleBranch } from "@/app/_components/TitleBranch";
 import styles from "@/app/myfriend/myfriend.module.css";
 import { useProfile } from "@/features/profile/ui/ProfileProvider";
 import { FriendCareMeters, useCareClock } from "./FriendCareMeters";
+import { legacyCompanionImages } from "../companion-art";
 import { companions } from "../catalog";
-
-const legacyImages: Record<string, string> = {
-  puppy: "/vocabulary/english/english-2-b1-s00/animals/puppy.webp",
-  rabbit: "/vocabulary/english/english-2-b1-s00/animals/rabbit.webp",
-  parrot: "/vocabulary/english/english-2-b1-s00/animals/parrot.webp",
-  hamster: "/vocabulary/english/english-2-b1-s00/animals/hamster.webp",
-};
 
 export function FriendDetails({ basePath, friend, onOpenCave, onChooseFriend, onEdit }: {
   basePath: string;
@@ -22,7 +16,7 @@ export function FriendDetails({ basePath, friend, onOpenCave, onChooseFriend, on
   onChooseFriend: () => void;
   onEdit?: (() => void) | undefined;
 }) {
-  const image = companions.find((item) => item.id === friend.avatarId)?.image ?? legacyImages[friend.avatarId];
+  const image = companions.find((item) => item.id === friend.avatarId)?.image ?? legacyCompanionImages[friend.avatarId];
   const { state } = useProfile();
   const now = useCareClock();
   const care = state.status === "ready" ? state.snapshot.starShop?.care : undefined;

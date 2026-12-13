@@ -553,6 +553,8 @@ implemented and verified states distinct. Chat history is not the project
 source of truth.
 ## Shared Adventure Map preview - 2026-11-09
 
+Superseded by "Adventure Map sections and level cap".
+
 The Adventure Map presents one illustrated world for all subjects. Every completed
 unit contributes one step to a shared progression count, independent of its
 subject. The owner supplied overview and Bosque Encantado detail images. The
@@ -867,3 +869,52 @@ Use transparent character sprites for every companion in the room editor so
 the room artwork shows around each character. Reuse the dragon and Water
 Creature sprites. Derive separate cutouts from the other eight companion
 portraits for the room editor.
+
+## Adventure Map sections and level cap
+
+The map displays seven consecutive sections of ten levels. Each 100 lifetime
+stars completes one level. The route automatically displays the section that
+contains the next level. Level 70 completes the adventure at 7,000 lifetime
+stars and keeps the final section visible. Further earnings still count in
+the ledger and the shop balance. Each illustrated section shows numbered checkpoints with distinct
+completed, next, and locked states. The winding layout was superseded by
+"Adventure Map friend marker". Checkpoints have no navigation action. The overview and return
+controls are retired.
+
+## Adventure Map section backgrounds
+
+Superseded by "Adventure Map GitHub artwork".
+
+Give each of the seven sections its own full-board storybook landscape.
+Use the earlier illustrated world map as the visual reference. Keep section
+titles, checkpoint numbers, and progress indicators in HTML. Apply contrast
+layers above the decorative artwork.
+
+## Adventure Map friend marker
+
+Place freestanding numbered stepping stones directly on the section illustration,
+in the sequence of the earlier map. Give each step a raised stone base and
+use lilac and slate for locked steps and warm gold rims for completed and
+next steps, following the original map artwork. Use a brighter rim and glow
+for the next step. Place the steps in one row, ordered left to right.
+On narrow screens the row scrolls horizontally and opens at the friend's
+current step. Keep star totals in the progress panel. The latest-completed friend placement was superseded by "Adventure Map
+checkpoint milestones". Keep the friend on level 70
+after completion. Reuse the Star Shop character cutouts for catalog friends
+and the existing portraits for legacy friends.
+
+## Adventure Map GitHub artwork
+
+Show the numbered level view directly for each section of ten. Use the
+original GitHub forest map scene as the shared background, with its baked
+checkpoint numbers, star ratings, labels and controls removed. Keep the
+lifetime reward ledger as the source for one level per 100 earned stars.
+
+## Adventure Map checkpoint milestones
+
+Show three stars beneath each numbered step. Within a level, fill one at
+33 earned stars, two at 66, and three at 100. At 100 the completed step
+keeps its three stars and the friend moves to the next step. Keep the
+friend on level 70 after completion. Count lifetime earnings and derive
+the display from the ledger. Match the proportions of the deployed desktop
+map and give the mobile artwork a taller minimum height.

@@ -6,6 +6,7 @@ import { useRef, useState, type CSSProperties } from "react";
 import { TitleBranch } from "@/app/_components/TitleBranch";
 import { FriendCareMeters, useCareClock } from "@/features/avatar/ui/FriendCareMeters";
 import { caveArt } from "@/features/avatar/cave-art";
+import { companionSprites } from "@/features/avatar/companion-art";
 import { companions } from "@/features/avatar/catalog";
 import { useProfile } from "@/features/profile/ui/ProfileProvider";
 import { bathOptions, careLevel, careMeterFor, clothingTypes, products, roomTypes, shopPrice, shopTypes, starShopProduct, type ClothingType, type Product, type RoomType } from "@/features/shop/star-catalog";
@@ -13,18 +14,6 @@ import { productSprites } from "./product-art";
 import styles from "./starshop.module.css";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const roomCompanionArt: Record<(typeof companions)[number]["id"], { src: string; width: number; height: number }> = {
-  dragon: { src: "/learning/dragon-progress.webp", width: 640, height: 640 },
-  "water-creature": { src: "/water-cave/sleep.webp", width: 512, height: 342 },
-  kitten: { src: "/myfriend/kitten-room.webp", width: 1281, height: 1228 },
-  unicorn: { src: "/myfriend/unicorn-room.webp", width: 1290, height: 1219 },
-  fairy: { src: "/myfriend/fairy-room.webp", width: 1265, height: 1244 },
-  fox: { src: "/myfriend/fox-room.webp", width: 1275, height: 1233 },
-  dog: { src: "/myfriend/dog-room.webp", width: 1287, height: 1222 },
-  dino: { src: "/myfriend/dino-room.webp", width: 1300, height: 1209 },
-  griffin: { src: "/myfriend/griffin-room.webp", width: 1288, height: 1221 },
-  panda: { src: "/myfriend/panda-room.webp", width: 1288, height: 1221 },
-};
 const productArt: Record<string, string> = {
   "apple-snack": "/shop/apple.webp",
   "cozy-bed": "/shop/leaf-bed.webp",
@@ -67,7 +56,7 @@ export function StarShop() {
   const friendId = snapshot?.selectedCompanionId ?? snapshot?.legacyCompanion?.avatarId;
   const friend = companions.find(({ id }) => id === friendId) ?? companions[0];
   const cave = friend.id === "dragon" || friend.id === "water-creature" ? caveArt[friend.id].day : undefined;
-  const roomFriend = roomCompanionArt[friend.id];
+  const roomFriend = companionSprites[friend.id];
   const name = (friendId && snapshot?.companions[friendId]?.name) || snapshot?.legacyCompanion?.name || "My Friend";
   const owns = (item: Product) => item.price === 0 || !!snapshot?.ownedItemIds.includes(item.id);
   const owned = products.filter((item) => snapshot?.ownedItemIds.includes(item.id));

@@ -149,11 +149,21 @@ panel. The grade picker appears on entry and gives way to the four world
 cards and secondary activities after the available grade is selected. On
 short, narrow screens the welcome subtitle and star balance share a row.
 
-## Adventure Map prototype
+## Adventure Map progression
 
-The home screen's Adventure Map tile opens `/adventuremap` via "Explorar el mapa."
-The shared map and its Bosque Encantado detail are described in the 2026-11-09
-entry below. Real units, games, scores and saved progress are pending.
+The home screen's Adventure Map tile opens `/adventuremap`. The map shows one
+illustrated section of ten checkpoints at a time and advances automatically
+from levels 1–10 to 11–20 at 1,000 lifetime stars, then continues through
+levels 61–70. The sidebar shows the stars remaining until the next level. At
+7,000 lifetime stars it shows the adventure as completed.
+Each section uses the original GitHub forest map as its landscape. The
+numbered view opens directly, with the checkpoint numbers rendered live.
+The numbered steps advance left to right over the illustration on raised
+stone platforms. Lilac marks locked steps, and gold rims mark completed and
+next steps. The row scrolls horizontally on narrow screens.
+Each step fills its three stars at 33, 66, and 100 stars earned toward that
+level. The friend moves to the next step when the third star fills.
+The section labels sit in a compact shaded band above the artwork.
 
 ## Development model
 
@@ -254,6 +264,8 @@ PowerShell execution policy. The launcher finds a free port and gives each
 development server its own Next.js output directory. To request a specific
 port, run `.\start-dev.cmd --port 3001`.
 ## Shared Adventure Map preview - 2026-11-09
+
+Superseded by the Adventure Map progression described above.
 
 `/adventuremap` now displays one owner-supplied world map for all subjects.
 The owner-supplied Bosque Encantado detail image appears in the same map area

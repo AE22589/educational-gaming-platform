@@ -2010,3 +2010,9 @@ existing review status for the cutouts.
 | `public/myfriend/dog-room.webp` | Dog |
 | `public/myfriend/griffin-room.webp` | Griffin |
 | `public/myfriend/dino-room.webp` | Dino |
+
+## Adventure Map level artwork
+
+| Asset | Scene |
+| --- | --- |
+| `public/adventuremap/github-level-map.webp` | Lossless WebP used as the shared decorative map landscape. OpenAI ImageGen removed the baked labels, star ratings, and controls from the existing Chispitas forest map. |
